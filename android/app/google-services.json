@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "784980245138",
+    "project_id": "itbrain-v2",
+    "storage_bucket": "itbrain-v2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:784980245138:android:bad77e6630de9f8b38044b",
+        "android_client_info": {
+          "package_name": "com.example.itbrain"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxdv8rcjFQIDydXbZhLwtmyRLsJroZO7s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
