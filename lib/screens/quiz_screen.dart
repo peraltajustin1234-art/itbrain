@@ -108,50 +108,234 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   Color? _color(int i, Question q) {
-    if (_picked == null) return null;
-    if (i == q.answerIndex) return Colors.green.shade200;
-    if (i == _picked) return Colors.red.shade200;
-    return null;
+    if (_picked == null) return Colors.white;
+    if (i == q.answerIndex) return const Color(0xFF4CAF82); // soft green
+    if (i == _picked) return const Color(0xFFE57373); // soft red
+    return Colors.white;
+  }
+
+  Color? _borderColor(int i, Question q) {
+    if (_picked == null) return const Color(0xFFE3EAF3);
+    if (i == q.answerIndex) return const Color(0xFF4CAF82);
+    if (i == _picked) return const Color(0xFFE57373);
+    return const Color(0xFFE3EAF3);
+  }
+
+  Color? _textColor(int i, Question q) {
+    if (_picked != null && (i == q.answerIndex || i == _picked)) {
+      return Colors.white;
+    }
+    return const Color(0xFF131C26);
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     if (_loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(
+        backgroundColor: Color(0xFFF4F8FE),
+        body: Center(child: CircularProgressIndicator()),
+      );
     }
     if (_questions.isEmpty) {
       return Scaffold(
+        backgroundColor: const Color(0xFFF4F8FE),
         appBar: AppBar(),
         body: const Center(child: Text('No questions in this category yet')),
       );
     }
     final q = _questions[_index];
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
     return Scaffold(
+      backgroundColor: const Color(0xFFF4F8FE),
       appBar: AppBar(
-        title: Text('${widget.category}  ${_index + 1}/${_questions.length}'),
+        title: Text(widget.category),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDCEBFB),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Text(
+                  '${_index + 1} / ${_questions.length}',
+                  style: TextStyle(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            LinearProgressIndicator(value: _secondsLeft / timeLimit),
-            Text('$_secondsLeft s', textAlign: TextAlign.end),
-            const SizedBox(height: 16),
-            Text(q.text, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'TIME REMAINING',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF717782),
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                Row(
+                  children: [
+                    const Icon(Icons.timer_outlined, size: 16, color: Color(0xFF5A9FE8)),
+                    const SizedBox(width: 4),
+                    Text(
+                      '$_secondsLeft s',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(9999),
+              child: LinearProgressIndicator(
+                value: _secondsLeft / timeLimit,
+                minHeight: 8,
+                backgroundColor: const Color(0xFFE3EAF3),
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  _secondsLeft <= 3 ? const Color(0xFFE57373) : theme.colorScheme.primary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              q.text,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF131C26),
+                height: 1.3,
+              ),
+            ),
+            const SizedBox(height: 24),
             for (var i = 0; i < q.options.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: FilledButton.tonal(
-                  style: FilledButton.styleFrom(backgroundColor: _color(i, q)),
-                  onPressed: _picked == null ? () => _answer(i) : null,
-                  child: Text(q.options[i]),
+                padding: const EdgeInsets.only(bottom: 12),
+                child: InkWell(
+                  onTap: _picked == null ? () => _answer(i) : null,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    decoration: BoxDecoration(
+                      color: _color(i, q),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: _borderColor(i, q)!,
+                        width: 1.5,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x145A9FE8),
+                          blurRadius: 10,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: _picked != null && (i == q.answerIndex || i == _picked)
+                                ? Colors.white.withValues(alpha: 0.2)
+                                : const Color(0xFFDCEBFB),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: Text(
+                              i < optionLetters.length ? optionLetters[i] : '${i + 1}',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: _picked != null && (i == q.answerIndex || i == _picked)
+                                    ? Colors.white
+                                    : theme.colorScheme.primary,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            q.options[i],
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: _textColor(i, q),
+                            ),
+                          ),
+                        ),
+                        if (_picked != null) ...[
+                          const SizedBox(width: 8),
+                          if (i == q.answerIndex)
+                            const ContainerIconBadge(
+                              icon: Icons.check,
+                              color: Colors.white,
+                              bg: Colors.transparent,
+                            )
+                          else if (i == _picked)
+                            const ContainerIconBadge(
+                              icon: Icons.close,
+                              color: Colors.white,
+                              bg: Colors.transparent,
+                            ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class ContainerIconBadge extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final Color bg;
+
+  const ContainerIconBadge({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.bg,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: bg,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: 18, color: color),
     );
   }
 }
