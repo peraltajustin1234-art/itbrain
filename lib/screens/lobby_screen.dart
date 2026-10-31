@@ -58,7 +58,9 @@ class _LobbyScreenState extends State<LobbyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
+      backgroundColor: const Color(0xFFF4F8FE),
       appBar: AppBar(
         title: const Text('ITBrain'),
         actions: [
@@ -78,68 +80,142 @@ class _LobbyScreenState extends State<LobbyScreen> {
           }
           final xp = (p['xp'] as num? ?? 0).toInt();
           final points = (p['points'] as num? ?? 0).toInt();
+          final wins = (p['wins'] as num? ?? 0).toInt();
+          final losses = (p['losses'] as num? ?? 0).toInt();
           final level = 1 + xp ~/ 100;
           final avatar =
               (p['avatar'] as num? ?? 0).toInt().clamp(0, avatarIcons.length - 1);
           final badges = List<String>.from(p['badges'] ?? []);
+
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             children: [
-              Center(
-                child: CircleAvatar(
-                  radius: 36,
-                  child: Icon(avatarIcons[avatar], size: 36),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x145A9FE8),
+                      blurRadius: 20,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: theme.colorScheme.primary.withValues(alpha: 0.4),
+                          width: 3,
+                        ),
+                      ),
+                      child: CircleAvatar(
+                        radius: 36,
+                        backgroundColor: const Color(0xFFDCEBFB),
+                        child: Icon(avatarIcons[avatar], size: 36, color: theme.colorScheme.primary),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 4,
+                      children: [
+                        for (var i = 0; i < avatarIcons.length; i++)
+                          IconButton(
+                            icon: Icon(avatarIcons[i]),
+                            color: i == avatar
+                                ? theme.colorScheme.primary
+                                : const Color(0xFF717782),
+                            onPressed: () => _userDoc.update({'avatar': i}),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${p['name']}',
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF131C26),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFDCEBFB),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        'Level $level',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: (xp % 100) / 100,
+                        minHeight: 8,
+                        backgroundColor: const Color(0xFFE3EAF3),
+                        valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(child: _buildStatCard(context, 'Total XP', '$xp', Icons.bolt)),
+                        const SizedBox(width: 8),
+                        Expanded(child: _buildStatCard(context, 'Points', '$points', Icons.stars)),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(child: _buildStatCard(context, 'Wins', '$wins', Icons.emoji_events)),
+                        const SizedBox(width: 8),
+                        Expanded(child: _buildStatCard(context, 'Losses', '$losses', Icons.close)),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              Wrap(
-                alignment: WrapAlignment.center,
-                children: [
-                  for (var i = 0; i < avatarIcons.length; i++)
-                    IconButton(
-                      icon: Icon(avatarIcons[i]),
-                      color: i == avatar
-                          ? Theme.of(context).colorScheme.primary
-                          : null,
-                      onPressed: () => _userDoc.update({'avatar': i}),
-                    ),
-                ],
+              const SizedBox(height: 24),
+              Text(
+                'Achievements',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF131C26),
+                ),
               ),
-              Center(
-                child: Text('${p['name']}',
-                    style: Theme.of(context).textTheme.headlineSmall),
-              ),
-              Center(child: Text('Level $level')),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(value: (xp % 100) / 100),
-              const SizedBox(height: 8),
-              Center(child: Text('$xp XP  |  $points points')),
-              Center(
-                child: Text(
-                    'Wins ${p['wins'] ?? 0}  |  Losses ${p['losses'] ?? 0}'),
-              ),
-              const SizedBox(height: 16),
-              Text('Achievements',
-                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
+                runSpacing: 8,
                 children: [
                   for (final e in badgeNames.entries)
-                    Chip(
-                      avatar: Icon(
-                        badges.contains(e.key)
-                            ? Icons.emoji_events
-                            : Icons.lock_outline,
-                        size: 18,
-                      ),
-                      label: Text(e.value),
-                    ),
+                    _buildAchievementChip(context, e.value, badges.contains(e.key)),
                 ],
               ),
-              const SizedBox(height: 16),
-              Text('Your matches',
-                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 24),
+              Text(
+                'Your matches',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF131C26),
+                ),
+              ),
+              const SizedBox(height: 12),
               const MyMatchesList(),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
               FilledButton(
                 onPressed: () => Navigator.push(
                   context,
@@ -147,17 +223,78 @@ class _LobbyScreenState extends State<LobbyScreen> {
                 ),
                 child: const Text('Solo practice'),
               ),
-              const SizedBox(height: 8),
-              FilledButton.tonal(
+              const SizedBox(height: 12),
+              OutlinedButton(
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const BoardScreen()),
                 ),
                 child: const Text('Challenge board'),
               ),
+              const SizedBox(height: 20),
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildStatCard(BuildContext context, String label, String value, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF4F8FE),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE3EAF3)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFFDCEBFB),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+          ),
+          const SizedBox(width: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF5B6470), fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                value,
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF131C26)),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAchievementChip(BuildContext context, String label, bool unlocked) {
+    return Chip(
+      backgroundColor: unlocked ? const Color(0xFFDCEBFB) : const Color(0xFFE3EAF3),
+      side: BorderSide(
+        color: unlocked ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3) : const Color(0xFFC1C7D2),
+        width: 1,
+      ),
+      avatar: Icon(
+        unlocked ? Icons.emoji_events : Icons.lock_outline,
+        size: 18,
+        color: unlocked ? Theme.of(context).colorScheme.primary : const Color(0xFF717782),
+      ),
+      label: Text(
+        label,
+        style: TextStyle(
+          color: unlocked ? const Color(0xFF131C26) : const Color(0xFF717782),
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
