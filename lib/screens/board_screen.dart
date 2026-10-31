@@ -57,10 +57,14 @@ class BoardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final me = FirebaseAuth.instance.currentUser!.uid;
+    final theme = Theme.of(context);
     return Scaffold(
+      backgroundColor: const Color(0xFFF4F8FE),
       appBar: AppBar(title: const Text('Challenge board')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _create(context),
+        backgroundColor: const Color(0xFF131C26),
+        foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
         label: const Text('Post challenge'),
       ),
@@ -87,20 +91,99 @@ class BoardScreen extends StatelessWidget {
             return const Center(child: Text('No open challenges. Post one!'));
           }
           return ListView(
+            padding: const EdgeInsets.all(20),
             children: [
               for (final d in docs)
-                ListTile(
-                  title: Text('${d.data()['category']}'),
-                  subtitle: Text('by ${d.data()['creatorName']}'),
-                  trailing: d.data()['creatorId'] == me
-                      ? TextButton(
-                          onPressed: () => ChallengeService.cancel(d.id),
-                          child: const Text('Cancel'),
-                        )
-                      : FilledButton(
-                          onPressed: () => _fight(context, d.id),
-                          child: const Text('Fight'),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: const Color(0xFFE3EAF3)),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x145A9FE8),
+                          blurRadius: 20,
+                          offset: Offset(0, 4),
                         ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFDCEBFB),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '${d.data()['category']}',
+                                  style: TextStyle(
+                                    color: theme.colorScheme.primary,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'by ${d.data()['creatorName']}',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF131C26),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        d.data()['creatorId'] == me
+                            ? OutlinedButton(
+                                onPressed: () =>
+                                    ChallengeService.cancel(d.id),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: const Color(0xFF131C26),
+                                  side: const BorderSide(
+                                      color: Color(0xFFE3EAF3), width: 1.5),
+                                  shape: const StadiumBorder(),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 12),
+                                ),
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14),
+                                ),
+                              )
+                            : FilledButton(
+                                onPressed: () => _fight(context, d.id),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: const Color(0xFF131C26),
+                                  foregroundColor: Colors.white,
+                                  shape: const StadiumBorder(),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 24, vertical: 12),
+                                ),
+                                child: const Text(
+                                  'Fight',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14),
+                                ),
+                              ),
+                      ],
+                    ),
+                  ),
                 ),
             ],
           );
