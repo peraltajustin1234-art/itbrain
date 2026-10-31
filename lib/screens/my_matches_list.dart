@@ -11,6 +11,8 @@ class MyMatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser!.uid;
+    final theme = Theme.of(context);
+    
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
           .collection('matches')
@@ -21,30 +23,124 @@ class MyMatchesList extends StatelessWidget {
             .where((d) => d.data()['status'] == 'active')
             .toList();
         if (docs.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
-            child: Text('No active matches. Post or accept a challenge!'),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+            child: Text(
+              'No active matches. Post or accept a challenge!',
+              style: TextStyle(color: const Color(0xFF5B6470), fontSize: 14),
+            ),
           );
         }
         return Column(
           children: [
             for (final d in docs)
-              Card(
-                child: ListTile(
-                  title: Text(
-                    'vs ${Map<String, dynamic>.from(d.data()['names']).entries.firstWhere((e) => e.key != uid).value}'
-                    '  (${d.data()['category']})',
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFE3EAF3)),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x145A9FE8),
+                        blurRadius: 20,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
                   ),
-                  subtitle: Text(d.data()['currentTurn'] == uid
-                      ? 'Your turn!'
-                      : 'Waiting for your opponent'),
-                  trailing: d.data()['currentTurn'] == uid
-                      ? const Icon(Icons.notifications_active)
-                      : null,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => MatchScreen(matchId: d.id)),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => MatchScreen(matchId: d.id)),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFDCEBFB),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Icon(
+                                  Icons.sports_esports,
+                                  color: theme.colorScheme.primary,
+                                  size: 24,
+                                ),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${Map<String, dynamic>.from(d.data()['names']).entries.firstWhere((e) => e.key != uid).value}',
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF131C26),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Row(
+                                      children: [
+                                        Icon(Icons.code, size: 14, color: const Color(0xFF5B6470)),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          '${d.data()['category']}',
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            color: Color(0xFF5B6470),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              d.data()['currentTurn'] == uid
+                                  ? Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFDCEBFB),
+                                        borderRadius: BorderRadius.circular(9999),
+                                        border: Border.all(
+                                          color: theme.colorScheme.primary
+                                              .withValues(alpha: 0.3),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'Your turn!',
+                                        style: TextStyle(
+                                          color: theme.colorScheme.primary,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    )
+                                  : const Text(
+                                      'Waiting',
+                                      style: TextStyle(
+                                        color: Color(0xFF717782),
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
