@@ -102,7 +102,7 @@ class _MatchScreenState extends State<MatchScreen> {
 
   // The key makes Flutter start a fresh view for every new turn.
   Widget _myTurn(Map<String, dynamic> m) => MyTurnView(
-        key: ValueKey(m['turn']),
+        key: ValueKey('${m['turn']}-${m['phase']}'),
         matchId: widget.matchId,
         match: m,
       );
@@ -160,7 +160,9 @@ class _MatchScreenState extends State<MatchScreen> {
                       : myTurn
                           ? _myTurn(m)
                           : Center(
-                              child: Text('Waiting for ${names[opponent]}...'),
+                              child: Text(m['phase'] == 'pick'
+                                  ? '${names[opponent]} is choosing a question for you...'
+                                  : '${names[opponent]} is answering your question...'),
                             ),
                 ),
               ],

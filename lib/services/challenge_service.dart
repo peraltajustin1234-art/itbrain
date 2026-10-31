@@ -69,6 +69,8 @@ class ChallengeService {
         'totalTurns': 6,
         'currentTurn': creator,
         'offered': offered,
+        'phase': 'pick',
+        'chosenId': null,
         'used': <String>[],
         'scores': {creator: 0, me.uid: 0},
         'history': <Map<String, dynamic>>[],

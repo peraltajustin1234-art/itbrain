@@ -3,7 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../models/question.dart';
 
-/// Game rules for a battle: picking questions, scoring turns, rewards, forfeit.
+/// Game rules for a battle. A turn has two steps:
+/// 1. the picker chooses which question the opponent must answer (choose)
+/// 2. the opponent answers it against the clock (submitTurn)
 class MatchService {
   static final _db = FirebaseFirestore.instance;
 
@@ -38,13 +40,40 @@ class MatchService {
     };
   }
 
-  /// Saves one finished turn and moves the match forward. It runs as a
-  /// transaction and only counts if it really is this player's turn, so a
+  /// Step 1: the picker chooses the question the opponent will answer.
+  static Future<void> choose({
+    required String matchId,
+    required int expectedTurn,
+    required String questionId,
+  }) async {
+    final me = FirebaseAuth.instance.currentUser!.uid;
+    final ref = _db.collection('matches').doc(matchId);
+
+    await _db.runTransaction((tx) async {
+      final m = (await tx.get(ref)).data()!;
+      if (m['status'] != 'active' ||
+          m['phase'] != 'pick' ||
+          m['currentTurn'] != me ||
+          (m['turn'] as num).toInt() != expectedTurn ||
+          !List<String>.from(m['offered']).contains(questionId)) {
+        return;
+      }
+      final players = List<String>.from(m['players']);
+      tx.update(ref, {
+        'phase': 'answer',
+        'chosenId': questionId,
+        'currentTurn': players.firstWhere((p) => p != me), // opponent answers
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    });
+  }
+
+  /// Step 2: the opponent's answer. Points go to the player who answered.
+  /// It only counts if it really is this player's turn to answer, so a
   /// double tap or a slow connection cannot score a turn twice.
   static Future<void> submitTurn({
     required String matchId,
     required int expectedTurn,
-    required String questionId,
     required bool correct,
     required int points,
     required List<Question> pool,
@@ -55,11 +84,13 @@ class MatchService {
     await _db.runTransaction((tx) async {
       final m = (await tx.get(ref)).data()!;
       if (m['status'] != 'active' ||
+          m['phase'] != 'answer' ||
           m['currentTurn'] != me ||
           (m['turn'] as num).toInt() != expectedTurn) {
         return;
       }
 
+      final questionId = m['chosenId'] as String;
       final players = List<String>.from(m['players']);
       final scores = Map<String, dynamic>.from(m['scores']);
       scores[me] = (scores[me] as num).toInt() + points;
@@ -82,11 +113,12 @@ class MatchService {
         'history': history,
         'used': used,
         'turn': nextTurn,
+        'chosenId': null,
         'updatedAt': FieldValue.serverTimestamp(),
       };
 
       if (nextTurn >= (m['totalTurns'] as num).toInt()) {
-        // Last turn: finish the match and pay the rewards.
+        // Last answer: finish the match and pay the rewards.
         final a = players[0], b = players[1];
         final sa = (scores[a] as num).toInt();
         final sb = (scores[b] as num).toInt();
@@ -98,14 +130,16 @@ class MatchService {
           tx.update(_db.collection('users').doc(uid), _reward(uid, winner));
         }
       } else {
-        updates['currentTurn'] = players.firstWhere((p) => p != me);
+        // Now the player who just answered picks a question for the other.
+        updates['phase'] = 'pick';
+        updates['currentTurn'] = me;
         updates['offered'] = pick(pool, used);
       }
       tx.update(ref, updates);
     });
   }
 
-  /// The current player gives up. The opponent wins.
+  /// A player gives up. The opponent wins.
   static Future<void> forfeit(String matchId) async {
     final me = FirebaseAuth.instance.currentUser!.uid;
     final ref = _db.collection('matches').doc(matchId);

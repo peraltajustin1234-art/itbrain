@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../models/question.dart';
@@ -7,8 +8,8 @@ import '../services/match_service.dart';
 import '../services/question_service.dart';
 import '../services/scoring.dart';
 
-/// Your turn in a match: pick one of 3 questions, answer against the clock,
-/// then send the turn.
+/// Your turn in a match. Either you pick a question for your opponent,
+/// or you answer the question your opponent picked for you.
 class MyTurnView extends StatefulWidget {
   final String matchId;
   final Map<String, dynamic> match;
@@ -20,21 +21,31 @@ class MyTurnView extends StatefulWidget {
 
 class _MyTurnViewState extends State<MyTurnView> {
   static const timeLimit = 15;
-  List<Question> _offered = [];
-  Question? _chosen;
-  int _secondsLeft = timeLimit;
-  int? _picked; // null = not answered, -1 = time ran out
-  bool _failed = false; // true when sending the turn failed
+  final String _me = FirebaseAuth.instance.currentUser!.uid;
+  List<Question> _offered = []; // pick phase: the 3 choices
+  Question? _question; // answer phase: the question I must answer
+  bool _started = false;
+  bool _busy = false;
+  bool _failed = false;
   bool _correct = false;
   int _points = 0;
+  int _secondsLeft = timeLimit;
+  int? _picked; // null = not answered, -1 = time ran out
   Timer? _timer;
 
-  int get _turn => (widget.match['turn'] as num).toInt();
+  Map<String, dynamic> get _m => widget.match;
+  bool get _isPick => _m['phase'] != 'answer';
+  int get _turn => (_m['turn'] as num).toInt();
+
+  String get _opponentName {
+    final names = Map<String, dynamic>.from(_m['names']);
+    return '${names.entries.firstWhere((e) => e.key != _me).value}';
+  }
 
   @override
   void initState() {
     super.initState();
-    _loadOffered();
+    _load();
   }
 
   @override
@@ -43,18 +54,48 @@ class _MyTurnViewState extends State<MyTurnView> {
     super.dispose();
   }
 
-  Future<void> _loadOffered() async {
-    final ids = List<String>.from(widget.match['offered']);
-    final list = <Question>[];
-    for (final id in ids) {
-      list.add(await QuestionService.byId(id));
+  Future<void> _load() async {
+    if (_isPick) {
+      final list = <Question>[];
+      for (final id in List<String>.from(_m['offered'])) {
+        list.add(await QuestionService.byId(id));
+      }
+      if (mounted) setState(() => _offered = list);
+    } else {
+      final q = await QuestionService.byId(_m['chosenId'] as String);
+      if (mounted) setState(() => _question = q);
     }
-    if (mounted) setState(() => _offered = list);
   }
 
-  void _choose(Question q) {
+  // ---- Pick phase: choose what my opponent will answer ----
+  Future<void> _pick(Question q) async {
+    if (_busy) return;
     setState(() {
-      _chosen = q;
+      _busy = true;
+      _failed = false;
+    });
+    try {
+      await MatchService.choose(
+        matchId: widget.matchId,
+        expectedTurn: _turn,
+        questionId: q.id,
+      );
+      // On success the match stream changes and this view is replaced.
+      if (mounted) setState(() => _busy = false);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _failed = true;
+        });
+      }
+    }
+  }
+
+  // ---- Answer phase: answer the question my opponent chose ----
+  void _start() {
+    setState(() {
+      _started = true;
       _secondsLeft = timeLimit;
       _picked = null;
     });
@@ -69,9 +110,9 @@ class _MyTurnViewState extends State<MyTurnView> {
   }
 
   void _answer(int choice) {
-    if (_picked != null || _chosen == null) return;
+    if (_picked != null || _question == null) return;
     _timer?.cancel();
-    _correct = choice == _chosen!.answerIndex;
+    _correct = choice == _question!.answerIndex;
     _points = scoreAnswer(
       correct: _correct,
       secondsLeft: _secondsLeft,
@@ -87,11 +128,10 @@ class _MyTurnViewState extends State<MyTurnView> {
     setState(() => _failed = false);
     try {
       final pool =
-          await QuestionService.byCategory(widget.match['category'] as String);
+          await QuestionService.byCategory(_m['category'] as String);
       await MatchService.submitTurn(
         matchId: widget.matchId,
         expectedTurn: _turn,
-        questionId: _chosen!.id,
         correct: _correct,
         points: _points,
         pool: pool,
@@ -104,36 +144,66 @@ class _MyTurnViewState extends State<MyTurnView> {
 
   Color? _color(int i) {
     if (_picked == null) return null;
-    if (i == _chosen!.answerIndex) return Colors.green.shade200;
+    if (i == _question!.answerIndex) return Colors.green.shade200;
     if (i == _picked) return Colors.red.shade200;
     return null;
   }
 
   @override
   Widget build(BuildContext context) {
-    final q = _chosen;
-    if (q == null) {
-      // Step 1: choose one of the three questions.
-      if (_offered.isEmpty) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      return ListView(
-        children: [
-          Text('Your turn: pick a question',
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          for (final o in _offered)
-            Card(
-              child: ListTile(
-                title: Text(o.text),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _choose(o),
-              ),
+    if (_isPick) return _buildPick(context);
+    return _buildAnswer(context);
+  }
+
+  Widget _buildPick(BuildContext context) {
+    if (_offered.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return ListView(
+      children: [
+        Text('Pick the question $_opponentName has to answer',
+            style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 4),
+        const Text('They get 15 seconds, so choose wisely.'),
+        const SizedBox(height: 8),
+        for (final o in _offered)
+          Card(
+            child: ListTile(
+              title: Text(o.text),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _busy ? null : () => _pick(o),
             ),
-        ],
+          ),
+        if (_failed)
+          const Text(
+              'Could not send your pick. Check your connection and tap again.',
+              style: TextStyle(color: Colors.red)),
+      ],
+    );
+  }
+
+  Widget _buildAnswer(BuildContext context) {
+    final q = _question;
+    if (q == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (!_started) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('$_opponentName picked a question for you',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text('Category: ${q.category}'),
+            Text('You get $timeLimit seconds after you press Start.'),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: _start, child: const Text('Start')),
+          ],
+        ),
       );
     }
-    // Step 2: answer it against the clock.
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
