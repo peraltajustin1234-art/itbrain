@@ -143,10 +143,24 @@ class _MyTurnViewState extends State<MyTurnView> {
   }
 
   Color? _color(int i) {
-    if (_picked == null) return null;
-    if (i == _question!.answerIndex) return Colors.green.shade200;
-    if (i == _picked) return Colors.red.shade200;
-    return null;
+    if (_picked == null) return Colors.white;
+    if (i == _question!.answerIndex) return const Color(0xFF4CAF82); // soft green
+    if (i == _picked) return const Color(0xFFE57373); // soft red
+    return Colors.white;
+  }
+
+  Color? _borderColor(int i) {
+    if (_picked == null) return const Color(0xFFE3EAF3);
+    if (i == _question!.answerIndex) return const Color(0xFF4CAF82);
+    if (i == _picked) return const Color(0xFFE57373);
+    return const Color(0xFFE3EAF3);
+  }
+
+  Color? _textColor(int i) {
+    if (_picked != null && (i == _question!.answerIndex || i == _picked)) {
+      return Colors.white;
+    }
+    return const Color(0xFF131C26);
   }
 
   @override
@@ -156,51 +170,230 @@ class _MyTurnViewState extends State<MyTurnView> {
   }
 
   Widget _buildPick(BuildContext context) {
+    final theme = Theme.of(context);
     if (_offered.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
+    
+
     return ListView(
       children: [
-        Text('Pick the question $_opponentName has to answer',
-            style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 4),
-        const Text('They get 15 seconds, so choose wisely.'),
         const SizedBox(height: 8),
-        for (final o in _offered)
-          Card(
-            child: ListTile(
-              title: Text(o.text),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: _busy ? null : () => _pick(o),
-            ),
+        Text(
+          'Your turn: pick a question',
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: const Color(0xFF131C26),
           ),
-        if (_failed)
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Select the challenge you want to pit against your opponent.',
+          style: TextStyle(
+            fontSize: 14,
+            color: const Color(0xFF717782),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 20),
+        for (var idx = 0; idx < _offered.length; idx++)
+          (() {
+            final o = _offered[idx];
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x145A9FE8),
+                      blurRadius: 20,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: _busy ? null : () => _pick(o),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFDCEBFB),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                idx == 0
+                                    ? Icons.language
+                                    : idx == 1
+                                        ? Icons.lock_outline
+                                        : Icons.hub,
+                                color: theme.colorScheme.primary,
+                                size: 24,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    o.category.toUpperCase(),
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: theme.colorScheme.primary,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    o.text,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF131C26),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF4F8FE),
+                                shape: BoxShape.circle,
+                                border: Border.all(color: const Color(0xFFE3EAF3)),
+                              ),
+                              child: const Icon(
+                                Icons.chevron_right,
+                                color: Color(0xFF717782),
+                                size: 20,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          })(),
+        if (_failed) ...[
+          const SizedBox(height: 8),
           const Text(
-              'Could not send your pick. Check your connection and tap again.',
-              style: TextStyle(color: Colors.red)),
+            'Could not send your pick. Check your connection and tap again.',
+            style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold),
+          ),
+        ],
       ],
     );
   }
 
   Widget _buildAnswer(BuildContext context) {
     final q = _question;
+    final theme = Theme.of(context);
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
     if (q == null) {
       return const Center(child: CircularProgressIndicator());
     }
     if (!_started) {
       return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('$_opponentName picked a question for you',
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: const Color(0xFFE3EAF3)),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x145A9FE8),
+                blurRadius: 24,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFDCEBFB),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.psychology,
+                  size: 40,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                '$_opponentName picked a question for you',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text('Category: ${q.category}'),
-            Text('You get $timeLimit seconds after you press Start.'),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: _start, child: const Text('Start')),
-          ],
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF131C26),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDCEBFB),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  q.category.toUpperCase(),
+                  style: TextStyle(
+                    color: theme.colorScheme.primary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'You get $timeLimit seconds after you press Start.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF717782),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF131C26),
+                    foregroundColor: Colors.white,
+                    shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  onPressed: _start,
+                  child: const Text(
+                    'Start',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -208,24 +401,144 @@ class _MyTurnViewState extends State<MyTurnView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          LinearProgressIndicator(value: _secondsLeft / timeLimit),
-          Text('$_secondsLeft s', textAlign: TextAlign.end),
-          const SizedBox(height: 12),
-          Text(q.text, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'TIME REMAINING',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF717782),
+                  letterSpacing: 0.5,
+                ),
+              ),
+              Row(
+                children: [
+                  const Icon(Icons.timer_outlined, size: 16, color: Color(0xFF5A9FE8)),
+                  const SizedBox(width: 4),
+                  Text(
+                    '$_secondsLeft s',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(9999),
+            child: LinearProgressIndicator(
+              value: _secondsLeft / timeLimit,
+              minHeight: 8,
+              backgroundColor: const Color(0xFFE3EAF3),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                _secondsLeft <= 3 ? const Color(0xFFE57373) : theme.colorScheme.primary,
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            q.text,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF131C26),
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 24),
           for (var i = 0; i < q.options.length; i++)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: FilledButton.tonal(
-                style: FilledButton.styleFrom(backgroundColor: _color(i)),
-                onPressed: _picked == null ? () => _answer(i) : null,
-                child: Text(q.options[i]),
+              padding: const EdgeInsets.only(bottom: 12),
+              child: InkWell(
+                onTap: _picked == null ? () => _answer(i) : null,
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  decoration: BoxDecoration(
+                    color: _color(i),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: _borderColor(i)!,
+                      width: 1.5,
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x145A9FE8),
+                        blurRadius: 10,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: _picked != null && (i == q.answerIndex || i == _picked)
+                              ? Colors.white.withValues(alpha: 0.2)
+                              : const Color(0xFFDCEBFB),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Text(
+                            i < optionLetters.length ? optionLetters[i] : '${i + 1}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: _picked != null && (i == q.answerIndex || i == _picked)
+                                  ? Colors.white
+                                  : theme.colorScheme.primary,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          q.options[i],
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: _textColor(i),
+                          ),
+                        ),
+                      ),
+                      if (_picked != null) ...[
+                        const SizedBox(width: 8),
+                        if (i == q.answerIndex)
+                          const Icon(Icons.check, size: 18, color: Colors.white)
+                        else if (i == _picked)
+                          const Icon(Icons.close, size: 18, color: Colors.white),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
           if (_failed) ...[
-            const Text('Could not send your answer. Check your connection.',
-                style: TextStyle(color: Colors.red)),
-            TextButton(onPressed: _submit, child: const Text('Try again')),
+            const SizedBox(height: 12),
+            const Text(
+              'Could not send your answer. Check your connection.',
+              style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: _submit,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFF131C26),
+                side: const BorderSide(color: Color(0xFFE3EAF3), width: 1.5),
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+              child: const Text('Try again', style: TextStyle(fontWeight: FontWeight.bold)),
+            ),
           ],
         ],
       ),
