@@ -139,6 +139,28 @@ class MatchService {
     });
   }
 
+    /// Deletes all chat messages of a finished match.
+  static Future<void> clearChat(String matchId) async {
+    try {
+      final snap = await _db
+          .collection('matches')
+          .doc(matchId)
+          .collection('messages')
+          .get();
+      final docs = snap.docs;
+      // A batch can hold at most 500 writes, so delete in chunks of 400.
+      for (var i = 0; i < docs.length; i += 400) {
+        final batch = _db.batch();
+        for (final d in docs.skip(i).take(400)) {
+          batch.delete(d.reference);
+        }
+        await batch.commit();
+      }
+    } catch (_) {
+      // Not critical: the match is over either way.
+    }
+  }
+
   /// A player gives up. The opponent wins.
   static Future<void> forfeit(String matchId) async {
     final me = FirebaseAuth.instance.currentUser!.uid;

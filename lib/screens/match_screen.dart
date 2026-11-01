@@ -27,6 +27,7 @@ class _MatchScreenState extends State<MatchScreen> {
   bool _blinking = false; // true during the 2 second blink
   bool _blinkOn = false;
   bool _firstChatSnapshot = true;
+  bool _chatCleared = false;
 
   @override
   void initState() {
@@ -372,6 +373,13 @@ class _MatchScreenState extends State<MatchScreen> {
         final opponent = players.firstWhere((p) => p != _me);
         final active = m['status'] == 'active';
         final myTurn = active && m['currentTurn'] == _me;
+        if (!active && !_chatCleared) {
+          _chatCleared = true;
+          // The match is over: remove its chat messages from the database.
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => MatchService.clearChat(widget.matchId),
+          );
+        }
 
         return Scaffold(
           backgroundColor: const Color(0xFFF4F8FE),
