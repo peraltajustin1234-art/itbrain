@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,80 @@ class MatchScreen extends StatefulWidget {
 
 class _MatchScreenState extends State<MatchScreen> {
   final String _me = FirebaseAuth.instance.currentUser!.uid;
+
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _chatSub;
+  Timer? _blinkTimer;
+  bool _chatOpen = false;
+  bool _unread = false; // chat icon stays filled blue until chat is opened
+  bool _blinking = false; // true during the 2 second blink
+  bool _blinkOn = false;
+  bool _firstChatSnapshot = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _chatSub = FirebaseFirestore.instance
+        .collection('matches')
+        .doc(widget.matchId)
+        .collection('messages')
+        .snapshots()
+        .listen((snap) {
+      if (_firstChatSnapshot) {
+        _firstChatSnapshot = false; // ignore messages that already existed
+        return;
+      }
+      final fromOpponent = snap.docChanges.any((c) =>
+          c.type == DocumentChangeType.added && c.doc.data()?['uid'] != _me);
+      if (fromOpponent && !_chatOpen) _startBlink();
+    });
+  }
+
+  @override
+  void dispose() {
+    _chatSub?.cancel();
+    _blinkTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startBlink() {
+    _blinkTimer?.cancel();
+    var ticks = 0;
+    setState(() {
+      _unread = true;
+      _blinking = true;
+      _blinkOn = true;
+    });
+    _blinkTimer = Timer.periodic(const Duration(milliseconds: 400), (t) {
+      ticks++;
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
+      if (ticks >= 5) {
+        // 5 x 400 ms = 2 seconds: stop blinking, stay filled blue
+        t.cancel();
+        setState(() => _blinking = false);
+      } else {
+        setState(() => _blinkOn = !_blinkOn);
+      }
+    });
+  }
+
+  void _openChat(String myName) {
+    _blinkTimer?.cancel();
+    setState(() {
+      _chatOpen = true;
+      _unread = false;
+      _blinking = false;
+    });
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => ChatSheet(matchId: widget.matchId, myName: myName),
+    ).whenComplete(() {
+      _chatOpen = false;
+    });
+  }
 
   Future<void> _confirmForfeit() async {
     final ok = await showDialog<bool>(
@@ -304,15 +379,15 @@ class _MatchScreenState extends State<MatchScreen> {
             title: Text('vs ${names[opponent]}'),
             actions: [
               IconButton(
-                icon: const Icon(Icons.chat_bubble_outline),
                 tooltip: 'Chat',
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) => ChatSheet(
-                    matchId: widget.matchId,
-                    myName: '${names[_me]}',
-                  ),
+                onPressed: () => _openChat('${names[_me]}'),
+                icon: Icon(
+                  _unread && (!_blinking || _blinkOn)
+                      ? Icons.chat_bubble
+                      : Icons.chat_bubble_outline,
+                  color: _unread && (!_blinking || _blinkOn)
+                      ? const Color(0xFF5A9FE8)
+                      : null,
                 ),
               ),
               if (active)
