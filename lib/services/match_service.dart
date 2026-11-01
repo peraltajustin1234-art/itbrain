@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../models/question.dart';
+import 'period.dart';
 
 /// Game rules for a battle. A turn has two steps:
 /// 1. the picker chooses which question the opponent must answer (choose)
@@ -17,27 +18,54 @@ class MatchService {
     return choices.take(3).map((q) => q.id).toList();
   }
 
-  /// What a player earns when the match ends. winner == null means a tie.
+  /// Duel points a player earns when the match ends. winner == null is a tie.
+  static int _duelPoints(String uid, String? winner) {
+    if (winner == null) return 25;
+    return winner == uid ? 50 : 10;
+  }
+
+  /// What a player earns when the match ends.
   static Map<String, dynamic> _reward(String uid, String? winner) {
+    final pts = _duelPoints(uid, winner);
     if (winner == null) {
       return {
         'xp': FieldValue.increment(30),
-        'points': FieldValue.increment(25),
+        'points': FieldValue.increment(pts),
+        'duelPoints': FieldValue.increment(pts),
       };
     }
     if (winner == uid) {
       return {
         'xp': FieldValue.increment(50),
-        'points': FieldValue.increment(50),
+        'points': FieldValue.increment(pts),
+        'duelPoints': FieldValue.increment(pts),
         'wins': FieldValue.increment(1),
         'badges': FieldValue.arrayUnion(['first_win']),
       };
     }
     return {
       'xp': FieldValue.increment(20),
-      'points': FieldValue.increment(10),
+      'points': FieldValue.increment(pts),
+      'duelPoints': FieldValue.increment(pts),
       'losses': FieldValue.increment(1),
     };
+  }
+
+  /// Adds duel points to this week's and this month's boards:
+  /// boards/{weekKey}/players/{uid} and boards/{monthKey}/players/{uid}.
+  static void _addToBoards(Transaction tx, String uid,
+      Map<String, dynamic>? profile, int pts, bool won) {
+    final data = {
+      'name': profile?['name'] ?? 'Player',
+      'avatar': profile?['avatar'] ?? 0,
+      'points': FieldValue.increment(pts),
+      'wins': FieldValue.increment(won ? 1 : 0),
+    };
+    for (final key in [weekKey(), monthKey()]) {
+      final ref =
+          _db.collection('boards').doc(key).collection('players').doc(uid);
+      tx.set(ref, data, SetOptions(merge: true));
+    }
   }
 
   /// Step 1: the picker chooses the question the opponent will answer.
@@ -126,8 +154,17 @@ class MatchService {
         updates['status'] = 'finished';
         updates['winnerId'] = winner;
         updates['offered'] = <String>[];
+
+        // All reads must happen before the first write in a transaction.
+        final profiles = <String, Map<String, dynamic>?>{};
+        for (final uid in players) {
+          profiles[uid] =
+              (await tx.get(_db.collection('users').doc(uid))).data();
+        }
         for (final uid in players) {
           tx.update(_db.collection('users').doc(uid), _reward(uid, winner));
+          _addToBoards(tx, uid, profiles[uid], _duelPoints(uid, winner),
+              uid == winner);
         }
       } else {
         // Now the player who just answered picks a question for the other.
@@ -139,7 +176,7 @@ class MatchService {
     });
   }
 
-    /// Deletes all chat messages of a finished match.
+  /// Deletes all chat messages of a finished match.
   static Future<void> clearChat(String matchId) async {
     try {
       final snap = await _db
@@ -170,6 +207,8 @@ class MatchService {
       if (m['status'] != 'active') return;
       final winner =
           List<String>.from(m['players']).firstWhere((p) => p != me);
+      final winnerProfile =
+          (await tx.get(_db.collection('users').doc(winner))).data();
       tx.update(ref, {
         'status': 'finished',
         'winnerId': winner,
@@ -178,6 +217,7 @@ class MatchService {
         'updatedAt': FieldValue.serverTimestamp(),
       });
       tx.update(_db.collection('users').doc(winner), _reward(winner, winner));
+      _addToBoards(tx, winner, winnerProfile, _duelPoints(winner, winner), true);
       tx.update(_db.collection('users').doc(me),
           {'losses': FieldValue.increment(1)});
     });

@@ -82,6 +82,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
           final points = (p['points'] as num? ?? 0).toInt();
           final wins = (p['wins'] as num? ?? 0).toInt();
           final losses = (p['losses'] as num? ?? 0).toInt();
+          final duelPoints = (p['duelPoints'] as num? ?? 0).toInt();
           final level = 1 + xp ~/ 100;
           final avatar =
               (p['avatar'] as num? ?? 0).toInt().clamp(0, avatarIcons.length - 1);
@@ -184,6 +185,12 @@ class _LobbyScreenState extends State<LobbyScreen> {
                         const SizedBox(width: 8),
                         Expanded(child: _buildStatCard(context, 'Losses', '$losses', Icons.close)),
                       ],
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: _buildStatCard(context, 'Duel points',
+                          '$duelPoints', Icons.sports_esports),
                     ),
                   ],
                 ),
