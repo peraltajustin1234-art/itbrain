@@ -9,6 +9,7 @@ import '../services/progress_service.dart';
 import 'board_screen.dart';
 import 'my_matches_list.dart';
 import 'solo_screen.dart';
+import 'leaderboard_screen.dart';
 
 const avatarIcons = [
   Icons.computer,
@@ -83,6 +84,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
           final wins = (p['wins'] as num? ?? 0).toInt();
           final losses = (p['losses'] as num? ?? 0).toInt();
           final duelPoints = (p['duelPoints'] as num? ?? 0).toInt();
+          final soloPoints = (p['soloPoints'] as num? ?? 0).toInt();
           final level = 1 + xp ~/ 100;
           final avatar =
               (p['avatar'] as num? ?? 0).toInt().clamp(0, avatarIcons.length - 1);
@@ -187,10 +189,18 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: _buildStatCard(context, 'Duel points',
-                          '$duelPoints', Icons.sports_esports),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildStatCard(context, 'Solo points',
+                              '$soloPoints', Icons.person),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _buildStatCard(context, 'Match points',
+                              '$duelPoints', Icons.sports_esports),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -239,6 +249,15 @@ class _LobbyScreenState extends State<LobbyScreen> {
                 child: const Text('Challenge board'),
               ),
               const SizedBox(height: 20),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LeaderboardScreen()),
+                ),
+                icon: const Icon(Icons.leaderboard),
+                label: const Text('Leaderboard'),
+              ),
             ],
           );
         },

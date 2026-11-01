@@ -65,6 +65,7 @@ class ProgressService {
         tx.update(userRef, {
           'xp': FieldValue.increment(r['xp'] as int),
           'points': FieldValue.increment(r['points'] as int),
+          'soloPoints': FieldValue.increment(r['points'] as int),
         });
       }, timeout: const Duration(seconds: 5));
       return true;
