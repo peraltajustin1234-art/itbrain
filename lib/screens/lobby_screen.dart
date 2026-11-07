@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../services/progress_service.dart';
 import 'board_screen.dart';
+import 'leaderboard_screen.dart';
 import 'my_matches_list.dart';
 import 'solo_screen.dart';
-import 'leaderboard_screen.dart';
 
-const avatarIcons = [
+const List<IconData> avatarIcons = <IconData>[
   Icons.computer,
   Icons.memory,
   Icons.router,
@@ -20,7 +20,7 @@ const avatarIcons = [
   Icons.code,
 ];
 
-const badgeNames = {
+const Map<String, String> badgeNames = <String, String>{
   'first_solo': 'First solo',
   'perfect': 'Perfect round',
   'first_challenge': 'First challenge',
@@ -37,6 +37,7 @@ class LobbyScreen extends StatefulWidget {
 class _LobbyScreenState extends State<LobbyScreen> {
   late final DocumentReference<Map<String, dynamic>> _userDoc;
   Timer? _syncTimer;
+  int _currentAvatar = 0;
 
   @override
   void initState() {
@@ -57,6 +58,58 @@ class _LobbyScreenState extends State<LobbyScreen> {
     super.dispose();
   }
 
+  void _showAvatarDialog(BuildContext context, int currentAvatar) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+          stream: _userDoc.snapshots(),
+          builder: (context, snapshot) {
+            final p = snapshot.data?.data();
+            final selectedAvatar = (p?['avatar'] as num? ?? currentAvatar)
+                .toInt()
+                .clamp(0, avatarIcons.length - 1);
+            final theme = Theme.of(context);
+            return AlertDialog(
+              backgroundColor: Colors.white,
+              surfaceTintColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: const BorderSide(color: Color(0xFFE3EAF3)),
+              ),
+              title: const Text(
+                'Choose avatar',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF131C26),
+                ),
+              ),
+              content: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 4,
+                children: [
+                  for (var i = 0; i < avatarIcons.length; i++)
+                    IconButton(
+                      icon: Icon(avatarIcons[i]),
+                      color: i == selectedAvatar
+                          ? theme.colorScheme.primary
+                          : const Color(0xFF717782),
+                      onPressed: () {
+                        _userDoc.update({'avatar': i});
+                        Navigator.pop(dialogContext);
+                      },
+                    ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -65,10 +118,71 @@ class _LobbyScreenState extends State<LobbyScreen> {
       appBar: AppBar(
         title: const Text('ITBrain'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Log out',
-            onPressed: () => AuthService().signOut(),
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: 'Settings',
+            position: PopupMenuPosition.under,
+            offset: const Offset(0, 8),
+            elevation: 4,
+            shadowColor: const Color(0x145A9FE8),
+            color: Colors.white,
+            surfaceTintColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(color: Color(0xFFE3EAF3)),
+            ),
+            constraints: const BoxConstraints(minWidth: 170),
+            onSelected: (value) {
+              if (value == 'avatar') {
+                _showAvatarDialog(context, _currentAvatar);
+              } else if (value == 'logout') {
+                AuthService().signOut();
+              }
+            },
+            itemBuilder: (context) => [
+              const PopupMenuItem<String>(
+                value: 'avatar',
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.face_outlined,
+                      size: 20,
+                      color: Color(0xFF131C26),
+                    ),
+                    SizedBox(width: 12),
+                    Text(
+                      'Choose avatar',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF131C26),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: 'logout',
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.logout,
+                      size: 20,
+                      color: Color(0xFFBA1A1A),
+                    ),
+                    SizedBox(width: 12),
+                    Text(
+                      'Log out',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFBA1A1A),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -80,7 +194,6 @@ class _LobbyScreenState extends State<LobbyScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           final xp = (p['xp'] as num? ?? 0).toInt();
-          final points = (p['points'] as num? ?? 0).toInt();
           final wins = (p['wins'] as num? ?? 0).toInt();
           final losses = (p['losses'] as num? ?? 0).toInt();
           final duelPoints = (p['duelPoints'] as num? ?? 0).toInt();
@@ -88,7 +201,8 @@ class _LobbyScreenState extends State<LobbyScreen> {
           final level = 1 + xp ~/ 100;
           final avatar =
               (p['avatar'] as num? ?? 0).toInt().clamp(0, avatarIcons.length - 1);
-          final badges = List<String>.from(p['badges'] ?? []);
+          _currentAvatar = avatar;
+          final badges = List<String>.from(p['badges'] as List? ?? const <String>[]);
 
           return ListView(
             padding: const EdgeInsets.all(20),
@@ -125,21 +239,6 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 4,
-                      children: [
-                        for (var i = 0; i < avatarIcons.length; i++)
-                          IconButton(
-                            icon: Icon(avatarIcons[i]),
-                            color: i == avatar
-                                ? theme.colorScheme.primary
-                                : const Color(0xFF717782),
-                            onPressed: () => _userDoc.update({'avatar': i}),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
                     Text(
                       '${p['name']}',
                       style: theme.textTheme.headlineSmall?.copyWith(
@@ -147,22 +246,35 @@ class _LobbyScreenState extends State<LobbyScreen> {
                         color: const Color(0xFF131C26),
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFDCEBFB),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        'Level $level',
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFDCEBFB),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            'Level $level',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
-                      ),
+                        Text(
+                          '$xp XP',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: const Color(0xFF5B6470),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 8),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: LinearProgressIndicator(
@@ -173,14 +285,6 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(child: _buildStatCard(context, 'Total XP', '$xp', Icons.bolt)),
-                        const SizedBox(width: 8),
-                        Expanded(child: _buildStatCard(context, 'Points', '$points', Icons.stars)),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
                     Row(
                       children: [
                         Expanded(child: _buildStatCard(context, 'Wins', '$wins', Icons.emoji_events)),
@@ -234,26 +338,25 @@ class _LobbyScreenState extends State<LobbyScreen> {
               const MyMatchesList(),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () => Navigator.push(
+                onPressed: () => Navigator.push<void>(
                   context,
-                  MaterialPageRoute(builder: (_) => const SoloScreen()),
+                  MaterialPageRoute<void>(builder: (_) => const SoloScreen()),
                 ),
                 child: const Text('Solo practice'),
               ),
               const SizedBox(height: 12),
               OutlinedButton(
-                onPressed: () => Navigator.push(
+                onPressed: () => Navigator.push<void>(
                   context,
-                  MaterialPageRoute(builder: (_) => const BoardScreen()),
+                  MaterialPageRoute<void>(builder: (_) => const BoardScreen()),
                 ),
                 child: const Text('Challenge board'),
               ),
-              const SizedBox(height: 20),
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: () => Navigator.push(
+                onPressed: () => Navigator.push<void>(
                   context,
-                  MaterialPageRoute(builder: (_) => const LeaderboardScreen()),
+                  MaterialPageRoute<void>(builder: (_) => const LeaderboardScreen()),
                 ),
                 icon: const Icon(Icons.leaderboard),
                 label: const Text('Leaderboard'),
