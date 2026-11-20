@@ -44,7 +44,7 @@ class _QuizScreenState extends State<QuizScreen> {
     list.shuffle();
     if (!mounted) return;
     setState(() {
-      _questions = list.take(10).toList();
+            _questions = list.take(10).map((q) => q.shuffled()).toList();
       _loading = false;
     });
     if (_questions.isNotEmpty) _startTimer();

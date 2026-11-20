@@ -62,8 +62,8 @@ class _MyTurnViewState extends State<MyTurnView> {
       }
       if (mounted) setState(() => _offered = list);
     } else {
-      final q = await QuestionService.byId(_m['chosenId'] as String);
-      if (mounted) setState(() => _question = q);
+            final q = await QuestionService.byId(_m['chosenId'] as String);
+      if (mounted) setState(() => _question = q.shuffled());
     }
   }
 

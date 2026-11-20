@@ -20,4 +20,15 @@ class Question {
         options: List<String>.from(json['options'] as List),
         answerIndex: json['answerIndex'] as int,
       );
+
+  Question shuffled() {
+    final order = List<int>.generate(options.length, (i) => i)..shuffle();
+    return Question(
+      id: id,
+      category: category,
+      text: text,
+      options: [for (final i in order) options[i]],
+      answerIndex: order.indexOf(answerIndex),
+    );
+  }
 }
