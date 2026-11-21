@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/badge_service.dart';
 import '../services/progress_service.dart';
+import '../widgets/spider_mascot.dart';
 
 /// Shown after a solo round. Solo pays XP = correct x 10, points = score / 10.
 class ResultScreen extends StatefulWidget {
@@ -68,34 +69,11 @@ class _ResultScreenState extends State<ResultScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Stack(
-                  alignment: Alignment.bottomRight,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFDCEBFB),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.emoji_events,
-                        size: 40,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF4CAF82),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 16,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
+                                SpiderMascot(
+                  size: 120,
+                  mood: widget.total > 0 && widget.correct * 2 >= widget.total
+                      ? SpiderMood.happy
+                      : SpiderMood.sad,
                 ),
                 const SizedBox(height: 16),
                 const Text(

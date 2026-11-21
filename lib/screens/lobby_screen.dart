@@ -10,6 +10,7 @@ import 'board_screen.dart';
 import 'leaderboard_screen.dart';
 import 'my_matches_list.dart';
 import 'solo_screen.dart';
+import '../widgets/spider_mascot.dart';
 
 const List<IconData> avatarIcons = <IconData>[
   Icons.computer,
@@ -207,6 +208,8 @@ class _LobbyScreenState extends State<LobbyScreen> {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
+              const Center(child: SpiderMascot(size: 110)),
+              const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(

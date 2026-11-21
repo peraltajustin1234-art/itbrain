@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../services/match_service.dart';
 import 'chat_sheet.dart';
 import 'my_turn_view.dart';
+import '../widgets/spider_mascot.dart';
 
 /// A turn-based battle. It listens to the match document live, so both
 /// players always see the same state.
@@ -281,17 +282,11 @@ class _MatchScreenState extends State<MatchScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: const Color(0xFFDCEBFB),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.emoji_events,
-                size: 40,
-                color: theme.colorScheme.primary,
-              ),
+                        SpiderMascot(
+              size: 120,
+              mood: winner == null || winner == _me
+                  ? SpiderMood.happy
+                  : SpiderMood.sad,
             ),
             const SizedBox(height: 16),
             Text(
@@ -439,18 +434,7 @@ class _MatchScreenState extends State<MatchScreen> {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(24),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFDCEBFB),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.wifi_protected_setup,
-                                        size: 36,
-                                        color: Color(0xFF5A9FE8),
-                                      ),
-                                    ),
+                                    const SpiderMascot(size: 100),
                                     const SizedBox(height: 20),
                                     const Text(
                                       'Waiting for opponent...',

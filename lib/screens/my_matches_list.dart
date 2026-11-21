@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'match_screen.dart';
+import '../widgets/mascot_empty_state.dart';
 
 /// The lobby list of your active matches, with a "Your turn!" hint.
 class MyMatchesList extends StatelessWidget {
@@ -22,13 +23,11 @@ class MyMatchesList extends StatelessWidget {
         final docs = (snapshot.data?.docs ?? [])
             .where((d) => d.data()['status'] == 'active')
             .toList();
-        if (docs.isEmpty) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-            child: Text(
-              'No active matches. Post or accept a challenge!',
-              style: TextStyle(color: const Color(0xFF5B6470), fontSize: 14),
-            ),
+                if (docs.isEmpty) {
+          return const MascotEmptyState(
+            title: 'No active matches',
+            message: 'Post or accept a challenge!',
+            mascotSize: 100,
           );
         }
         return Column(
