@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/question_service.dart';
+import '../theme/app_colors.dart';
 import 'quiz_screen.dart';
 
 /// Step 1 of solo practice: pick a category.
@@ -26,9 +27,8 @@ class SoloScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F8FE),
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Solo practice')),
       body: FutureBuilder<List<String>>(
         future: QuestionService.categories(),
@@ -49,7 +49,7 @@ class SoloScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE3EAF3)),
+                      border: Border.all(color: AppColors.border),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x145A9FE8),
@@ -63,26 +63,31 @@ class SoloScreen extends StatelessWidget {
                       child: Material(
                         color: Colors.transparent,
                         child: InkWell(
-                          onTap: () => Navigator.push(
+                          onTap: () => Navigator.push<void>(
                             context,
-                            MaterialPageRoute(
+                            MaterialPageRoute<void>(
                                 builder: (_) => QuizScreen(category: c)),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Row(
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFDCEBFB),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(
-                                    _getCategoryIcon(c),
-                                    color: theme.colorScheme.primary,
-                                    size: 24,
-                                  ),
+                                Builder(
+                                  builder: (context) {
+                                    final catColor = AppColors.category(c);
+                                    return Container(
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        color: catColor.withValues(alpha: 0.18),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        _getCategoryIcon(c),
+                                        color: catColor,
+                                        size: 24,
+                                      ),
+                                    );
+                                  },
                                 ),
                                 const SizedBox(width: 16),
                                 Expanded(
@@ -91,21 +96,21 @@ class SoloScreen extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF131C26),
+                                      color: AppColors.navy,
                                     ),
                                   ),
                                 ),
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFF4F8FE),
+                                    color: AppColors.background,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                        color: const Color(0xFFE3EAF3)),
+                                        color: AppColors.border),
                                   ),
                                   child: const Icon(
                                     Icons.chevron_right,
-                                    color: Color(0xFF717782),
+                                    color: AppColors.gray,
                                     size: 20,
                                   ),
                                 ),

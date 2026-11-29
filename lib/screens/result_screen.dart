@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/badge_service.dart';
 import '../services/progress_service.dart';
+import '../theme/app_colors.dart';
 import '../widgets/spider_mascot.dart';
 
 /// Shown after a solo round. Solo pays XP = correct x 10, points = score / 10.
@@ -45,9 +46,8 @@ class _ResultScreenState extends State<ResultScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F8FE),
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Result')),
       body: Center(
         child: SingleChildScrollView(
@@ -55,9 +55,9 @@ class _ResultScreenState extends State<ResultScreen> {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.white,
+              gradient: AppColors.hero,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFE3EAF3)),
+              border: Border.all(color: AppColors.border.withValues(alpha: 0.2)),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x145A9FE8),
@@ -69,7 +69,7 @@ class _ResultScreenState extends State<ResultScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                                SpiderMascot(
+                SpiderMascot(
                   size: 120,
                   mood: widget.total > 0 && widget.correct * 2 >= widget.total
                       ? SpiderMood.happy
@@ -81,7 +81,7 @@ class _ResultScreenState extends State<ResultScreen> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF5A9FE8),
+                    color: AppColors.pale,
                     letterSpacing: 1.0,
                   ),
                 ),
@@ -91,7 +91,7 @@ class _ResultScreenState extends State<ResultScreen> {
                   style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF131C26),
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -99,9 +99,9 @@ class _ResultScreenState extends State<ResultScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF4F8FE),
+                    color: Colors.white.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFE3EAF3)),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
                   ),
                   child: Column(
                     children: [
@@ -110,7 +110,7 @@ class _ResultScreenState extends State<ResultScreen> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF717782),
+                          color: AppColors.pale,
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -120,7 +120,7 @@ class _ResultScreenState extends State<ResultScreen> {
                         style: const TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF131C26),
+                          color: Colors.white,
                         ),
                       ),
                     ],
@@ -130,31 +130,31 @@ class _ResultScreenState extends State<ResultScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCEBFB),
+                    color: AppColors.pale.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(9999),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.bolt, size: 16, color: Color(0xFF5A9FE8)),
+                      const Icon(Icons.bolt, size: 16, color: AppColors.amber),
                       const SizedBox(width: 4),
                       Text(
                         '+$xp XP',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: theme.colorScheme.primary,
+                          color: AppColors.amber,
                           fontSize: 14,
                         ),
                       ),
                       const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),
-                        child: Text('•', style: TextStyle(color: Color(0xFF717782))),
+                        child: Text('•', style: TextStyle(color: AppColors.pale)),
                       ),
                       Text(
                         '+$points points',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: theme.colorScheme.primary,
+                          color: AppColors.amber,
                           fontSize: 14,
                         ),
                       ),
@@ -167,7 +167,7 @@ class _ResultScreenState extends State<ResultScreen> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF717782),
+                    color: AppColors.pale,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -176,8 +176,8 @@ class _ResultScreenState extends State<ResultScreen> {
                   width: double.infinity,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF131C26),
-                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppColors.navy,
                       shape: const StadiumBorder(),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),

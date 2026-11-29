@@ -7,6 +7,7 @@ import '../models/question.dart';
 import '../services/match_service.dart';
 import '../services/question_service.dart';
 import '../services/scoring.dart';
+import '../theme/app_colors.dart';
 
 /// Your turn in a match. Either you pick a question for your opponent,
 /// or you answer the question your opponent picked for you.
@@ -144,23 +145,23 @@ class _MyTurnViewState extends State<MyTurnView> {
 
   Color? _color(int i) {
     if (_picked == null) return Colors.white;
-    if (i == _question!.answerIndex) return const Color(0xFF4CAF82); // soft green
-    if (i == _picked) return const Color(0xFFE57373); // soft red
+    if (i == _question!.answerIndex) return AppColors.mint;
+    if (i == _picked) return AppColors.coral;
     return Colors.white;
   }
 
   Color? _borderColor(int i) {
-    if (_picked == null) return const Color(0xFFE3EAF3);
-    if (i == _question!.answerIndex) return const Color(0xFF4CAF82);
-    if (i == _picked) return const Color(0xFFE57373);
-    return const Color(0xFFE3EAF3);
+    if (_picked == null) return AppColors.border;
+    if (i == _question!.answerIndex) return AppColors.mint;
+    if (i == _picked) return AppColors.coral;
+    return AppColors.border;
   }
 
   Color? _textColor(int i) {
     if (_picked != null && (i == _question!.answerIndex || i == _picked)) {
       return Colors.white;
     }
-    return const Color(0xFF131C26);
+    return AppColors.navy;
   }
 
   @override
@@ -174,7 +175,6 @@ class _MyTurnViewState extends State<MyTurnView> {
     if (_offered.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
-    
 
     return ListView(
       children: [
@@ -183,15 +183,15 @@ class _MyTurnViewState extends State<MyTurnView> {
           'Your turn: pick a question',
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
-            color: const Color(0xFF131C26),
+            color: AppColors.navy,
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+        const Text(
           'Select the challenge you want to pit against your opponent.',
           style: TextStyle(
             fontSize: 14,
-            color: const Color(0xFF717782),
+            color: AppColors.gray,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -199,13 +199,14 @@ class _MyTurnViewState extends State<MyTurnView> {
         for (var idx = 0; idx < _offered.length; idx++)
           (() {
             final o = _offered[idx];
+            final catColor = AppColors.category(o.category);
             return Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  border: Border.all(color: AppColors.border),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x145A9FE8),
@@ -226,8 +227,8 @@ class _MyTurnViewState extends State<MyTurnView> {
                           children: [
                             Container(
                               padding: const EdgeInsets.all(12),
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFDCEBFB),
+                              decoration: BoxDecoration(
+                                color: catColor.withValues(alpha: 0.18),
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(
@@ -236,7 +237,7 @@ class _MyTurnViewState extends State<MyTurnView> {
                                     : idx == 1
                                         ? Icons.lock_outline
                                         : Icons.hub,
-                                color: theme.colorScheme.primary,
+                                color: catColor,
                                 size: 24,
                               ),
                             ),
@@ -250,7 +251,7 @@ class _MyTurnViewState extends State<MyTurnView> {
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
-                                      color: theme.colorScheme.primary,
+                                      color: catColor,
                                       letterSpacing: 0.5,
                                     ),
                                   ),
@@ -260,7 +261,7 @@ class _MyTurnViewState extends State<MyTurnView> {
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF131C26),
+                                      color: AppColors.navy,
                                     ),
                                   ),
                                 ],
@@ -270,13 +271,13 @@ class _MyTurnViewState extends State<MyTurnView> {
                             Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF4F8FE),
+                                color: AppColors.background,
                                 shape: BoxShape.circle,
-                                border: Border.all(color: const Color(0xFFE3EAF3)),
+                                border: Border.all(color: AppColors.border),
                               ),
                               child: const Icon(
                                 Icons.chevron_right,
-                                color: Color(0xFF717782),
+                                color: AppColors.gray,
                                 size: 20,
                               ),
                             ),
@@ -293,7 +294,7 @@ class _MyTurnViewState extends State<MyTurnView> {
           const SizedBox(height: 8),
           const Text(
             'Could not send your pick. Check your connection and tap again.',
-            style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold),
+            style: TextStyle(color: AppColors.coral, fontWeight: FontWeight.bold),
           ),
         ],
       ],
@@ -302,20 +303,20 @@ class _MyTurnViewState extends State<MyTurnView> {
 
   Widget _buildAnswer(BuildContext context) {
     final q = _question;
-    final theme = Theme.of(context);
     const optionLetters = ['A', 'B', 'C', 'D'];
 
     if (q == null) {
       return const Center(child: CircularProgressIndicator());
     }
     if (!_started) {
+      final catColor = AppColors.category(q.category);
       return Center(
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: const Color(0xFFE3EAF3)),
+            border: Border.all(color: AppColors.border),
             boxShadow: const [
               BoxShadow(
                 color: Color(0x145A9FE8),
@@ -330,13 +331,13 @@ class _MyTurnViewState extends State<MyTurnView> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: const BoxDecoration(
-                  color: Color(0xFFDCEBFB),
+                  color: AppColors.pale,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.psychology,
                   size: 40,
-                  color: theme.colorScheme.primary,
+                  color: AppColors.blue,
                 ),
               ),
               const SizedBox(height: 16),
@@ -346,32 +347,32 @@ class _MyTurnViewState extends State<MyTurnView> {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF131C26),
+                  color: AppColors.navy,
                 ),
               ),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDCEBFB),
+                  color: catColor.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   q.category.toUpperCase(),
                   style: TextStyle(
-                    color: theme.colorScheme.primary,
+                    color: catColor,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
               const SizedBox(height: 12),
-              Text(
+              const Text(
                 'You get $timeLimit seconds after you press Start.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF717782),
+                  color: AppColors.gray,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -380,7 +381,7 @@ class _MyTurnViewState extends State<MyTurnView> {
                 width: double.infinity,
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF131C26),
+                    backgroundColor: AppColors.navy,
                     foregroundColor: Colors.white,
                     shape: const StadiumBorder(),
                     padding: const EdgeInsets.symmetric(vertical: 16),
@@ -409,20 +410,20 @@ class _MyTurnViewState extends State<MyTurnView> {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF717782),
+                  color: AppColors.gray,
                   letterSpacing: 0.5,
                 ),
               ),
               Row(
                 children: [
-                  const Icon(Icons.timer_outlined, size: 16, color: Color(0xFF5A9FE8)),
+                  const Icon(Icons.timer_outlined, size: 16, color: AppColors.blue),
                   const SizedBox(width: 4),
                   Text(
                     '$_secondsLeft s',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: theme.colorScheme.primary,
+                      color: AppColors.blue,
                     ),
                   ),
                 ],
@@ -435,9 +436,11 @@ class _MyTurnViewState extends State<MyTurnView> {
             child: LinearProgressIndicator(
               value: _secondsLeft / timeLimit,
               minHeight: 8,
-              backgroundColor: const Color(0xFFE3EAF3),
+              backgroundColor: AppColors.border,
               valueColor: AlwaysStoppedAnimation<Color>(
-                _secondsLeft <= 3 ? const Color(0xFFE57373) : theme.colorScheme.primary,
+                _secondsLeft <= 4
+                    ? AppColors.coral
+                    : (_secondsLeft <= 8 ? AppColors.amber : AppColors.mint),
               ),
             ),
           ),
@@ -447,7 +450,7 @@ class _MyTurnViewState extends State<MyTurnView> {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF131C26),
+              color: AppColors.navy,
               height: 1.3,
             ),
           ),
@@ -483,7 +486,7 @@ class _MyTurnViewState extends State<MyTurnView> {
                         decoration: BoxDecoration(
                           color: _picked != null && (i == q.answerIndex || i == _picked)
                               ? Colors.white.withValues(alpha: 0.2)
-                              : const Color(0xFFDCEBFB),
+                              : AppColors.pale,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -493,7 +496,7 @@ class _MyTurnViewState extends State<MyTurnView> {
                               fontWeight: FontWeight.bold,
                               color: _picked != null && (i == q.answerIndex || i == _picked)
                                   ? Colors.white
-                                  : theme.colorScheme.primary,
+                                  : AppColors.blue,
                               fontSize: 13,
                             ),
                           ),
@@ -526,14 +529,14 @@ class _MyTurnViewState extends State<MyTurnView> {
             const SizedBox(height: 12),
             const Text(
               'Could not send your answer. Check your connection.',
-              style: TextStyle(color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold),
+              style: TextStyle(color: AppColors.coral, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             OutlinedButton(
               onPressed: _submit,
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF131C26),
-                side: const BorderSide(color: Color(0xFFE3EAF3), width: 1.5),
+                foregroundColor: AppColors.navy,
+                side: const BorderSide(color: AppColors.border, width: 1.5),
                 shape: const StadiumBorder(),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),

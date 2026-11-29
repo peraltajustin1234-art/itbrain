@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../services/challenge_service.dart';
 import '../services/question_service.dart';
+import '../theme/app_colors.dart';
 import 'match_screen.dart';
 
 /// The challenge board: post a challenge, or tap Fight on someone else's.
@@ -44,9 +45,9 @@ class BoardScreen extends StatelessWidget {
     try {
       final matchId = await ChallengeService.accept(challengeId);
       if (context.mounted) {
-        Navigator.push(
+        Navigator.push<void>(
           context,
-          MaterialPageRoute(builder: (_) => MatchScreen(matchId: matchId)),
+          MaterialPageRoute<void>(builder: (_) => MatchScreen(matchId: matchId)),
         );
       }
     } catch (e) {
@@ -57,13 +58,12 @@ class BoardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final me = FirebaseAuth.instance.currentUser!.uid;
-    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F8FE),
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Challenge board')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _create(context),
-        backgroundColor: const Color(0xFF131C26),
+        backgroundColor: AppColors.navy,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
         label: const Text('Post challenge'),
@@ -101,7 +101,7 @@ class BoardScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE3EAF3)),
+                      border: Border.all(color: AppColors.border),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x145A9FE8),
@@ -117,21 +117,27 @@ class BoardScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFDCEBFB),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  '${d.data()['category']}',
-                                  style: TextStyle(
-                                    color: theme.colorScheme.primary,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
+                              Builder(
+                                builder: (context) {
+                                  final cat = '${d.data()['category']}';
+                                  final catColor = AppColors.category(cat);
+                                  return Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: catColor.withValues(alpha: 0.18),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Text(
+                                      cat,
+                                      style: TextStyle(
+                                        color: catColor,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  );
+                                },
                               ),
                               const SizedBox(height: 8),
                               Text(
@@ -139,7 +145,7 @@ class BoardScreen extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF131C26),
+                                  color: AppColors.navy,
                                 ),
                               ),
                             ],
@@ -151,9 +157,9 @@ class BoardScreen extends StatelessWidget {
                                 onPressed: () =>
                                     ChallengeService.cancel(d.id),
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: const Color(0xFF131C26),
+                                  foregroundColor: AppColors.navy,
                                   side: const BorderSide(
-                                      color: Color(0xFFE3EAF3), width: 1.5),
+                                      color: AppColors.border, width: 1.5),
                                   shape: const StadiumBorder(),
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 20, vertical: 12),
@@ -168,7 +174,7 @@ class BoardScreen extends StatelessWidget {
                             : FilledButton(
                                 onPressed: () => _fight(context, d.id),
                                 style: FilledButton.styleFrom(
-                                  backgroundColor: const Color(0xFF131C26),
+                                  backgroundColor: AppColors.navy,
                                   foregroundColor: Colors.white,
                                   shape: const StadiumBorder(),
                                   padding: const EdgeInsets.symmetric(

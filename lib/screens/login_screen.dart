@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
+import '../theme/app_colors.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -96,9 +97,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -118,24 +119,24 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: 76,
                           height: 76,
                           decoration: BoxDecoration(
-                            color: colorScheme.primaryContainer.withValues(alpha: 0.35),
+                            color: AppColors.pale,
                             borderRadius: BorderRadius.circular(22),
                             border: Border.all(
-                              color: colorScheme.outlineVariant,
+                              color: AppColors.border,
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: colorScheme.primary.withValues(alpha: 0.08),
+                                color: AppColors.blue.withValues(alpha: 0.08),
                                 blurRadius: 16,
                                 offset: const Offset(0, 4),
                               ),
                             ],
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.psychology_rounded,
                             size: 42,
-                            color: colorScheme.primary,
+                            color: AppColors.blue,
                           ),
                         ),
                         Positioned(
@@ -145,10 +146,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             width: 12,
                             height: 12,
                             decoration: BoxDecoration(
-                              color: colorScheme.tertiary,
+                              color: AppColors.mint,
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: colorScheme.surface,
+                                color: Colors.white,
                                 width: 2,
                               ),
                             ),
@@ -163,7 +164,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: colorScheme.onSurface,
+                      color: AppColors.navy,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -172,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Level up your tech knowledge',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                      color: AppColors.gray,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -183,9 +184,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         horizontal: 12,
                         vertical: 4,
                       ),
-                      decoration: ShapeDecoration(
-                        color: colorScheme.primaryContainer.withValues(alpha: 0.4),
-                        shape: const StadiumBorder(),
+                      decoration: const ShapeDecoration(
+                        color: AppColors.pale,
+                        shape: StadiumBorder(),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -193,8 +194,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           Container(
                             width: 6,
                             height: 6,
-                            decoration: BoxDecoration(
-                              color: colorScheme.primary,
+                            decoration: const BoxDecoration(
+                              color: AppColors.blue,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -202,7 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             'Live Battle Arena Active',
                             style: theme.textTheme.labelSmall?.copyWith(
-                              color: colorScheme.primary,
+                              color: AppColors.blue,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 0.2,
                             ),
@@ -217,20 +218,20 @@ class _LoginScreenState extends State<LoginScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: colorScheme.surface,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: colorScheme.outlineVariant,
+                        color: AppColors.border,
                         width: 1,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: colorScheme.primary.withValues(alpha: 0.06),
+                          color: AppColors.blue.withValues(alpha: 0.06),
                           blurRadius: 20,
                           offset: const Offset(0, 4),
                         ),
                         BoxShadow(
-                          color: colorScheme.shadow.withValues(alpha: 0.04),
+                          color: AppColors.navy.withValues(alpha: 0.04),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -244,19 +245,19 @@ class _LoginScreenState extends State<LoginScreen> {
                             'Player Handle',
                             style: theme.textTheme.labelMedium?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: colorScheme.onSurface,
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 6),
                           TextField(
                             controller: _name,
                             textInputAction: TextInputAction.next,
-                            decoration: InputDecoration(
+                            decoration: const InputDecoration(
                               hintText: 'Display name (e.g. dev_master)',
                               prefixIcon: Icon(
                                 Icons.alternate_email_rounded,
                                 size: 20,
-                                color: colorScheme.outline,
+                                color: AppColors.gray,
                               ),
                             ),
                           ),
@@ -267,7 +268,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           'Email Address',
                           style: theme.textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.w600,
-                            color: colorScheme.onSurface,
+                            color: AppColors.navy,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -275,12 +276,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           controller: _email,
                           keyboardType: TextInputType.emailAddress,
                           textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
+                          decoration: const InputDecoration(
                             hintText: 'name@domain.com',
                             prefixIcon: Icon(
                               Icons.mail_outline_rounded,
                               size: 20,
-                              color: colorScheme.outline,
+                              color: AppColors.gray,
                             ),
                           ),
                         ),
@@ -293,7 +294,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               'Password',
                               style: theme.textTheme.labelMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
-                                color: colorScheme.onSurface,
+                                color: AppColors.navy,
                               ),
                             ),
                             if (!_isSignUp)
@@ -308,7 +309,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   child: Text(
                                     'Forgot password?',
                                     style: theme.textTheme.labelMedium?.copyWith(
-                                      color: colorScheme.primary,
+                                      color: AppColors.blue,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -323,10 +324,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           onSubmitted: (_) => _submit(),
                           decoration: InputDecoration(
                             hintText: 'Password (6+ characters)',
-                            prefixIcon: Icon(
+                            prefixIcon: const Icon(
                               Icons.lock_outline_rounded,
                               size: 20,
-                              color: colorScheme.outline,
+                              color: AppColors.gray,
                             ),
                             suffixIcon: IconButton(
                               icon: Icon(
@@ -334,7 +335,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
                                 size: 20,
-                                color: colorScheme.outline,
+                                color: AppColors.gray,
                               ),
                               onPressed: () => setState(
                                 () => _obscurePassword = !_obscurePassword,
@@ -347,29 +348,29 @@ class _LoginScreenState extends State<LoginScreen> {
                           Container(
                             margin: const EdgeInsets.only(top: 14),
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
+                               horizontal: 12,
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: colorScheme.errorContainer.withValues(alpha: 0.4),
+                              color: AppColors.coral.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: colorScheme.error.withValues(alpha: 0.25),
+                                color: AppColors.coral.withValues(alpha: 0.4),
                               ),
                             ),
                             child: Row(
                               children: [
-                                Icon(
+                                const Icon(
                                   Icons.error_outline_rounded,
                                   size: 18,
-                                  color: colorScheme.error,
+                                  color: AppColors.coral,
                                 ),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
                                     _error!,
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                      color: colorScheme.error,
+                                      color: AppColors.coral,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -386,25 +387,25 @@ class _LoginScreenState extends State<LoginScreen> {
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: colorScheme.tertiaryContainer.withValues(alpha: 0.2),
+                              color: AppColors.mint.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: colorScheme.tertiary.withValues(alpha: 0.3),
+                                color: AppColors.mint.withValues(alpha: 0.4),
                               ),
                             ),
                             child: Row(
                               children: [
-                                Icon(
+                                const Icon(
                                   Icons.check_circle_outline_rounded,
                                   size: 18,
-                                  color: colorScheme.tertiary,
+                                  color: AppColors.mint,
                                 ),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
                                     _info!,
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                      color: colorScheme.tertiary,
+                                      color: AppColors.mint,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -418,14 +419,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(
                           height: 52,
                           child: FilledButton(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.navy,
+                              foregroundColor: Colors.white,
+                            ),
                             onPressed: _busy ? null : _submit,
                             child: _busy
-                                ? SizedBox(
+                                ? const SizedBox(
                                     width: 20,
                                     height: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      color: colorScheme.onPrimary,
+                                      color: Colors.white,
                                     ),
                                   )
                                 : Row(
@@ -434,7 +439,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       Text(
                                         _isSignUp ? 'Sign up' : 'Log in',
                                         style: theme.textTheme.titleMedium?.copyWith(
-                                          color: colorScheme.onPrimary,
+                                          color: Colors.white,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
@@ -462,7 +467,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ? 'Already have an account?'
                             : "Don't have an account?",
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
+                          color: AppColors.gray,
                         ),
                       ),
                       TextButton(
@@ -478,7 +483,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           _isSignUp ? 'Log in' : 'Create an account',
                           style: theme.textTheme.labelLarge?.copyWith(
-                            color: colorScheme.primary,
+                            color: AppColors.blue,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

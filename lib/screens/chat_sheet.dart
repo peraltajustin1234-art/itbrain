@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
+
 /// A simple chat for one match. Messages live in matches/{id}/messages.
 class ChatSheet extends StatefulWidget {
   final String matchId;
@@ -77,7 +79,7 @@ class _ChatSheetState extends State<ChatSheet> {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFC1C7D2),
+                color: AppColors.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -88,7 +90,7 @@ class _ChatSheetState extends State<ChatSheet> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF131C26),
+                  color: AppColors.navy,
                 ),
               ),
             ),
@@ -110,7 +112,7 @@ class _ChatSheetState extends State<ChatSheet> {
                     return const Center(
                       child: Text(
                         'Say hi to your opponent!',
-                        style: TextStyle(color: Color(0xFF717782)),
+                        style: TextStyle(color: AppColors.gray),
                       ),
                     );
                   }
@@ -150,8 +152,8 @@ class _ChatSheetState extends State<ChatSheet> {
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold,
                                       color: isMe
-                                          ? const Color(0xFF0061A4)
-                                          : const Color(0xFF131C26),
+                                          ? AppColors.blue
+                                          : AppColors.navy,
                                     ),
                                   ),
                                 ),
@@ -163,8 +165,8 @@ class _ChatSheetState extends State<ChatSheet> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: isMe
-                                        ? const Color(0xFFD6E6FF)
-                                        : const Color(0xFFEEF4FF),
+                                        ? AppColors.pale
+                                        : AppColors.paleLight,
                                     borderRadius: BorderRadius.circular(20),
                                     boxShadow: const [
                                       BoxShadow(
@@ -178,7 +180,7 @@ class _ChatSheetState extends State<ChatSheet> {
                                     '${d.data()['text']}',
                                     style: const TextStyle(
                                       fontSize: 16,
-                                      color: Color(0xFF131C26),
+                                      color: AppColors.navy,
                                       height: 1.3,
                                     ),
                                   ),
@@ -192,7 +194,7 @@ class _ChatSheetState extends State<ChatSheet> {
                                       style: const TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF717782),
+                                        color: AppColors.gray,
                                       ),
                                     ),
                                   ),
@@ -226,7 +228,7 @@ class _ChatSheetState extends State<ChatSheet> {
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF4FF),
+                        color: AppColors.paleLight,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: TextField(
@@ -234,12 +236,12 @@ class _ChatSheetState extends State<ChatSheet> {
                         onSubmitted: (_) => _send(),
                         style: const TextStyle(
                           fontSize: 15,
-                          color: Color(0xFF131C26),
+                          color: AppColors.navy,
                         ),
                         decoration: const InputDecoration(
                           hintText: 'Type a message...',
                           hintStyle: TextStyle(
-                            color: Color(0xFF717782),
+                            color: AppColors.gray,
                             fontSize: 15,
                           ),
                           border: InputBorder.none,
@@ -255,7 +257,7 @@ class _ChatSheetState extends State<ChatSheet> {
                   ),
                   const SizedBox(width: 8),
                   Material(
-                    color: const Color(0xFF131C26),
+                    color: AppColors.navy,
                     shape: const CircleBorder(),
                     clipBehavior: Clip.antiAlias,
                     child: IconButton(
@@ -280,7 +282,7 @@ class _ChatSheetState extends State<ChatSheet> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0xFFEEF4FF),
+          color: AppColors.paleLight,
           borderRadius: BorderRadius.circular(9999),
         ),
         child: Text(
@@ -288,7 +290,7 @@ class _ChatSheetState extends State<ChatSheet> {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF131C26),
+            color: AppColors.navy,
           ),
         ),
       ),

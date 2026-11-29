@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../models/question.dart';
 import '../services/question_service.dart';
 import '../services/scoring.dart';
+import '../theme/app_colors.dart';
 import 'result_screen.dart';
 
 /// Step 2 of solo practice: up to 10 questions, 15 seconds each.
@@ -95,9 +96,9 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _finish() {
-    Navigator.pushReplacement(
+    Navigator.pushReplacement<void, void>(
       context,
-      MaterialPageRoute(
+      MaterialPageRoute<void>(
         builder: (_) => ResultScreen(
           score: _score,
           correct: _correctCount,
@@ -109,37 +110,36 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Color? _color(int i, Question q) {
     if (_picked == null) return Colors.white;
-    if (i == q.answerIndex) return const Color(0xFF4CAF82); // soft green
-    if (i == _picked) return const Color(0xFFE57373); // soft red
+    if (i == q.answerIndex) return AppColors.mint;
+    if (i == _picked) return AppColors.coral;
     return Colors.white;
   }
 
   Color? _borderColor(int i, Question q) {
-    if (_picked == null) return const Color(0xFFE3EAF3);
-    if (i == q.answerIndex) return const Color(0xFF4CAF82);
-    if (i == _picked) return const Color(0xFFE57373);
-    return const Color(0xFFE3EAF3);
+    if (_picked == null) return AppColors.border;
+    if (i == q.answerIndex) return AppColors.mint;
+    if (i == _picked) return AppColors.coral;
+    return AppColors.border;
   }
 
   Color? _textColor(int i, Question q) {
     if (_picked != null && (i == q.answerIndex || i == _picked)) {
       return Colors.white;
     }
-    return const Color(0xFF131C26);
+    return AppColors.navy;
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     if (_loading) {
       return const Scaffold(
-        backgroundColor: Color(0xFFF4F8FE),
+        backgroundColor: AppColors.background,
         body: Center(child: CircularProgressIndicator()),
       );
     }
     if (_questions.isEmpty) {
       return Scaffold(
-        backgroundColor: const Color(0xFFF4F8FE),
+        backgroundColor: AppColors.background,
         appBar: AppBar(),
         body: const Center(child: Text('No questions in this category yet')),
       );
@@ -148,7 +148,7 @@ class _QuizScreenState extends State<QuizScreen> {
     const optionLetters = ['A', 'B', 'C', 'D'];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F8FE),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(widget.category),
         actions: [
@@ -158,13 +158,13 @@ class _QuizScreenState extends State<QuizScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDCEBFB),
+                  color: AppColors.pale,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
                   '${_index + 1} / ${_questions.length}',
-                  style: TextStyle(
-                    color: theme.colorScheme.primary,
+                  style: const TextStyle(
+                    color: AppColors.blue,
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                   ),
@@ -187,20 +187,20 @@ class _QuizScreenState extends State<QuizScreen> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF717782),
+                    color: AppColors.gray,
                     letterSpacing: 0.5,
                   ),
                 ),
                 Row(
                   children: [
-                    const Icon(Icons.timer_outlined, size: 16, color: Color(0xFF5A9FE8)),
+                    const Icon(Icons.timer_outlined, size: 16, color: AppColors.blue),
                     const SizedBox(width: 4),
                     Text(
                       '$_secondsLeft s',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.primary,
+                        color: AppColors.blue,
                       ),
                     ),
                   ],
@@ -213,9 +213,11 @@ class _QuizScreenState extends State<QuizScreen> {
               child: LinearProgressIndicator(
                 value: _secondsLeft / timeLimit,
                 minHeight: 8,
-                backgroundColor: const Color(0xFFE3EAF3),
+                backgroundColor: AppColors.border,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  _secondsLeft <= 3 ? const Color(0xFFE57373) : theme.colorScheme.primary,
+                  _secondsLeft <= 4
+                      ? AppColors.coral
+                      : (_secondsLeft <= 8 ? AppColors.amber : AppColors.mint),
                 ),
               ),
             ),
@@ -225,7 +227,7 @@ class _QuizScreenState extends State<QuizScreen> {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF131C26),
+                color: AppColors.navy,
                 height: 1.3,
               ),
             ),
@@ -261,7 +263,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           decoration: BoxDecoration(
                             color: _picked != null && (i == q.answerIndex || i == _picked)
                                 ? Colors.white.withValues(alpha: 0.2)
-                                : const Color(0xFFDCEBFB),
+                                : AppColors.pale,
                             shape: BoxShape.circle,
                           ),
                           child: Center(
@@ -271,7 +273,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                 fontWeight: FontWeight.bold,
                                 color: _picked != null && (i == q.answerIndex || i == _picked)
                                     ? Colors.white
-                                    : theme.colorScheme.primary,
+                                    : AppColors.blue,
                                 fontSize: 13,
                               ),
                             ),

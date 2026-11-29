@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/match_service.dart';
+import '../theme/app_colors.dart';
 import 'chat_sheet.dart';
 import 'my_turn_view.dart';
 import '../widgets/spider_mascot.dart';
@@ -109,7 +110,10 @@ class _MatchScreenState extends State<MatchScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Forfeit'),
+            child: const Text(
+              'Forfeit',
+              style: TextStyle(color: AppColors.coral),
+            ),
           ),
         ],
       ),
@@ -119,7 +123,6 @@ class _MatchScreenState extends State<MatchScreen> {
 
   Widget _playerScore(
       String p, Map<String, dynamic> names, Map<String, dynamic> scores) {
-    final theme = Theme.of(context);
     return Column(
       children: [
         Row(
@@ -132,7 +135,7 @@ class _MatchScreenState extends State<MatchScreen> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF131C26),
+                  color: AppColors.navy,
                 ),
               ),
             ),
@@ -142,15 +145,15 @@ class _MatchScreenState extends State<MatchScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDCEBFB),
+                  color: AppColors.pale,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
+                child: const Text(
                   'YOU',
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: theme.colorScheme.primary,
+                    color: AppColors.blue,
                   ),
                 ),
               ),
@@ -164,8 +167,8 @@ class _MatchScreenState extends State<MatchScreen> {
             fontSize: 32,
             fontWeight: FontWeight.bold,
             color: p == _me
-                ? theme.colorScheme.primary
-                : const Color(0xFF131C26),
+                ? AppColors.blue
+                : AppColors.navy,
           ),
         ),
       ],
@@ -176,14 +179,13 @@ class _MatchScreenState extends State<MatchScreen> {
       Map<String, dynamic> scores, List<String> players) {
     final total = (m['totalTurns'] as num).toInt();
     final turn = (m['turn'] as num).toInt();
-    final theme = Theme.of(context);
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE3EAF3)),
+        border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
             color: Color(0x145A9FE8),
@@ -200,16 +202,16 @@ class _MatchScreenState extends State<MatchScreen> {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF4F8FE),
+                  color: AppColors.lavender.withValues(alpha: 0.18),
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  border: Border.all(color: AppColors.lavender.withValues(alpha: 0.4)),
                 ),
                 child: const Text(
                   'VS',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF717782),
+                    color: AppColors.lavender,
                   ),
                 ),
               ),
@@ -220,14 +222,18 @@ class _MatchScreenState extends State<MatchScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFF4F8FE),
+              color: AppColors.lavender.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE3EAF3)),
+              border: Border.all(color: AppColors.lavender.withValues(alpha: 0.4)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.hub, size: 14, color: theme.colorScheme.primary),
+                Icon(
+                  Icons.hub,
+                  size: 14,
+                  color: AppColors.category(m['category'] as String? ?? ''),
+                ),
                 const SizedBox(width: 6),
                 Text(
                   m['status'] == 'active'
@@ -236,7 +242,7 @@ class _MatchScreenState extends State<MatchScreen> {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF5B6470),
+                    color: AppColors.navy,
                   ),
                 ),
               ],
@@ -262,7 +268,6 @@ class _MatchScreenState extends State<MatchScreen> {
             : winner == _me
                 ? '+50 XP    +50 points'
                 : '+20 XP    +10 points';
-    final theme = Theme.of(context);
 
     return Center(
       child: Container(
@@ -270,7 +275,7 @@ class _MatchScreenState extends State<MatchScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: const Color(0xFFE3EAF3)),
+          border: Border.all(color: AppColors.border),
           boxShadow: const [
             BoxShadow(
               color: Color(0x145A9FE8),
@@ -282,7 +287,7 @@ class _MatchScreenState extends State<MatchScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-                        SpiderMascot(
+            SpiderMascot(
               size: 120,
               mood: winner == null || winner == _me
                   ? SpiderMood.happy
@@ -294,28 +299,28 @@ class _MatchScreenState extends State<MatchScreen> {
               style: const TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF131C26),
+                color: AppColors.navy,
               ),
             ),
             if (m['forfeitedBy'] != null) ...[
               const SizedBox(height: 4),
               Text(
                 forfeitedByMe ? 'You forfeited.' : 'Your opponent forfeited.',
-                style: const TextStyle(color: Color(0xFF717782), fontSize: 14),
+                style: const TextStyle(color: AppColors.gray, fontSize: 14),
               ),
             ],
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFFDCEBFB),
+                color: AppColors.pale,
                 borderRadius: BorderRadius.circular(9999),
               ),
               child: Text(
                 reward,
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: theme.colorScheme.primary,
+                  color: AppColors.blue,
                   fontSize: 14,
                 ),
               ),
@@ -325,7 +330,7 @@ class _MatchScreenState extends State<MatchScreen> {
               width: double.infinity,
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF131C26),
+                  backgroundColor: AppColors.navy,
                   foregroundColor: Colors.white,
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -359,7 +364,7 @@ class _MatchScreenState extends State<MatchScreen> {
         final m = snapshot.data?.data();
         if (m == null) {
           return const Scaffold(
-              backgroundColor: Color(0xFFF4F8FE),
+              backgroundColor: AppColors.background,
               body: Center(child: CircularProgressIndicator()));
         }
         final names = Map<String, dynamic>.from(m['names']);
@@ -377,7 +382,7 @@ class _MatchScreenState extends State<MatchScreen> {
         }
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF4F8FE),
+          backgroundColor: AppColors.background,
           appBar: AppBar(
             title: Text('vs ${names[opponent]}'),
             actions: [
@@ -389,7 +394,7 @@ class _MatchScreenState extends State<MatchScreen> {
                       ? Icons.chat_bubble
                       : Icons.chat_bubble_outline,
                   color: _unread && (!_blinking || _blinkOn)
-                      ? const Color(0xFF5A9FE8)
+                      ? AppColors.blue
                       : null,
                 ),
               ),
@@ -399,7 +404,7 @@ class _MatchScreenState extends State<MatchScreen> {
                   child: const Text(
                     'Forfeit',
                     style: TextStyle(
-                        color: Color(0xFFBA1A1A), fontWeight: FontWeight.bold),
+                        color: AppColors.coral, fontWeight: FontWeight.bold),
                   ),
                 ),
             ],
@@ -422,7 +427,7 @@ class _MatchScreenState extends State<MatchScreen> {
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(24),
                                   border: Border.all(
-                                      color: const Color(0xFFE3EAF3)),
+                                      color: AppColors.border),
                                   boxShadow: const [
                                     BoxShadow(
                                       color: Color(0x145A9FE8),
@@ -441,7 +446,7 @@ class _MatchScreenState extends State<MatchScreen> {
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF131C26),
+                                        color: AppColors.navy,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
@@ -452,7 +457,7 @@ class _MatchScreenState extends State<MatchScreen> {
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
                                         fontSize: 14,
-                                        color: Color(0xFF717782),
+                                        color: AppColors.gray,
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
@@ -465,21 +470,21 @@ class _MatchScreenState extends State<MatchScreen> {
                                             width: 8,
                                             height: 8,
                                             decoration: const BoxDecoration(
-                                                color: Color(0xFF5A9FE8),
+                                                color: AppColors.blue,
                                                 shape: BoxShape.circle)),
                                         const SizedBox(width: 6),
                                         Container(
                                             width: 8,
                                             height: 8,
                                             decoration: const BoxDecoration(
-                                                color: Color(0xFF5A9FE8),
+                                                color: AppColors.blue,
                                                 shape: BoxShape.circle)),
                                         const SizedBox(width: 6),
                                         Container(
                                             width: 8,
                                             height: 8,
                                             decoration: const BoxDecoration(
-                                                color: Color(0xFF5A9FE8),
+                                                color: AppColors.blue,
                                                 shape: BoxShape.circle)),
                                       ],
                                     ),

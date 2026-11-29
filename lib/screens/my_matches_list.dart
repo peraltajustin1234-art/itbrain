@@ -2,8 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import 'match_screen.dart';
+import '../theme/app_colors.dart';
 import '../widgets/mascot_empty_state.dart';
+import 'match_screen.dart';
 
 /// The lobby list of your active matches, with a "Your turn!" hint.
 class MyMatchesList extends StatelessWidget {
@@ -12,8 +13,7 @@ class MyMatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser!.uid;
-    final theme = Theme.of(context);
-    
+
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
           .collection('matches')
@@ -23,7 +23,7 @@ class MyMatchesList extends StatelessWidget {
         final docs = (snapshot.data?.docs ?? [])
             .where((d) => d.data()['status'] == 'active')
             .toList();
-                if (docs.isEmpty) {
+        if (docs.isEmpty) {
           return const MascotEmptyState(
             title: 'No active matches',
             message: 'Post or accept a challenge!',
@@ -39,7 +39,7 @@ class MyMatchesList extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE3EAF3)),
+                    border: Border.all(color: AppColors.border),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x145A9FE8),
@@ -53,9 +53,9 @@ class MyMatchesList extends StatelessWidget {
                     child: Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () => Navigator.push(
+                        onTap: () => Navigator.push<void>(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                               builder: (_) => MatchScreen(matchId: d.id)),
                         ),
                         child: Padding(
@@ -65,12 +65,12 @@ class MyMatchesList extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFDCEBFB),
+                                  color: AppColors.lavender.withValues(alpha: 0.18),
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: Icon(
+                                child: const Icon(
                                   Icons.sports_esports,
-                                  color: theme.colorScheme.primary,
+                                  color: AppColors.lavender,
                                   size: 24,
                                 ),
                               ),
@@ -84,21 +84,32 @@ class MyMatchesList extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF131C26),
+                                        color: AppColors.navy,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
                                     Row(
                                       children: [
-                                        Icon(Icons.code, size: 14, color: const Color(0xFF5B6470)),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          '${d.data()['category']}',
-                                          style: const TextStyle(
-                                            fontSize: 13,
-                                            color: Color(0xFF5B6470),
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                        Builder(
+                                          builder: (context) {
+                                            final cat = '${d.data()['category']}';
+                                            final catColor = AppColors.category(cat);
+                                            return Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(Icons.code, size: 14, color: catColor),
+                                                const SizedBox(width: 4),
+                                                Text(
+                                                  cat,
+                                                  style: const TextStyle(
+                                                    fontSize: 13,
+                                                    color: AppColors.gray,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ],
+                                            );
+                                          },
                                         ),
                                       ],
                                     ),
@@ -111,17 +122,16 @@ class MyMatchesList extends StatelessWidget {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 12, vertical: 6),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFDCEBFB),
+                                        color: AppColors.pale,
                                         borderRadius: BorderRadius.circular(9999),
                                         border: Border.all(
-                                          color: theme.colorScheme.primary
-                                              .withValues(alpha: 0.3),
+                                          color: AppColors.blue.withValues(alpha: 0.3),
                                         ),
                                       ),
-                                      child: Text(
+                                      child: const Text(
                                         'Your turn!',
                                         style: TextStyle(
-                                          color: theme.colorScheme.primary,
+                                          color: AppColors.blue,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -130,7 +140,7 @@ class MyMatchesList extends StatelessWidget {
                                   : const Text(
                                       'Waiting',
                                       style: TextStyle(
-                                        color: Color(0xFF717782),
+                                        color: AppColors.gray,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w500,
                                       ),

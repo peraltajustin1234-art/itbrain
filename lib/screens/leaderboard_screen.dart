@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import 'lobby_screen.dart' show avatarIcons;
 
 class LeaderboardScreen extends StatelessWidget {
@@ -12,7 +13,7 @@ class LeaderboardScreen extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F8FE),
+        backgroundColor: AppColors.background,
         appBar: AppBar(
           backgroundColor: Colors.white,
           elevation: 0,
@@ -20,12 +21,12 @@ class LeaderboardScreen extends StatelessWidget {
           title: const Text(
             'Leaderboard',
             style: TextStyle(
-              color: Color(0xFF131C26),
+              color: AppColors.navy,
               fontWeight: FontWeight.bold,
               fontSize: 20,
             ),
           ),
-          iconTheme: const IconThemeData(color: Color(0xFF131C26)),
+          iconTheme: const IconThemeData(color: AppColors.navy),
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(60),
             child: Padding(
@@ -34,19 +35,19 @@ class LeaderboardScreen extends StatelessWidget {
                 height: 44,
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEEF4FF),
+                  color: AppColors.paleLight,
                   borderRadius: BorderRadius.circular(9999),
-                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  border: Border.all(color: AppColors.border),
                 ),
                 child: TabBar(
                   indicatorSize: TabBarIndicatorSize.tab,
                   dividerColor: Colors.transparent,
                   indicator: BoxDecoration(
-                    color: const Color(0xFF131C26),
+                    color: AppColors.navy,
                     borderRadius: BorderRadius.circular(9999),
                   ),
                   labelColor: Colors.white,
-                  unselectedLabelColor: const Color(0xFF717782),
+                  unselectedLabelColor: AppColors.gray,
                   labelStyle: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -107,7 +108,6 @@ class _Board extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentUid = FirebaseAuth.instance.currentUser!.uid;
-    final theme = Theme.of(context);
 
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: query.snapshots(),
@@ -116,7 +116,7 @@ class _Board extends StatelessWidget {
           return const Center(
             child: Text(
               'Could not load the leaderboard',
-              style: TextStyle(color: Color(0xFF717782), fontWeight: FontWeight.w500),
+              style: TextStyle(color: AppColors.gray, fontWeight: FontWeight.w500),
             ),
           );
         }
@@ -139,7 +139,7 @@ class _Board extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  border: Border.all(color: AppColors.border),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x145A9FE8),
@@ -153,14 +153,14 @@ class _Board extends StatelessWidget {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(20),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFDCEBFB),
+                      decoration: BoxDecoration(
+                        color: AppColors.amber.withValues(alpha: 0.18),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.emoji_events,
                         size: 40,
-                        color: theme.colorScheme.primary,
+                        color: AppColors.amber,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -169,7 +169,7 @@ class _Board extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF131C26),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -178,7 +178,7 @@ class _Board extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF717782),
+                        color: AppColors.gray,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -204,7 +204,7 @@ class _Board extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF717782),
+                  color: AppColors.gray,
                 ),
               ),
             ),
@@ -258,10 +258,10 @@ class _Board extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: isFirst ? 20 : 16, horizontal: 12),
       decoration: BoxDecoration(
-        color: isMe ? const Color(0xFFEEF4FF) : Colors.white,
+        color: isMe ? AppColors.paleLight : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isMe ? themeColor(context) : const Color(0xFFE3EAF3),
+          color: isMe ? AppColors.blue : AppColors.border,
           width: isMe ? 1.5 : 1,
         ),
         boxShadow: const [
@@ -283,17 +283,17 @@ class _Board extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: themeColor(context).withValues(alpha: 0.4),
+                    color: AppColors.blue.withValues(alpha: 0.4),
                     width: 2,
                   ),
                 ),
                 child: CircleAvatar(
                   radius: isFirst ? 28 : 22,
-                  backgroundColor: const Color(0xFFDCEBFB),
+                  backgroundColor: AppColors.pale,
                   child: Icon(
                     avatarIcons[avatarIndex],
                     size: isFirst ? 28 : 22,
-                    color: themeColor(context),
+                    color: AppColors.blue,
                   ),
                 ),
               ),
@@ -301,8 +301,8 @@ class _Board extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: rank == 1
-                      ? const Color(0xFF4CAF82)
-                      : const Color(0xFF717782),
+                      ? AppColors.mint
+                      : AppColors.gray,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -327,7 +327,7 @@ class _Board extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF131C26),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -338,7 +338,7 @@ class _Board extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(
-                color: themeColor(context),
+                color: AppColors.blue,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: const Text(
@@ -356,7 +356,7 @@ class _Board extends StatelessWidget {
             'Lv $level',
             style: const TextStyle(
               fontSize: 11,
-              color: Color(0xFF717782),
+              color: AppColors.gray,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -366,14 +366,14 @@ class _Board extends StatelessWidget {
             style: TextStyle(
               fontSize: isFirst ? 18 : 16,
               fontWeight: FontWeight.bold,
-              color: themeColor(context),
+              color: AppColors.amber,
             ),
           ),
           const Text(
             'pts',
             style: TextStyle(
               fontSize: 10,
-              color: Color(0xFF717782),
+              color: AppColors.gray,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -402,10 +402,10 @@ class _Board extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: isMe ? const Color(0xFFEEF4FF) : Colors.white,
+          color: isMe ? AppColors.paleLight : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isMe ? themeColor(context) : const Color(0xFFE3EAF3),
+            color: isMe ? AppColors.blue : AppColors.border,
             width: isMe ? 1.5 : 1,
           ),
           boxShadow: const [
@@ -425,7 +425,7 @@ class _Board extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF717782),
+                  color: AppColors.gray,
                 ),
               ),
             ),
@@ -435,17 +435,17 @@ class _Board extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: themeColor(context).withValues(alpha: 0.3),
+                  color: AppColors.blue.withValues(alpha: 0.3),
                   width: 2,
                 ),
               ),
               child: CircleAvatar(
                 radius: 20,
-                backgroundColor: const Color(0xFFDCEBFB),
+                backgroundColor: AppColors.pale,
                 child: Icon(
                   avatarIcons[avatarIndex],
                   size: 20,
-                  color: themeColor(context),
+                  color: AppColors.blue,
                 ),
               ),
             ),
@@ -462,7 +462,7 @@ class _Board extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF131C26),
+                            color: AppColors.navy,
                           ),
                         ),
                       ),
@@ -471,7 +471,7 @@ class _Board extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: themeColor(context),
+                            color: AppColors.blue,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Text(
@@ -488,13 +488,13 @@ class _Board extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDCEBFB),
+                          color: AppColors.pale,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           'Lv $level',
-                          style: TextStyle(
-                            color: themeColor(context),
+                          style: const TextStyle(
+                            color: AppColors.blue,
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                           ),
@@ -507,7 +507,7 @@ class _Board extends StatelessWidget {
                     '$wins wins',
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF717782),
+                      color: AppColors.gray,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -519,17 +519,17 @@ class _Board extends StatelessWidget {
               children: [
                 Text(
                   '$pts',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: themeColor(context),
+                    color: AppColors.amber,
                   ),
                 ),
                 const Text(
                   'pts',
                   style: TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF717782),
+                    color: AppColors.gray,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -542,6 +542,6 @@ class _Board extends StatelessWidget {
   }
 
   Color themeColor(BuildContext context) {
-    return Theme.of(context).colorScheme.primary;
+    return AppColors.blue;
   }
 }

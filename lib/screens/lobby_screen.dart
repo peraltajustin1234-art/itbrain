@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
 import '../services/progress_service.dart';
+import '../theme/app_colors.dart';
 import 'board_screen.dart';
 import 'leaderboard_screen.dart';
 import 'my_matches_list.dart';
@@ -70,13 +71,12 @@ class _LobbyScreenState extends State<LobbyScreen> {
             final selectedAvatar = (p?['avatar'] as num? ?? currentAvatar)
                 .toInt()
                 .clamp(0, avatarIcons.length - 1);
-            final theme = Theme.of(context);
             return AlertDialog(
               backgroundColor: Colors.white,
               surfaceTintColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                side: const BorderSide(color: Color(0xFFE3EAF3)),
+                side: const BorderSide(color: AppColors.border),
               ),
               title: const Text(
                 'Choose avatar',
@@ -84,7 +84,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF131C26),
+                  color: AppColors.navy,
                 ),
               ),
               content: Wrap(
@@ -95,8 +95,8 @@ class _LobbyScreenState extends State<LobbyScreen> {
                     IconButton(
                       icon: Icon(avatarIcons[i]),
                       color: i == selectedAvatar
-                          ? theme.colorScheme.primary
-                          : const Color(0xFF717782),
+                          ? AppColors.blue
+                          : AppColors.gray,
                       onPressed: () {
                         _userDoc.update({'avatar': i});
                         Navigator.pop(dialogContext);
@@ -115,7 +115,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F8FE),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text('ITBrain'),
         actions: [
@@ -130,7 +130,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
             surfaceTintColor: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
-              side: const BorderSide(color: Color(0xFFE3EAF3)),
+              side: const BorderSide(color: AppColors.border),
             ),
             constraints: const BoxConstraints(minWidth: 170),
             onSelected: (value) {
@@ -148,7 +148,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                     Icon(
                       Icons.face_outlined,
                       size: 20,
-                      color: Color(0xFF131C26),
+                      color: AppColors.navy,
                     ),
                     SizedBox(width: 12),
                     Text(
@@ -156,7 +156,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF131C26),
+                        color: AppColors.navy,
                       ),
                     ),
                   ],
@@ -169,7 +169,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                     Icon(
                       Icons.logout,
                       size: 20,
-                      color: Color(0xFFBA1A1A),
+                      color: AppColors.coral,
                     ),
                     SizedBox(width: 12),
                     Text(
@@ -177,7 +177,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFBA1A1A),
+                        color: AppColors.coral,
                       ),
                     ),
                   ],
@@ -213,9 +213,9 @@ class _LobbyScreenState extends State<LobbyScreen> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  gradient: AppColors.hero,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE3EAF3)),
+                  border: Border.all(color: AppColors.border.withValues(alpha: 0.2)),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x145A9FE8),
@@ -231,14 +231,14 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: theme.colorScheme.primary.withValues(alpha: 0.4),
+                          color: AppColors.pale.withValues(alpha: 0.4),
                           width: 3,
                         ),
                       ),
                       child: CircleAvatar(
                         radius: 36,
-                        backgroundColor: const Color(0xFFDCEBFB),
-                        child: Icon(avatarIcons[avatar], size: 36, color: theme.colorScheme.primary),
+                        backgroundColor: AppColors.pale,
+                        child: Icon(avatarIcons[avatar], size: 36, color: AppColors.navy),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -246,7 +246,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       '${p['name']}',
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF131C26),
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -257,13 +257,13 @@ class _LobbyScreenState extends State<LobbyScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDCEBFB),
+                            color: AppColors.pale.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             'Level $level',
                             style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.primary,
+                              color: AppColors.pale,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -271,7 +271,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                         Text(
                           '$xp XP',
                           style: theme.textTheme.labelMedium?.copyWith(
-                            color: const Color(0xFF5B6470),
+                            color: AppColors.amber,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -283,16 +283,16 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       child: LinearProgressIndicator(
                         value: (xp % 100) / 100,
                         minHeight: 8,
-                        backgroundColor: const Color(0xFFE3EAF3),
-                        valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
+                        backgroundColor: Colors.white.withValues(alpha: 0.2),
+                        valueColor: const AlwaysStoppedAnimation<Color>(AppColors.mint),
                       ),
                     ),
                     const SizedBox(height: 16),
                     Row(
                       children: [
-                        Expanded(child: _buildStatCard(context, 'Wins', '$wins', Icons.emoji_events)),
+                        Expanded(child: _buildStatCard(context, 'Wins', '$wins', Icons.emoji_events, accent: AppColors.mint)),
                         const SizedBox(width: 8),
-                        Expanded(child: _buildStatCard(context, 'Losses', '$losses', Icons.close)),
+                        Expanded(child: _buildStatCard(context, 'Losses', '$losses', Icons.close, accent: AppColors.coral)),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -300,12 +300,12 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       children: [
                         Expanded(
                           child: _buildStatCard(context, 'Solo points',
-                              '$soloPoints', Icons.person),
+                              '$soloPoints', Icons.person, accent: AppColors.amber),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: _buildStatCard(context, 'Match points',
-                              '$duelPoints', Icons.sports_esports),
+                              '$duelPoints', Icons.sports_esports, accent: AppColors.lavender),
                         ),
                       ],
                     ),
@@ -317,7 +317,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                 'Achievements',
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF131C26),
+                  color: AppColors.navy,
                 ),
               ),
               const SizedBox(height: 12),
@@ -334,13 +334,17 @@ class _LobbyScreenState extends State<LobbyScreen> {
                 'Your matches',
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF131C26),
+                  color: AppColors.navy,
                 ),
               ),
               const SizedBox(height: 12),
               const MyMatchesList(),
               const SizedBox(height: 24),
               FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.navy,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: () => Navigator.push<void>(
                   context,
                   MaterialPageRoute<void>(builder: (_) => const SoloScreen()),
@@ -349,6 +353,10 @@ class _LobbyScreenState extends State<LobbyScreen> {
               ),
               const SizedBox(height: 12),
               OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: AppColors.lavender, width: 1.5),
+                  foregroundColor: AppColors.navy,
+                ),
                 onPressed: () => Navigator.push<void>(
                   context,
                   MaterialPageRoute<void>(builder: (_) => const BoardScreen()),
@@ -357,6 +365,10 @@ class _LobbyScreenState extends State<LobbyScreen> {
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: AppColors.border, width: 1.5),
+                  foregroundColor: AppColors.navy,
+                ),
                 onPressed: () => Navigator.push<void>(
                   context,
                   MaterialPageRoute<void>(builder: (_) => const LeaderboardScreen()),
@@ -371,23 +383,24 @@ class _LobbyScreenState extends State<LobbyScreen> {
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String label, String value, IconData icon) {
+  Widget _buildStatCard(BuildContext context, String label, String value, IconData icon, {Color? accent}) {
+    final accentColor = accent ?? AppColors.blue;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F8FE),
+        color: Colors.white.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE3EAF3)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFFDCEBFB),
+              color: accentColor.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+            child: Icon(icon, size: 20, color: accentColor),
           ),
           const SizedBox(width: 10),
           Column(
@@ -395,12 +408,20 @@ class _LobbyScreenState extends State<LobbyScreen> {
             children: [
               Text(
                 label,
-                style: const TextStyle(fontSize: 12, color: Color(0xFF5B6470), fontWeight: FontWeight.w500),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.pale,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF131C26)),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
             ],
           ),
@@ -411,20 +432,20 @@ class _LobbyScreenState extends State<LobbyScreen> {
 
   Widget _buildAchievementChip(BuildContext context, String label, bool unlocked) {
     return Chip(
-      backgroundColor: unlocked ? const Color(0xFFDCEBFB) : const Color(0xFFE3EAF3),
+      backgroundColor: unlocked ? AppColors.mint.withValues(alpha: 0.15) : AppColors.border,
       side: BorderSide(
-        color: unlocked ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3) : const Color(0xFFC1C7D2),
+        color: unlocked ? AppColors.mint.withValues(alpha: 0.4) : AppColors.border,
         width: 1,
       ),
       avatar: Icon(
         unlocked ? Icons.emoji_events : Icons.lock_outline,
         size: 18,
-        color: unlocked ? Theme.of(context).colorScheme.primary : const Color(0xFF717782),
+        color: unlocked ? AppColors.mint : AppColors.gray,
       ),
       label: Text(
         label,
         style: TextStyle(
-          color: unlocked ? const Color(0xFF131C26) : const Color(0xFF717782),
+          color: unlocked ? AppColors.navy : AppColors.gray,
           fontWeight: FontWeight.w600,
         ),
       ),
