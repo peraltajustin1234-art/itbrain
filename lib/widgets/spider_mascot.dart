@@ -89,13 +89,13 @@ class _SpiderPainter extends CustomPainter {
   static const Color lavender = Color(0xFFB9A7F5);
   static const Color coral = Color(0xFFE57373);
 
-  // Right-side legs: hipX, hipY, kneeX, kneeY, footX, footY (200 x 200 space).
-  // The first one is the leg that waves. The left side is a mirror image.
+  // Back legs on the right side: hipX, hipY, kneeX, kneeY, footX, footY
+  // (200 x 200 space). The left side is a mirror image. The front legs are
+  // drawn separately, in front of the face.
   static const List<List<double>> _legs = [
-    [138, 98, 166, 62, 178, 40],
+    [138, 98, 172, 92, 184, 120],
     [146, 108, 180, 108, 186, 138],
     [144, 120, 176, 134, 176, 162],
-    [136, 130, 158, 152, 156, 172],
   ];
 
   /// The dark outline that gives the spider its sticker look.
@@ -140,7 +140,7 @@ class _SpiderPainter extends CustomPainter {
     canvas.scale((1 + squash) * 0.92, (1 - squash) * 0.92);
     canvas.translate(-100, -172);
 
-    _drawLegs(canvas, sad: sad, hop: hop, wave: wave);
+    _drawLegs(canvas, sad: sad, hop: hop);
 
     // Fuzzy back body with the antenna. It moves a little against the head.
     canvas.save();
@@ -155,7 +155,7 @@ class _SpiderPainter extends CustomPainter {
     canvas.rotate(tilt);
     canvas.translate(-100, -150);
     _drawFace(canvas, sad: sad, hop: hop, blink: blink);
-    _drawPaws(canvas, sad: sad, hop: hop);
+    _drawFrontLegs(canvas, sad: sad, hop: hop, wave: wave);
     canvas.restore();
 
     canvas.restore();
@@ -191,60 +191,81 @@ class _SpiderPainter extends CustomPainter {
     canvas.drawPath(path, _outline());
   }
 
-  void _drawLegs(Canvas canvas,
-      {required bool sad, required double hop, required double wave}) {
-    final edge = Paint()
-      ..color = navy
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 15
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final fill = Paint()
-      ..color = legBlue
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 8
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
+  /// One chunky leg: a dark outline with a blue fill on top.
+  void _strokeLeg(Canvas canvas, Offset hip, Offset knee, Offset foot) {
+    final path = Path()
+      ..moveTo(hip.dx, hip.dy)
+      ..lineTo(knee.dx, knee.dy)
+      ..lineTo(foot.dx, foot.dy);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = navy
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 15
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = legBlue
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 8
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
 
+  /// The three back legs on each side, behind the body.
+  void _drawLegs(Canvas canvas, {required bool sad, required double hop}) {
     for (var side = 0; side < 2; side++) {
       final mirror = side == 1;
-      for (var i = 0; i < _legs.length; i++) {
-        final l = _legs[i];
+      for (final l in _legs) {
         var hip = Offset(l[0], l[1]);
         var knee = Offset(l[2], l[3]);
         var foot = Offset(l[4], l[5]);
-
-        final waving = !mirror && i == 0 && !sad;
-        if (waving) {
-          // Raised leg: the lower part swings left and right.
-          final a = -math.pi / 2 + 0.5 + 0.55 * wave;
-          foot = knee + Offset(math.cos(a), math.sin(a)) * 34;
-        } else if (i == 0) {
-          // Resting top leg (left side, or the right one when sad).
-          knee = Offset(172, 92);
-          foot = Offset(184, 120);
-        }
         if (sad) {
           knee = knee.translate(0, 8);
           foot = Offset(foot.dx - (foot.dx - 100) * 0.1, foot.dy);
-        } else if (!waving) {
+        } else {
           // Tuck the feet in a little while jumping.
           foot = Offset.lerp(foot, knee, 0.18 * hop)!;
         }
-
         if (mirror) {
           hip = Offset(200 - hip.dx, hip.dy);
           knee = Offset(200 - knee.dx, knee.dy);
           foot = Offset(200 - foot.dx, foot.dy);
         }
-
-        final path = Path()
-          ..moveTo(hip.dx, hip.dy)
-          ..lineTo(knee.dx, knee.dy)
-          ..lineTo(foot.dx, foot.dy);
-        canvas.drawPath(path, edge);
-        canvas.drawPath(path, fill);
+        _strokeLeg(canvas, hip, knee, foot);
       }
+    }
+  }
+
+  /// The two front legs, in front of the face. The right one waves.
+  void _drawFrontLegs(Canvas canvas,
+      {required bool sad, required double hop, required double wave}) {
+    for (var side = 0; side < 2; side++) {
+      final mirror = side == 1;
+      var hip = const Offset(136, 138);
+      var knee = const Offset(166, 142);
+      var foot = const Offset(170, 164);
+      if (!mirror && !sad) {
+        // Raised leg: out to the side, then the lower part waves.
+        knee = const Offset(170, 116);
+        final a = -math.pi / 2 + 0.2 + 0.6 * wave;
+        foot = knee + Offset(math.cos(a), math.sin(a)) * 38;
+      } else if (sad) {
+        knee = knee.translate(0, 4);
+      } else {
+        foot = Offset.lerp(foot, knee, 0.18 * hop)!;
+      }
+      if (mirror) {
+        hip = Offset(200 - hip.dx, hip.dy);
+        knee = Offset(200 - knee.dx, knee.dy);
+        foot = Offset(200 - foot.dx, foot.dy);
+      }
+      _strokeLeg(canvas, hip, knee, foot);
     }
   }
 
@@ -295,6 +316,8 @@ class _SpiderPainter extends CustomPainter {
     _eye(canvas, const Offset(116, 114), 12.5, blink);
     _eye(canvas, const Offset(65, 104), 6.5, blink);
     _eye(canvas, const Offset(135, 104), 6.5, blink);
+
+    _drawFangs(canvas, sad: sad);
 
     final mouth = _outline(3);
     if (sad) {
@@ -352,25 +375,18 @@ class _SpiderPainter extends CustomPainter {
         Paint()..color = Colors.white);
   }
 
-  /// Two little front paws in front of the mouth.
-  void _drawPaws(Canvas canvas, {required bool sad, required double hop}) {
-    final dy = sad ? 4.0 : -3.0 * hop;
-    for (final side in const [-1.0, 1.0]) {
-      canvas.save();
-      canvas.translate(100 + side * 17, 156 + dy);
-      canvas.rotate(side * 0.35);
-      final rect = Rect.fromCenter(
-          center: Offset.zero, width: 20, height: 26);
-      final rr = RRect.fromRectAndRadius(rect, const Radius.circular(10));
-      canvas.drawRRect(rr, Paint()..color = legBlue);
-      canvas.drawRRect(rr, _outline(3.5));
-      // A fur line on each paw.
-      canvas.drawLine(const Offset(-3, -6), const Offset(-3, 4),
-          Paint()
-            ..color = navy.withValues(alpha: 0.35)
-            ..strokeWidth = 2
-            ..strokeCap = StrokeCap.round);
-      canvas.restore();
+  /// Two little fangs hanging under the mouth.
+  void _drawFangs(Canvas canvas, {required bool sad}) {
+    final top = sad ? 146.0 : 139.0;
+    final h = sad ? 8.0 : 10.0;
+    for (final x in const [93.0, 107.0]) {
+      final fang = Path()
+        ..moveTo(x - 3.6, top)
+        ..lineTo(x + 3.6, top)
+        ..lineTo(x, top + h)
+        ..close();
+      canvas.drawPath(fang, Paint()..color = Colors.white);
+      canvas.drawPath(fang, _outline(2.4));
     }
   }
 
