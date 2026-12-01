@@ -256,18 +256,24 @@ class _MatchScreenState extends State<MatchScreen> {
   Widget _finished(Map<String, dynamic> m, Map<String, dynamic> names) {
     final winner = m['winnerId'] as String?;
     final forfeitedByMe = m['forfeitedBy'] == _me;
-    final headline = winner == null
-        ? 'It is a tie!'
-        : winner == _me
-            ? 'You won!'
-            : '${names[winner]} won.';
-    final reward = forfeitedByMe
-        ? 'No rewards for a forfeit'
+    final adminEnded = m['adminEnded'] == true;
+    final headline = adminEnded
+        ? 'Match ended by an admin'
         : winner == null
-            ? '+30 XP    +25 points'
+            ? 'It is a tie!'
             : winner == _me
-                ? '+50 XP    +50 points'
-                : '+20 XP    +10 points';
+                ? 'You won!'
+                : '${names[winner]} won.';
+    final reward = adminEnded
+        ? 'No rewards for this match'
+        : forfeitedByMe
+            ? 'No rewards for a forfeit'
+            : winner == null
+                ? '+30 XP    +25 match points'
+                : winner == _me
+                    ? '+50 XP    +50 match points'
+                    : '+20 XP    +10 match points';
+
 
     return Center(
       child: Container(

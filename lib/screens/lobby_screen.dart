@@ -12,6 +12,9 @@ import 'leaderboard_screen.dart';
 import 'my_matches_list.dart';
 import 'solo_screen.dart';
 import '../widgets/spider_mascot.dart';
+import 'admin_screen.dart';
+import 'admin_widgets.dart';
+
 
 const List<IconData> avatarIcons = <IconData>[
   Icons.computer,
@@ -40,6 +43,9 @@ class _LobbyScreenState extends State<LobbyScreen> {
   late final DocumentReference<Map<String, dynamic>> _userDoc;
   Timer? _syncTimer;
   int _currentAvatar = 0;
+  bool _isAdmin = false;
+  bool _hideAnnouncement = false;
+
 
   @override
   void initState() {
@@ -136,10 +142,16 @@ class _LobbyScreenState extends State<LobbyScreen> {
             onSelected: (value) {
               if (value == 'avatar') {
                 _showAvatarDialog(context, _currentAvatar);
+              } else if (value == 'admin') {
+                Navigator.push<void>(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => const AdminScreen()),
+                );
               } else if (value == 'logout') {
                 AuthService().signOut();
               }
             },
+
             itemBuilder: (context) => [
               const PopupMenuItem<String>(
                 value: 'avatar',
@@ -162,6 +174,28 @@ class _LobbyScreenState extends State<LobbyScreen> {
                   ],
                 ),
               ),
+              if (_isAdmin)
+                const PopupMenuItem<String>(
+                  value: 'admin',
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.admin_panel_settings_outlined,
+                        size: 20,
+                        color: Color(0xFF131C26),
+                      ),
+                      SizedBox(width: 12),
+                      Text(
+                        'Admin panel',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF131C26),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               const PopupMenuItem<String>(
                 value: 'logout',
                 child: Row(
@@ -194,6 +228,39 @@ class _LobbyScreenState extends State<LobbyScreen> {
           if (p == null) {
             return const Center(child: CircularProgressIndicator());
           }
+          if (p['banned'] == true) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SpiderMascot(size: 120, mood: SpiderMood.sad),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Account suspended',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF131C26),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'An admin has suspended this account. Please contact the app owner.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 14, color: Color(0xFF717782)),
+                    ),
+                    const SizedBox(height: 20),
+                    FilledButton(
+                      onPressed: () => AuthService().signOut(),
+                      child: const Text('Log out'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
           final xp = (p['xp'] as num? ?? 0).toInt();
           final wins = (p['wins'] as num? ?? 0).toInt();
           final losses = (p['losses'] as num? ?? 0).toInt();
@@ -203,11 +270,32 @@ class _LobbyScreenState extends State<LobbyScreen> {
           final avatar =
               (p['avatar'] as num? ?? 0).toInt().clamp(0, avatarIcons.length - 1);
           _currentAvatar = avatar;
+          _isAdmin = p['isAdmin'] == true;
           final badges = List<String>.from(p['badges'] as List? ?? const <String>[]);
 
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
+              StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                stream: FirebaseFirestore.instance
+                    .collection('config')
+                    .doc('announcement')
+                    .snapshots(),
+                builder: (context, snap) {
+                  final a = snap.data?.data();
+                  final text = '${a?['text'] ?? ''}'.trim();
+                  if (a == null ||
+                      a['enabled'] != true ||
+                      text.isEmpty ||
+                      _hideAnnouncement) {
+                    return const SizedBox.shrink();
+                  }
+                  return AnnouncementBanner(
+                    text: text,
+                    onClose: () => setState(() => _hideAnnouncement = true),
+                  );
+                },
+              ),
               const Center(child: SpiderMascot(size: 110)),
               const SizedBox(height: 8),
               Container(
