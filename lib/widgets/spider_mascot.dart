@@ -161,9 +161,9 @@ class _SpiderPainter extends CustomPainter {
   // Back legs on the right: hipX, hipY, kneeX, kneeY, footX, footY
   // (200 x 200 space). The left side is a mirror image.
   static const List<List<double>> _legs = [
-    [140, 100, 172, 98, 182, 140],
-    [138, 112, 166, 126, 176, 166],
-    [132, 126, 154, 146, 160, 168],
+    [140, 100, 174, 90, 190, 134],
+    [138, 111, 176, 114, 186, 164],
+    [134, 123, 164, 138, 172, 172],
   ];
 
   /// The dark outline that gives the spider its sticker look.
@@ -179,6 +179,9 @@ class _SpiderPainter extends CustomPainter {
   _Pose _pose() {
     const tau = math.pi * 2;
     double hopWave(int hops) => math.sin(math.pi * ((t * hops) % 1.0));
+    // A short lift that is down most of the time (legs rest unless they pulse).
+    double pulse(double x) =>
+        math.pow(math.max(0.0, math.sin(x)), 3).toDouble();
     final p = _Pose()..blink = (t > 0.88 && t < 0.93) ? 0.12 : 1.0;
 
     switch (mood) {
@@ -229,8 +232,8 @@ class _SpiderPainter extends CustomPainter {
           p.squash = math.pow(1 - hop, 8).toDouble() * 0.06;
           p.tuck = hop;
           p.bob = math.sin(t * tau * 6);
-          p.raiseL = 0.5 + 0.5 * math.sin(t * tau * 3);
-          p.raiseR = 0.5 + 0.5 * math.sin(t * tau * 3 + math.pi);
+          p.raiseL = pulse(t * tau * 3);
+          p.raiseR = pulse(t * tau * 3 + math.pi);
           p.swingL = math.sin(t * tau * 6);
           p.swingR = math.sin(t * tau * 6 + 1);
           p.antenna = math.sin(t * tau * 3);
@@ -259,8 +262,8 @@ class _SpiderPainter extends CustomPainter {
           p.bob = math.sin(t * tau * 12);
           p.antenna = math.sin(t * tau * 12);
           p.bulb = math.sin(t * tau * 12);
-          p.raiseR = 0.5 + 0.5 * math.sin(t * tau * 8);
-          p.raiseL = 0.5 + 0.5 * math.sin(t * tau * 8 + 1.2);
+          p.raiseR = pulse(t * tau * 8);
+          p.raiseL = pulse(t * tau * 8 + 2.2);
           p.swingR = math.sin(t * tau * 12);
           p.swingL = math.sin(t * tau * 12 + 2);
           p.eyes = _Eyes.wide;
@@ -287,10 +290,10 @@ class _SpiderPainter extends CustomPainter {
           p.tilt = 0.07 * math.sin(t * tau * 2);
           p.bob = 0.3 * math.sin(t * tau * 2);
           p.breathe = math.sin(t * tau) * 0.5;
-          p.raiseR = 0.55;
-          p.raiseL = 0.55;
-          p.swingR = math.sin(t * tau * 2);
-          p.swingL = -math.sin(t * tau * 2);
+          p.raiseR = 0.7 * pulse(t * tau * 2);
+          p.raiseL = 0.7 * pulse(t * tau * 2);
+          p.swingR = 0.5;
+          p.swingL = 0.5;
           p.lookX = 2 * math.sin(t * tau * 2);
           p.mouth = _Mouth.flat;
           break;
@@ -369,8 +372,10 @@ class _SpiderPainter extends CustomPainter {
     canvas.translate(100, 150);
     canvas.rotate(p.tilt);
     canvas.translate(-100, -150);
+    // Front legs grow from behind the face, so they don't sprout from the cheeks.
+    _drawFrontLegs(canvas, p, onTop: false);
     _drawFace(canvas, p);
-    _drawFrontLegs(canvas, p);
+    _drawFrontLegs(canvas, p, onTop: true); // only the chin-tapping leg
     canvas.restore();
 
     _drawExtras(canvas, p);
@@ -670,33 +675,37 @@ class _SpiderPainter extends CustomPainter {
 
   // ------------------------------------------------------------ front legs
 
-  void _drawFrontLegs(Canvas canvas, _Pose p) {
+  void _drawFrontLegs(Canvas canvas, _Pose p, {required bool onTop}) {
     for (final mirror in const [false, true]) {
+      if ((!mirror && p.chin > 0) != onTop) continue;
       final raise = mirror ? p.raiseL : p.raiseR;
       final swing = mirror ? p.swingL : p.swingR;
       final chin = mirror ? 0.0 : p.chin;
 
-      // Resting: the elbow sticks out and the "hand" rests on the cheek.
-      var hip = const Offset(146, 96);
-      var knee = const Offset(170, 122);
-      var foot = const Offset(138, 142);
+      // Resting: the leg stands on the ground in front, like the others.
+      var hip = const Offset(126, 136);
+      var knee = const Offset(150, 152);
+      var foot = const Offset(154, 177);
+      const liftedHip = Offset(146, 96);
 
       if (raise > 0) {
         const raisedKnee = Offset(172, 84);
         final a = -math.pi / 2 + 0.25 + 0.55 * swing;
         final raisedFoot =
             raisedKnee + Offset(math.cos(a), math.sin(a)) * 40;
+        hip = Offset.lerp(hip, liftedHip, raise)!;
         knee = Offset.lerp(knee, raisedKnee, raise)!;
         foot = Offset.lerp(foot, raisedFoot, raise)!;
       }
       if (chin > 0) {
         final tap = math.sin(t * math.pi * 2 * 4);
+        hip = Offset.lerp(hip, liftedHip, chin)!;
         knee = Offset.lerp(knee, const Offset(160, 128), chin)!;
         foot = Offset.lerp(foot, Offset(124, 146 + tap * 2), chin)!;
       }
       if (p.droop > 0 && raise == 0 && chin == 0) {
-        knee = knee.translate(0, 6 * p.droop);
-        foot = foot.translate(4 * p.droop, 12 * p.droop);
+        knee = knee.translate(2 * p.droop, 2 * p.droop);
+        foot = foot.translate(4 * p.droop, 0);
       }
 
       if (mirror) {
