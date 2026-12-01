@@ -1,42 +1,3602 @@
 [
-  {"id": "prog-001", "category": "Programming", "question": "What does a loop do?", "options": ["Repeats a block of code", "Stores a single value", "Defines a class", "Imports a library"], "answerIndex": 0},
-  {"id": "prog-002", "category": "Programming", "question": "Which data type stores true or false values?", "options": ["int", "bool", "String", "double"], "answerIndex": 1},
-  {"id": "prog-003", "category": "Programming", "question": "What is a function?", "options": ["A type of variable", "A kind of loop", "A reusable block of code that performs a task", "A file format"], "answerIndex": 2},
-  {"id": "prog-004", "category": "Programming", "question": "Which symbol starts a single-line comment in Dart, Java, and C?", "options": ["##", "<!--", "%%", "//"], "answerIndex": 3},
-  {"id": "prog-005", "category": "Programming", "question": "What does OOP stand for?", "options": ["Object-Oriented Programming", "Open Output Protocol", "Ordered Operation Process", "Online Object Package"], "answerIndex": 0},
-  {"id": "prog-006", "category": "Programming", "question": "Which tool is used for version control?", "options": ["Excel", "Git", "Photoshop", "Wireshark"], "answerIndex": 1},
-  {"id": "prog-007", "category": "Programming", "question": "What is an array or list?", "options": ["A single number", "A network cable", "An ordered collection of values", "A type of loop"], "answerIndex": 2},
-  {"id": "prog-008", "category": "Programming", "question": "What is debugging?", "options": ["Writing code comments", "Compiling code to machine code", "Deleting old files", "Finding and fixing errors in code"], "answerIndex": 3},
-  {"id": "db-001", "category": "Databases", "question": "Which SQL command retrieves data from a table?", "options": ["SELECT", "INSERT", "UPDATE", "DELETE"], "answerIndex": 0},
-  {"id": "db-002", "category": "Databases", "question": "What does SQL stand for?", "options": ["Simple Question Logic", "Structured Query Language", "Sequential Query List", "System Quality Level"], "answerIndex": 1},
-  {"id": "db-003", "category": "Databases", "question": "What uniquely identifies each row in a table?", "options": ["Foreign key", "Column alias", "Primary key", "Index page"], "answerIndex": 2},
-  {"id": "db-004", "category": "Databases", "question": "Which SQL command removes a table completely?", "options": ["CLEAR TABLE", "CUT TABLE", "ERASE ROWS", "DROP TABLE"], "answerIndex": 3},
-  {"id": "db-005", "category": "Databases", "question": "What is a foreign key used for?", "options": ["Linking rows in one table to another table", "Encrypting data", "Sorting files by name", "Speeding up the monitor"], "answerIndex": 0},
-  {"id": "db-006", "category": "Databases", "question": "Which of these is a NoSQL database?", "options": ["MySQL", "MongoDB", "PostgreSQL", "Oracle Database"], "answerIndex": 1},
-  {"id": "db-007", "category": "Databases", "question": "Which SQL clause filters rows in a query?", "options": ["ORDER BY", "GROUP BY", "WHERE", "LIMIT"], "answerIndex": 2},
-  {"id": "db-008", "category": "Databases", "question": "What does CRUD stand for?", "options": ["Copy, Run, Upload, Download", "Connect, Retry, Undo, Drop", "Compile, Render, Use, Debug", "Create, Read, Update, Delete"], "answerIndex": 3},
-  {"id": "net-001", "category": "Networking", "question": "Which protocol assigns IP addresses automatically?", "options": ["DHCP", "DNS", "FTP", "SMTP"], "answerIndex": 0},
-  {"id": "net-002", "category": "Networking", "question": "Which system translates domain names into IP addresses?", "options": ["DHCP", "DNS", "HTTP", "SSH"], "answerIndex": 1},
-  {"id": "net-003", "category": "Networking", "question": "What does HTTP stand for?", "options": ["High Transfer Text Process", "Hyper Terminal Task Protocol", "HyperText Transfer Protocol", "Host Transmission Type Path"], "answerIndex": 2},
-  {"id": "net-004", "category": "Networking", "question": "Which device forwards packets between different networks?", "options": ["Monitor", "Keyboard", "Scanner", "Router"], "answerIndex": 3},
-  {"id": "net-005", "category": "Networking", "question": "How many bits are in an IPv4 address?", "options": ["32", "16", "64", "128"], "answerIndex": 0},
-  {"id": "net-006", "category": "Networking", "question": "Which port is the default for HTTPS?", "options": ["80", "443", "21", "25"], "answerIndex": 1},
-  {"id": "net-007", "category": "Networking", "question": "What does LAN stand for?", "options": ["Large Access Node", "Linked Address Name", "Local Area Network", "Long Array Network"], "answerIndex": 2},
-  {"id": "net-008", "category": "Networking", "question": "Which protocol is mainly used to send email?", "options": ["FTP", "DNS", "SSH", "SMTP"], "answerIndex": 3},
-  {"id": "hw-001", "category": "Hardware", "question": "Which component is called the brain of the computer?", "options": ["CPU", "RAM", "Power supply", "Monitor"], "answerIndex": 0},
-  {"id": "hw-002", "category": "Hardware", "question": "What does RAM stand for?", "options": ["Read Active Memory", "Random Access Memory", "Rapid Application Module", "Remote Access Machine"], "answerIndex": 1},
-  {"id": "hw-003", "category": "Hardware", "question": "Which storage type has no moving parts?", "options": ["HDD", "Floppy disk", "SSD", "CD-ROM"], "answerIndex": 2},
-  {"id": "hw-004", "category": "Hardware", "question": "Which part supplies electrical power to the computer's components?", "options": ["Motherboard", "Graphics card", "Heat sink", "Power supply unit"], "answerIndex": 3},
-  {"id": "hw-005", "category": "Hardware", "question": "What is the main circuit board of a computer called?", "options": ["Motherboard", "Chassis", "Heat sink", "Sound card"], "answerIndex": 0},
-  {"id": "hw-006", "category": "Hardware", "question": "Which component mainly handles graphics rendering?", "options": ["BIOS", "GPU", "NIC", "USB hub"], "answerIndex": 1},
-  {"id": "hw-007", "category": "Hardware", "question": "How many bits are in one byte?", "options": ["4", "16", "8", "10"], "answerIndex": 2},
-  {"id": "hw-008", "category": "Hardware", "question": "Which of these is an input device?", "options": ["Printer", "Monitor", "Speaker", "Keyboard"], "answerIndex": 3},
-  {"id": "sec-001", "category": "Cybersecurity", "question": "What is phishing?", "options": ["Tricking people into giving up sensitive information", "Cleaning a hard drive", "Speeding up a network", "Backing up files"], "answerIndex": 0},
-  {"id": "sec-002", "category": "Cybersecurity", "question": "What does a firewall do?", "options": ["Cools the CPU", "Filters network traffic based on rules", "Stores passwords in the cloud", "Compresses files"], "answerIndex": 1},
-  {"id": "sec-003", "category": "Cybersecurity", "question": "Which is the strongest password?", "options": ["password123", "12345678", "Tr9!vQ2#mLp8", "itbrain"], "answerIndex": 2},
-  {"id": "sec-004", "category": "Cybersecurity", "question": "What does 2FA stand for?", "options": ["Two-file archive", "Twice fast access", "Trusted firewall adapter", "Two-factor authentication"], "answerIndex": 3},
-  {"id": "sec-005", "category": "Cybersecurity", "question": "What is malware?", "options": ["Software designed to harm or exploit a system", "A type of spreadsheet", "A hardware driver", "A video codec"], "answerIndex": 0},
-  {"id": "sec-006", "category": "Cybersecurity", "question": "What does HTTPS add to HTTP?", "options": ["Faster downloads", "Encryption of the connection", "Larger files", "Free storage"], "answerIndex": 1},
-  {"id": "sec-007", "category": "Cybersecurity", "question": "What best protects your files from ransomware damage?", "options": ["Disabling all updates", "Reusing one password", "Regular offline backups", "Opening unknown attachments"], "answerIndex": 2},
-  {"id": "sec-008", "category": "Cybersecurity", "question": "What is social engineering?", "options": ["Designing social media apps", "Building network cables", "Encrypting emails", "Manipulating people into revealing confidential information"], "answerIndex": 3}
+  {
+    "id": "prog-001",
+    "category": "Programming",
+    "question": "What does a loop do?",
+    "options": [
+      "Repeats a block of code",
+      "Stores a single value",
+      "Defines a class",
+      "Imports a library"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-002",
+    "category": "Programming",
+    "question": "Which data type stores true or false values?",
+    "options": [
+      "int",
+      "bool",
+      "String",
+      "double"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-003",
+    "category": "Programming",
+    "question": "What is a function?",
+    "options": [
+      "A type of variable",
+      "A kind of loop",
+      "A reusable block of code that performs a task",
+      "A file format"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-004",
+    "category": "Programming",
+    "question": "Which symbol starts a single-line comment in Dart, Java, and C?",
+    "options": [
+      "##",
+      "<!--",
+      "%%",
+      "//"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-005",
+    "category": "Programming",
+    "question": "What does OOP stand for?",
+    "options": [
+      "Object-Oriented Programming",
+      "Open Output Protocol",
+      "Ordered Operation Process",
+      "Online Object Package"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-006",
+    "category": "Programming",
+    "question": "Which tool is used for version control?",
+    "options": [
+      "Excel",
+      "Git",
+      "Photoshop",
+      "Wireshark"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-007",
+    "category": "Programming",
+    "question": "What is an array or list?",
+    "options": [
+      "A single number",
+      "A network cable",
+      "An ordered collection of values",
+      "A type of loop"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-008",
+    "category": "Programming",
+    "question": "What is debugging?",
+    "options": [
+      "Writing code comments",
+      "Compiling code to machine code",
+      "Deleting old files",
+      "Finding and fixing errors in code"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-009",
+    "category": "Programming",
+    "question": "What is a variable?",
+    "options": [
+      "A named place that stores a value",
+      "A fixed error message",
+      "A type of network cable",
+      "A file extension"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-010",
+    "category": "Programming",
+    "question": "What does an if statement do?",
+    "options": [
+      "Repeats code forever",
+      "Runs code only when a condition is true",
+      "Deletes a variable",
+      "Imports a package"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-011",
+    "category": "Programming",
+    "question": "What is the result of 7 % 3 in most languages?",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-012",
+    "category": "Programming",
+    "question": "What does a compiler do?",
+    "options": [
+      "Draws user interfaces",
+      "Stores passwords",
+      "Sends email",
+      "Translates source code into machine code"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-013",
+    "category": "Programming",
+    "question": "What is an algorithm?",
+    "options": [
+      "A step-by-step procedure to solve a problem",
+      "A type of hardware",
+      "A programming language",
+      "A kind of database"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-014",
+    "category": "Programming",
+    "question": "What is a string?",
+    "options": [
+      "A true or false value",
+      "A sequence of characters",
+      "A whole number",
+      "A decimal number"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-015",
+    "category": "Programming",
+    "question": "Which data type usually stores whole numbers?",
+    "options": [
+      "String",
+      "bool",
+      "int",
+      "List"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-016",
+    "category": "Programming",
+    "question": "What does a while loop do?",
+    "options": [
+      "Runs exactly once",
+      "Defines a function",
+      "Declares a class",
+      "Repeats as long as a condition is true"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-017",
+    "category": "Programming",
+    "question": "What is a parameter?",
+    "options": [
+      "A value a function receives as input",
+      "A syntax error",
+      "A loop counter only",
+      "A comment"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-018",
+    "category": "Programming",
+    "question": "What does return do in a function?",
+    "options": [
+      "Starts a loop",
+      "Sends a value back to the caller",
+      "Deletes the function",
+      "Creates a variable"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-019",
+    "category": "Programming",
+    "question": "What is a class in OOP?",
+    "options": [
+      "A single variable",
+      "A type of loop",
+      "A blueprint for creating objects",
+      "A file folder"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-020",
+    "category": "Programming",
+    "question": "What is an object?",
+    "options": [
+      "A comment",
+      "A compiler",
+      "A database table",
+      "An instance of a class"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-021",
+    "category": "Programming",
+    "question": "What is inheritance in OOP?",
+    "options": [
+      "A class gaining the properties of another class",
+      "Copying a file",
+      "Deleting a class",
+      "Encrypting code"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-022",
+    "category": "Programming",
+    "question": "What is a syntax error?",
+    "options": [
+      "A slow computer",
+      "Code that breaks the language's grammar rules",
+      "A broken keyboard",
+      "A network timeout"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-023",
+    "category": "Programming",
+    "question": "What is a bug?",
+    "options": [
+      "A planned feature",
+      "A hardware part",
+      "A flaw in a program that causes wrong behavior",
+      "A type of loop"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-024",
+    "category": "Programming",
+    "question": "What does IDE stand for?",
+    "options": [
+      "Internal Data Exchange",
+      "Interactive Design Editor",
+      "Input Device Engine",
+      "Integrated Development Environment"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-025",
+    "category": "Programming",
+    "question": "Which of these is a programming language?",
+    "options": [
+      "Python",
+      "Ethernet",
+      "Wi-Fi",
+      "Bluetooth"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-026",
+    "category": "Programming",
+    "question": "What does HTML stand for?",
+    "options": [
+      "High Transfer Machine Language",
+      "HyperText Markup Language",
+      "Hyper Tool Making Logic",
+      "Home Text Mark Language"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-027",
+    "category": "Programming",
+    "question": "What is CSS used for?",
+    "options": [
+      "Storing data",
+      "Routing packets",
+      "Styling web pages",
+      "Compiling code"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-028",
+    "category": "Programming",
+    "question": "Which language runs natively in web browsers?",
+    "options": [
+      "SQL",
+      "Bash",
+      "COBOL",
+      "JavaScript"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-029",
+    "category": "Programming",
+    "question": "What is recursion?",
+    "options": [
+      "A function that calls itself",
+      "A loop that counts to ten",
+      "Deleting a function",
+      "Copying a variable"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-030",
+    "category": "Programming",
+    "question": "What is an infinite loop?",
+    "options": [
+      "A loop that runs once",
+      "A loop whose condition never becomes false",
+      "A loop with no variables",
+      "A very fast loop"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-031",
+    "category": "Programming",
+    "question": "What does git commit do?",
+    "options": [
+      "Deletes your repository",
+      "Downloads a website",
+      "Saves a snapshot of your changes",
+      "Compiles the code"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-032",
+    "category": "Programming",
+    "question": "What does git push do?",
+    "options": [
+      "Deletes a branch",
+      "Creates a variable",
+      "Runs a compiler",
+      "Uploads local commits to a remote repository"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-033",
+    "category": "Programming",
+    "question": "What is GitHub?",
+    "options": [
+      "A platform for hosting Git repositories",
+      "A programming language",
+      "A database engine",
+      "An operating system"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-034",
+    "category": "Programming",
+    "question": "What is an API?",
+    "options": [
+      "A type of monitor",
+      "A way for programs to communicate with each other",
+      "A virus",
+      "A compression format"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-035",
+    "category": "Programming",
+    "question": "What is JSON?",
+    "options": [
+      "A programming language",
+      "A hardware port",
+      "A lightweight text format for data",
+      "A web browser"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-036",
+    "category": "Programming",
+    "question": "What does open source mean?",
+    "options": [
+      "The software has no bugs",
+      "The code is hidden",
+      "It only runs on Linux",
+      "The source code is publicly available"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-037",
+    "category": "Programming",
+    "question": "What is a boolean expression?",
+    "options": [
+      "An expression that evaluates to true or false",
+      "A text message",
+      "A list of numbers",
+      "A kind of loop"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-038",
+    "category": "Programming",
+    "question": "What is the index of the first item in most lists?",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "10"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-039",
+    "category": "Programming",
+    "question": "What does null represent?",
+    "options": [
+      "The number ten",
+      "A true value",
+      "The absence of a value",
+      "A loop"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-040",
+    "category": "Programming",
+    "question": "What is a constant?",
+    "options": [
+      "A value that changes every loop",
+      "A function",
+      "A comment",
+      "A value that cannot change"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-041",
+    "category": "Programming",
+    "question": "Which operator checks whether two values are equal in most languages?",
+    "options": [
+      "==",
+      "=",
+      "=>",
+      "!!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-042",
+    "category": "Programming",
+    "question": "What is a code library?",
+    "options": [
+      "A place that stores books",
+      "Reusable code you can use in your program",
+      "A type of virus",
+      "A monitor"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-043",
+    "category": "Programming",
+    "question": "How does an interpreter run code?",
+    "options": [
+      "It draws images from it",
+      "It encrypts it",
+      "It reads and runs it line by line",
+      "It sends it as packets"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-044",
+    "category": "Programming",
+    "question": "What is refactoring?",
+    "options": [
+      "Adding new bugs",
+      "Deleting all code",
+      "Changing the language",
+      "Improving code structure without changing its behavior"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-045",
+    "category": "Programming",
+    "question": "What is a for loop commonly used for?",
+    "options": [
+      "Repeating code a set number of times",
+      "Defining classes",
+      "Naming files",
+      "Importing libraries"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-046",
+    "category": "Programming",
+    "question": "What is an exception?",
+    "options": [
+      "A comment",
+      "An error that happens while a program runs",
+      "A loop",
+      "A variable type"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-047",
+    "category": "Programming",
+    "question": "What are code comments for?",
+    "options": [
+      "Making code run faster",
+      "Storing user data",
+      "Explaining the code to readers",
+      "Connecting to the internet"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-048",
+    "category": "Programming",
+    "question": "What is a stack?",
+    "options": [
+      "A first-in, first-out structure",
+      "A type of monitor",
+      "A sorting method",
+      "A last-in, first-out data structure"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-049",
+    "category": "Programming",
+    "question": "What is a queue?",
+    "options": [
+      "A first-in, first-out data structure",
+      "A last-in, first-out structure",
+      "A type of loop",
+      "A class"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-050",
+    "category": "Programming",
+    "question": "Which language does Flutter use?",
+    "options": [
+      "PHP",
+      "Dart",
+      "Ruby",
+      "Perl"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-051",
+    "category": "Programming",
+    "question": "What is a software framework?",
+    "options": [
+      "A single function",
+      "A cable",
+      "A set of tools and structure for building software",
+      "A kind of malware"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-052",
+    "category": "Programming",
+    "question": "What is unit testing?",
+    "options": [
+      "Testing network speed",
+      "Testing keyboards",
+      "Testing the whole internet",
+      "Testing small parts of code individually"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-053",
+    "category": "Programming",
+    "question": "What is version control for?",
+    "options": [
+      "Tracking changes to code over time",
+      "Controlling screen brightness",
+      "Controlling Wi-Fi",
+      "Encrypting email"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-054",
+    "category": "Programming",
+    "question": "What is a branch in Git?",
+    "options": [
+      "A deleted file",
+      "A separate line of development",
+      "A network",
+      "A bug"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-055",
+    "category": "Programming",
+    "question": "What does merge mean in Git?",
+    "options": [
+      "Deleting a repository",
+      "Renaming a variable",
+      "Combining changes from one branch into another",
+      "Compiling code"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-056",
+    "category": "Programming",
+    "question": "What is Python known for?",
+    "options": [
+      "Running only on printers",
+      "Being a database",
+      "Being a network protocol",
+      "Readable, beginner-friendly syntax"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "prog-057",
+    "category": "Programming",
+    "question": "What is a variable's scope?",
+    "options": [
+      "The part of the code where it can be used",
+      "Its color",
+      "Its file size",
+      "Its memory brand"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "prog-058",
+    "category": "Programming",
+    "question": "What is pseudocode?",
+    "options": [
+      "Code that always crashes",
+      "A plain-language outline of an algorithm",
+      "Encrypted code",
+      "Machine code"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "prog-059",
+    "category": "Programming",
+    "question": "What is the result of 2 + 3 * 4?",
+    "options": [
+      "20",
+      "24",
+      "14",
+      "9"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "prog-060",
+    "category": "Programming",
+    "question": "What does a switch statement do?",
+    "options": [
+      "Turns the computer off",
+      "Switches Wi-Fi networks",
+      "Sorts a list",
+      "Chooses one of many code paths based on a value"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-001",
+    "category": "Databases",
+    "question": "Which SQL command retrieves data from a table?",
+    "options": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-002",
+    "category": "Databases",
+    "question": "What does SQL stand for?",
+    "options": [
+      "Simple Question Logic",
+      "Structured Query Language",
+      "Sequential Query List",
+      "System Quality Level"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-003",
+    "category": "Databases",
+    "question": "What uniquely identifies each row in a table?",
+    "options": [
+      "Foreign key",
+      "Column alias",
+      "Primary key",
+      "Index page"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-004",
+    "category": "Databases",
+    "question": "Which SQL command removes a table completely?",
+    "options": [
+      "CLEAR TABLE",
+      "CUT TABLE",
+      "ERASE ROWS",
+      "DROP TABLE"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-005",
+    "category": "Databases",
+    "question": "What is a foreign key used for?",
+    "options": [
+      "Linking rows in one table to another table",
+      "Encrypting data",
+      "Sorting files by name",
+      "Speeding up the monitor"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-006",
+    "category": "Databases",
+    "question": "Which of these is a NoSQL database?",
+    "options": [
+      "MySQL",
+      "MongoDB",
+      "PostgreSQL",
+      "Oracle Database"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-007",
+    "category": "Databases",
+    "question": "Which SQL clause filters rows in a query?",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "WHERE",
+      "LIMIT"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-008",
+    "category": "Databases",
+    "question": "What does CRUD stand for?",
+    "options": [
+      "Copy, Run, Upload, Download",
+      "Connect, Retry, Undo, Drop",
+      "Compile, Render, Use, Debug",
+      "Create, Read, Update, Delete"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-009",
+    "category": "Databases",
+    "question": "What is a database?",
+    "options": [
+      "A type of monitor",
+      "An organized collection of data",
+      "A programming loop",
+      "A network cable"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-010",
+    "category": "Databases",
+    "question": "What is a table in a database?",
+    "options": [
+      "A single value",
+      "A network device",
+      "Rows and columns of related data",
+      "A user account"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-011",
+    "category": "Databases",
+    "question": "What is a row (record) in a table?",
+    "options": [
+      "A column header",
+      "A database server",
+      "A query language",
+      "One entry in the table"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-012",
+    "category": "Databases",
+    "question": "What is a column (field) in a table?",
+    "options": [
+      "One attribute of the data",
+      "An entire table",
+      "A backup",
+      "A user"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-013",
+    "category": "Databases",
+    "question": "Which SQL command adds new rows to a table?",
+    "options": [
+      "SELECT",
+      "INSERT",
+      "DROP",
+      "GRANT"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-014",
+    "category": "Databases",
+    "question": "Which SQL command changes existing data?",
+    "options": [
+      "CREATE",
+      "SELECT",
+      "UPDATE",
+      "JOIN"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-015",
+    "category": "Databases",
+    "question": "Which SQL command removes rows from a table?",
+    "options": [
+      "INSERT",
+      "ALTER",
+      "SELECT",
+      "DELETE"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-016",
+    "category": "Databases",
+    "question": "What does DBMS stand for?",
+    "options": [
+      "Database Management System",
+      "Data Backup Memory Storage",
+      "Digital Binary Mapping System",
+      "Direct Business Message Service"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-017",
+    "category": "Databases",
+    "question": "Which SQL clause sorts query results?",
+    "options": [
+      "WHERE",
+      "ORDER BY",
+      "HAVING",
+      "FROM"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-018",
+    "category": "Databases",
+    "question": "What does GROUP BY do?",
+    "options": [
+      "Joins two tables",
+      "Deletes duplicates forever",
+      "Groups rows that share the same values",
+      "Sorts results in reverse"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-019",
+    "category": "Databases",
+    "question": "Which SQL function counts rows?",
+    "options": [
+      "SUM",
+      "AVG",
+      "MAX",
+      "COUNT"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-020",
+    "category": "Databases",
+    "question": "Which SQL function adds up numeric values?",
+    "options": [
+      "SUM",
+      "COUNT",
+      "MIN",
+      "LIKE"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-021",
+    "category": "Databases",
+    "question": "Which SQL function finds the average?",
+    "options": [
+      "MAX",
+      "AVG",
+      "COUNT",
+      "ROUND"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-022",
+    "category": "Databases",
+    "question": "What does a JOIN do?",
+    "options": [
+      "Deletes a table",
+      "Encrypts data",
+      "Combines rows from two or more tables",
+      "Backs up data"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-023",
+    "category": "Databases",
+    "question": "What does DISTINCT do?",
+    "options": [
+      "Sorts results",
+      "Deletes rows",
+      "Counts rows",
+      "Removes duplicate values from results"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-024",
+    "category": "Databases",
+    "question": "What does LIMIT do?",
+    "options": [
+      "Restricts how many rows are returned",
+      "Sorts rows",
+      "Joins tables",
+      "Drops a table"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-025",
+    "category": "Databases",
+    "question": "Which statement creates a new table?",
+    "options": [
+      "MAKE TABLE",
+      "CREATE TABLE",
+      "NEW TABLE",
+      "BUILD TABLE"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-026",
+    "category": "Databases",
+    "question": "Which command changes a table's structure?",
+    "options": [
+      "UPDATE",
+      "SELECT",
+      "ALTER TABLE",
+      "COUNT"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-027",
+    "category": "Databases",
+    "question": "What does NULL mean in a database?",
+    "options": [
+      "The number zero",
+      "An empty file",
+      "The word false",
+      "No value or unknown value"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-028",
+    "category": "Databases",
+    "question": "What is a relational database?",
+    "options": [
+      "One that stores data in related tables",
+      "One that stores only images",
+      "One that has no tables",
+      "One that works only offline"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-029",
+    "category": "Databases",
+    "question": "Which of these is a relational database?",
+    "options": [
+      "MongoDB",
+      "MySQL",
+      "Redis",
+      "Cassandra"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-030",
+    "category": "Databases",
+    "question": "What is Cloud Firestore?",
+    "options": [
+      "A relational SQL database",
+      "A spreadsheet app",
+      "A NoSQL cloud document database",
+      "A web browser"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-031",
+    "category": "Databases",
+    "question": "How does Firestore store data?",
+    "options": [
+      "As tables with rows",
+      "As plain text files",
+      "As images",
+      "As documents inside collections"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-032",
+    "category": "Databases",
+    "question": "What is normalization?",
+    "options": [
+      "Organizing data to reduce redundancy",
+      "Making data larger",
+      "Deleting a database",
+      "Encrypting tables"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-033",
+    "category": "Databases",
+    "question": "What is a database index?",
+    "options": [
+      "A backup copy",
+      "A structure that speeds up searches",
+      "A user account",
+      "A deleted row"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-034",
+    "category": "Databases",
+    "question": "What is a transaction?",
+    "options": [
+      "A single comment",
+      "A table",
+      "A group of operations that succeed or fail together",
+      "A backup"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-035",
+    "category": "Databases",
+    "question": "What does ACID describe?",
+    "options": [
+      "A type of chemical",
+      "A query language",
+      "A web protocol",
+      "Reliable properties of database transactions"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-036",
+    "category": "Databases",
+    "question": "What is a database backup?",
+    "options": [
+      "A copy of data used for recovery",
+      "A deleted table",
+      "A type of query",
+      "A network"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-037",
+    "category": "Databases",
+    "question": "What rule must a primary key follow?",
+    "options": [
+      "Values can repeat",
+      "Values must be unique and not empty",
+      "Values must be text",
+      "Values must be images"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-038",
+    "category": "Databases",
+    "question": "What is a one-to-many relationship?",
+    "options": [
+      "Two tables with no link",
+      "A table with one column",
+      "One record linked to many records in another table",
+      "A table with one row"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-039",
+    "category": "Databases",
+    "question": "What is an ER diagram?",
+    "options": [
+      "A network map",
+      "A circuit drawing",
+      "A loop flowchart",
+      "A diagram of entities and their relationships"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-040",
+    "category": "Databases",
+    "question": "What does the LIKE operator do?",
+    "options": [
+      "Matches text patterns",
+      "Joins tables",
+      "Counts rows",
+      "Deletes data"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-041",
+    "category": "Databases",
+    "question": "What does the % wildcard in LIKE match?",
+    "options": [
+      "Exactly one digit",
+      "Any number of characters",
+      "A division sign",
+      "A comment"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-042",
+    "category": "Databases",
+    "question": "What does the SQL AND operator do?",
+    "options": [
+      "Requires only one condition",
+      "Negates a condition",
+      "Requires both conditions to be true",
+      "Sorts rows"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-043",
+    "category": "Databases",
+    "question": "What does the SQL OR operator do?",
+    "options": [
+      "Requires both conditions",
+      "Sorts rows",
+      "Deletes rows",
+      "True if at least one condition is true"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-044",
+    "category": "Databases",
+    "question": "What does BETWEEN do in SQL?",
+    "options": [
+      "Selects values within a range",
+      "Joins tables",
+      "Counts rows",
+      "Drops tables"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-045",
+    "category": "Databases",
+    "question": "What does IN do in a WHERE clause?",
+    "options": [
+      "Inserts a row",
+      "Checks if a value matches any in a list",
+      "Joins tables",
+      "Creates an index"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-046",
+    "category": "Databases",
+    "question": "What does HAVING do?",
+    "options": [
+      "Sorts rows",
+      "Creates a table",
+      "Filters groups after GROUP BY",
+      "Deletes rows"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-047",
+    "category": "Databases",
+    "question": "What does DROP DATABASE do?",
+    "options": [
+      "Creates a database",
+      "Backs up a database",
+      "Renames a database",
+      "Deletes an entire database"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-048",
+    "category": "Databases",
+    "question": "What is data redundancy?",
+    "options": [
+      "Unnecessary duplication of data",
+      "Missing data",
+      "Encrypted data",
+      "Fast data"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-049",
+    "category": "Databases",
+    "question": "What is a database view?",
+    "options": [
+      "A backup",
+      "A saved query that acts like a virtual table",
+      "A key",
+      "A user"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-050",
+    "category": "Databases",
+    "question": "What does a database administrator (DBA) do?",
+    "options": [
+      "Designs keyboards",
+      "Installs network cables",
+      "Manages and maintains databases",
+      "Writes only CSS"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-051",
+    "category": "Databases",
+    "question": "What is a query?",
+    "options": [
+      "A deleted table",
+      "A backup",
+      "A password",
+      "A request for data from a database"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-052",
+    "category": "Databases",
+    "question": "What does MAX return?",
+    "options": [
+      "The largest value",
+      "The smallest value",
+      "The average",
+      "The row count"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-053",
+    "category": "Databases",
+    "question": "What does MIN return?",
+    "options": [
+      "The largest value",
+      "The smallest value",
+      "The total",
+      "The average"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-054",
+    "category": "Databases",
+    "question": "What is a data warehouse?",
+    "options": [
+      "A small text file",
+      "A keyboard",
+      "A large store of data used for analysis",
+      "A network switch"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-055",
+    "category": "Databases",
+    "question": "What is SQL injection?",
+    "options": [
+      "A way to speed up queries",
+      "A backup method",
+      "A table type",
+      "An attack that inserts malicious SQL through input"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-056",
+    "category": "Databases",
+    "question": "What is a database schema?",
+    "options": [
+      "The structure that defines a database",
+      "A password",
+      "A backup",
+      "A query result"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "db-057",
+    "category": "Databases",
+    "question": "What is a CSV file?",
+    "options": [
+      "A database engine",
+      "A text file with comma-separated values",
+      "A programming language",
+      "A network protocol"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "db-058",
+    "category": "Databases",
+    "question": "What is a cloud database?",
+    "options": [
+      "A database that works only offline",
+      "A database with no data",
+      "A database hosted and accessed over the internet",
+      "A paper filing system"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "db-059",
+    "category": "Databases",
+    "question": "What does a foreign key reference?",
+    "options": [
+      "A random number",
+      "A password",
+      "A column alias",
+      "A primary key in another table"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "db-060",
+    "category": "Databases",
+    "question": "What does UPDATE without a WHERE clause do?",
+    "options": [
+      "Changes every row in the table",
+      "Changes no rows",
+      "Deletes the table",
+      "Does nothing"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-001",
+    "category": "Networking",
+    "question": "Which protocol assigns IP addresses automatically?",
+    "options": [
+      "DHCP",
+      "DNS",
+      "FTP",
+      "SMTP"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-002",
+    "category": "Networking",
+    "question": "Which system translates domain names into IP addresses?",
+    "options": [
+      "DHCP",
+      "DNS",
+      "HTTP",
+      "SSH"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-003",
+    "category": "Networking",
+    "question": "What does HTTP stand for?",
+    "options": [
+      "High Transfer Text Process",
+      "Hyper Terminal Task Protocol",
+      "HyperText Transfer Protocol",
+      "Host Transmission Type Path"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-004",
+    "category": "Networking",
+    "question": "Which device forwards packets between different networks?",
+    "options": [
+      "Monitor",
+      "Keyboard",
+      "Scanner",
+      "Router"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-005",
+    "category": "Networking",
+    "question": "How many bits are in an IPv4 address?",
+    "options": [
+      "32",
+      "16",
+      "64",
+      "128"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-006",
+    "category": "Networking",
+    "question": "Which port is the default for HTTPS?",
+    "options": [
+      "80",
+      "443",
+      "21",
+      "25"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-007",
+    "category": "Networking",
+    "question": "What does LAN stand for?",
+    "options": [
+      "Large Access Node",
+      "Linked Address Name",
+      "Local Area Network",
+      "Long Array Network"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-008",
+    "category": "Networking",
+    "question": "Which protocol is mainly used to send email?",
+    "options": [
+      "FTP",
+      "DNS",
+      "SSH",
+      "SMTP"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-009",
+    "category": "Networking",
+    "question": "What does IP stand for in IP address?",
+    "options": [
+      "Internal Port",
+      "Input Process",
+      "Internet Protocol",
+      "Instant Packet"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-010",
+    "category": "Networking",
+    "question": "What does WAN stand for?",
+    "options": [
+      "Wireless Access Node",
+      "Web Address Name",
+      "Wide Array Network",
+      "Wide Area Network"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-011",
+    "category": "Networking",
+    "question": "What does Wi-Fi allow devices to do?",
+    "options": [
+      "Connect to a network wirelessly",
+      "Charge batteries",
+      "Print only",
+      "Cool the CPU"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-012",
+    "category": "Networking",
+    "question": "What does a network switch do?",
+    "options": [
+      "Connects your home to the internet",
+      "Connects devices on the same local network",
+      "Stores websites",
+      "Cools servers"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-013",
+    "category": "Networking",
+    "question": "What does a modem do?",
+    "options": [
+      "Stores files",
+      "Cools a router",
+      "Connects your network to an internet service provider",
+      "Prints pages"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-014",
+    "category": "Networking",
+    "question": "What does ISP stand for?",
+    "options": [
+      "Internal System Program",
+      "Instant Signal Path",
+      "Integrated Security Protocol",
+      "Internet Service Provider"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-015",
+    "category": "Networking",
+    "question": "What does URL stand for?",
+    "options": [
+      "Uniform Resource Locator",
+      "Universal Route Link",
+      "United Router List",
+      "User Remote Login"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-016",
+    "category": "Networking",
+    "question": "Which protocol is used to transfer files?",
+    "options": [
+      "DHCP",
+      "FTP",
+      "ARP",
+      "ICMP"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-017",
+    "category": "Networking",
+    "question": "Which protocol is used for secure remote login?",
+    "options": [
+      "HTTP",
+      "SMTP",
+      "SSH",
+      "DNS"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-018",
+    "category": "Networking",
+    "question": "What does the ping command test?",
+    "options": [
+      "Disk speed",
+      "Screen brightness",
+      "Password strength",
+      "Whether a host is reachable"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-019",
+    "category": "Networking",
+    "question": "What is bandwidth?",
+    "options": [
+      "The maximum amount of data a connection can carry",
+      "The color of a cable",
+      "The length of a password",
+      "The size of a screen"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-020",
+    "category": "Networking",
+    "question": "What is latency?",
+    "options": [
+      "The brand of a network",
+      "The delay before data arrives",
+      "The length of a cable only",
+      "The number of devices"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-021",
+    "category": "Networking",
+    "question": "What is a MAC address?",
+    "options": [
+      "An Apple-only code",
+      "A website name",
+      "A unique hardware address of a network card",
+      "A password"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-022",
+    "category": "Networking",
+    "question": "How many bits are in an IPv6 address?",
+    "options": [
+      "32",
+      "64",
+      "48",
+      "128"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-023",
+    "category": "Networking",
+    "question": "What is the default port for HTTP?",
+    "options": [
+      "80",
+      "443",
+      "22",
+      "53"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-024",
+    "category": "Networking",
+    "question": "What is the default port for SSH?",
+    "options": [
+      "21",
+      "22",
+      "25",
+      "80"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-025",
+    "category": "Networking",
+    "question": "What is the default port for DNS?",
+    "options": [
+      "80",
+      "443",
+      "53",
+      "110"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-026",
+    "category": "Networking",
+    "question": "What is a subnet mask used for?",
+    "options": [
+      "Hiding your IP from hackers",
+      "Speeding up Wi-Fi",
+      "Encrypting email",
+      "Splitting an IP address into network and host parts"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-027",
+    "category": "Networking",
+    "question": "What is a default gateway?",
+    "options": [
+      "The device that connects a network to other networks",
+      "A type of cable",
+      "A password",
+      "A storage drive"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-028",
+    "category": "Networking",
+    "question": "What is a packet?",
+    "options": [
+      "A type of cable",
+      "A small unit of data sent over a network",
+      "A network card",
+      "A password"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-029",
+    "category": "Networking",
+    "question": "What does TCP provide?",
+    "options": [
+      "Fast delivery with no error checking",
+      "Only audio streaming",
+      "Reliable, ordered delivery of data",
+      "Hardware cooling"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-030",
+    "category": "Networking",
+    "question": "What is UDP known for?",
+    "options": [
+      "Guaranteed delivery",
+      "Data encryption",
+      "Email only",
+      "Fast delivery without guarantees"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-031",
+    "category": "Networking",
+    "question": "What is the OSI model?",
+    "options": [
+      "A 7-layer model of network communication",
+      "A type of router",
+      "A cable standard",
+      "A password policy"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-032",
+    "category": "Networking",
+    "question": "How many layers does the OSI model have?",
+    "options": [
+      "4",
+      "7",
+      "5",
+      "9"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-033",
+    "category": "Networking",
+    "question": "What does a network firewall do?",
+    "options": [
+      "Speeds up Wi-Fi",
+      "Stores websites",
+      "Controls incoming and outgoing traffic",
+      "Prints documents"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-034",
+    "category": "Networking",
+    "question": "What does VPN stand for?",
+    "options": [
+      "Very Public Network",
+      "Verified Packet Node",
+      "Virtual Port Number",
+      "Virtual Private Network"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-035",
+    "category": "Networking",
+    "question": "What does a VPN do?",
+    "options": [
+      "Creates an encrypted tunnel over the internet",
+      "Always makes the internet faster",
+      "Removes viruses",
+      "Boosts Wi-Fi signal"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-036",
+    "category": "Networking",
+    "question": "What is a network topology?",
+    "options": [
+      "A kind of cable",
+      "The layout of a network",
+      "A protocol",
+      "A password"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-037",
+    "category": "Networking",
+    "question": "Which topology connects every device to a central device?",
+    "options": [
+      "Ring",
+      "Bus",
+      "Star",
+      "Tree"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-038",
+    "category": "Networking",
+    "question": "What is Ethernet?",
+    "options": [
+      "A wireless charging standard",
+      "A web browser",
+      "A search engine",
+      "A wired LAN technology"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-039",
+    "category": "Networking",
+    "question": "What does a network hub do?",
+    "options": [
+      "Broadcasts data to all connected devices",
+      "Routes data between networks",
+      "Encrypts data",
+      "Stores websites"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-040",
+    "category": "Networking",
+    "question": "What is a public IP address?",
+    "options": [
+      "An address that never changes",
+      "An address visible on the internet",
+      "A MAC address",
+      "A local-only address"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-041",
+    "category": "Networking",
+    "question": "Which of these is a private IP address range?",
+    "options": [
+      "8.8.8.8",
+      "1.1.1.1",
+      "192.168.x.x",
+      "255.255.255.255"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-042",
+    "category": "Networking",
+    "question": "What does localhost (127.0.0.1) refer to?",
+    "options": [
+      "The router",
+      "A DNS server",
+      "Google",
+      "Your own computer"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-043",
+    "category": "Networking",
+    "question": "What is 8.8.8.8 commonly known as?",
+    "options": [
+      "Google's public DNS server",
+      "A router default",
+      "The loopback address",
+      "A broadcast address"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-044",
+    "category": "Networking",
+    "question": "What does HTTP status 404 mean?",
+    "options": [
+      "Server error",
+      "Page not found",
+      "Success",
+      "Forbidden"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-045",
+    "category": "Networking",
+    "question": "What does HTTP status 200 mean?",
+    "options": [
+      "Page not found",
+      "Server error",
+      "OK, the request succeeded",
+      "Redirect"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-046",
+    "category": "Networking",
+    "question": "What does HTTP status 500 mean?",
+    "options": [
+      "Page not found",
+      "OK",
+      "Unauthorized",
+      "Internal server error"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-047",
+    "category": "Networking",
+    "question": "What is a web server?",
+    "options": [
+      "Software that serves web pages to browsers",
+      "A web browser",
+      "A router",
+      "A modem"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-048",
+    "category": "Networking",
+    "question": "What is a web browser?",
+    "options": [
+      "A server",
+      "An app used to view web pages",
+      "A router",
+      "A cable"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-049",
+    "category": "Networking",
+    "question": "What is cloud computing?",
+    "options": [
+      "Forecasting the weather",
+      "Using local-only storage",
+      "Using remote servers over the internet",
+      "A type of cable"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-050",
+    "category": "Networking",
+    "question": "What is a CDN?",
+    "options": [
+      "A type of malware",
+      "A cable",
+      "A password manager",
+      "A network of servers that delivers content closer to users"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-051",
+    "category": "Networking",
+    "question": "What is bandwidth usually measured in?",
+    "options": [
+      "Bits per second",
+      "Volts",
+      "Pixels",
+      "Degrees"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-052",
+    "category": "Networking",
+    "question": "What is a proxy server?",
+    "options": [
+      "A type of cable",
+      "An intermediary between a client and a server",
+      "A database",
+      "A virus"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-053",
+    "category": "Networking",
+    "question": "What does NAT do?",
+    "options": [
+      "Encrypts email",
+      "Stores DNS records",
+      "Translates private IP addresses to a public one",
+      "Is a wireless standard"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-054",
+    "category": "Networking",
+    "question": "What is Bluetooth mainly used for?",
+    "options": [
+      "Long-range fiber links",
+      "Wired LAN",
+      "Domain registration",
+      "Short-range wireless connections"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-055",
+    "category": "Networking",
+    "question": "How does fiber optic cable send data?",
+    "options": [
+      "As pulses of light",
+      "As sound",
+      "As radio waves",
+      "As heat"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-056",
+    "category": "Networking",
+    "question": "What does PAN stand for?",
+    "options": [
+      "Public Access Node",
+      "Personal Area Network",
+      "Packet Address Name",
+      "Port Area Number"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "net-057",
+    "category": "Networking",
+    "question": "What is a domain name?",
+    "options": [
+      "The IP address of a router",
+      "A password",
+      "A human-friendly website address",
+      "A cable type"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "net-058",
+    "category": "Networking",
+    "question": "What does an SSL/TLS certificate do?",
+    "options": [
+      "Speeds up the site",
+      "Stores email",
+      "Counts visitors",
+      "Verifies a site and enables encryption"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "net-059",
+    "category": "Networking",
+    "question": "What does ARP do?",
+    "options": [
+      "Maps IP addresses to MAC addresses",
+      "Maps names to IP addresses",
+      "Assigns IP addresses",
+      "Sends email"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "net-060",
+    "category": "Networking",
+    "question": "What does DNS stand for?",
+    "options": [
+      "Digital Network Service",
+      "Domain Name System",
+      "Data Name Server",
+      "Direct Node System"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-001",
+    "category": "Hardware",
+    "question": "Which component is called the brain of the computer?",
+    "options": [
+      "CPU",
+      "RAM",
+      "Power supply",
+      "Monitor"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-002",
+    "category": "Hardware",
+    "question": "What does RAM stand for?",
+    "options": [
+      "Read Active Memory",
+      "Random Access Memory",
+      "Rapid Application Module",
+      "Remote Access Machine"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-003",
+    "category": "Hardware",
+    "question": "Which storage type has no moving parts?",
+    "options": [
+      "HDD",
+      "Floppy disk",
+      "SSD",
+      "CD-ROM"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-004",
+    "category": "Hardware",
+    "question": "Which part supplies electrical power to the computer's components?",
+    "options": [
+      "Motherboard",
+      "Graphics card",
+      "Heat sink",
+      "Power supply unit"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-005",
+    "category": "Hardware",
+    "question": "What is the main circuit board of a computer called?",
+    "options": [
+      "Motherboard",
+      "Chassis",
+      "Heat sink",
+      "Sound card"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-006",
+    "category": "Hardware",
+    "question": "Which component mainly handles graphics rendering?",
+    "options": [
+      "BIOS",
+      "GPU",
+      "NIC",
+      "USB hub"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-007",
+    "category": "Hardware",
+    "question": "How many bits are in one byte?",
+    "options": [
+      "4",
+      "16",
+      "8",
+      "10"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-008",
+    "category": "Hardware",
+    "question": "Which of these is an input device?",
+    "options": [
+      "Printer",
+      "Monitor",
+      "Speaker",
+      "Keyboard"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-009",
+    "category": "Hardware",
+    "question": "What does CPU stand for?",
+    "options": [
+      "Computer Personal Unit",
+      "Central Program Utility",
+      "Core Power Unit",
+      "Central Processing Unit"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-010",
+    "category": "Hardware",
+    "question": "What does GPU stand for?",
+    "options": [
+      "Graphics Processing Unit",
+      "General Power Unit",
+      "Graphical Program Utility",
+      "Grid Processing Unit"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-011",
+    "category": "Hardware",
+    "question": "What does SSD stand for?",
+    "options": [
+      "Super Speed Disk",
+      "Solid State Drive",
+      "System Storage Device",
+      "Serial Software Drive"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-012",
+    "category": "Hardware",
+    "question": "What does HDD stand for?",
+    "options": [
+      "High Data Device",
+      "Hybrid Digital Disk",
+      "Hard Disk Drive",
+      "Hard Digital Display"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-013",
+    "category": "Hardware",
+    "question": "What happens to RAM contents when the power is off?",
+    "options": [
+      "They are saved forever",
+      "They move to the CPU",
+      "They are copied to the monitor",
+      "They are lost"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-014",
+    "category": "Hardware",
+    "question": "What is ROM?",
+    "options": [
+      "Memory that keeps its data without power",
+      "Temporary working memory",
+      "A processor",
+      "A cooling fan"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-015",
+    "category": "Hardware",
+    "question": "What is the BIOS?",
+    "options": [
+      "A word processor",
+      "Firmware that starts up the computer",
+      "A cable",
+      "A web browser"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-016",
+    "category": "Hardware",
+    "question": "What does a heat sink do?",
+    "options": [
+      "Stores data",
+      "Boosts Wi-Fi",
+      "Draws heat away from components",
+      "Charges the battery"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-017",
+    "category": "Hardware",
+    "question": "What does a cooling fan do?",
+    "options": [
+      "Stores power",
+      "Plays sound",
+      "Protects against viruses",
+      "Moves air to cool components"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-018",
+    "category": "Hardware",
+    "question": "What does USB stand for?",
+    "options": [
+      "Universal Serial Bus",
+      "Ultra Speed Bridge",
+      "United System Board",
+      "Universal Storage Block"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-019",
+    "category": "Hardware",
+    "question": "Which of these is an output device?",
+    "options": [
+      "Mouse",
+      "Monitor",
+      "Scanner",
+      "Microphone"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-020",
+    "category": "Hardware",
+    "question": "Which device lets you point and click on a screen?",
+    "options": [
+      "Printer",
+      "Speaker",
+      "Mouse",
+      "Projector"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-021",
+    "category": "Hardware",
+    "question": "What is the motherboard slot for RAM called?",
+    "options": [
+      "SATA port",
+      "USB-C port",
+      "Audio jack",
+      "DIMM slot"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-022",
+    "category": "Hardware",
+    "question": "What does a power supply unit (PSU) convert?",
+    "options": [
+      "AC power into DC power for components",
+      "DC power into AC power",
+      "Sound into light",
+      "Data into heat"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-023",
+    "category": "Hardware",
+    "question": "What does a SATA connection link?",
+    "options": [
+      "Monitors to the GPU",
+      "Storage drives to the motherboard",
+      "Keyboards to the PC",
+      "Speakers to the PC"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-024",
+    "category": "Hardware",
+    "question": "What is HDMI used for?",
+    "options": [
+      "Charging only",
+      "Network cabling",
+      "Sending video and audio to a display",
+      "Printing"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-025",
+    "category": "Hardware",
+    "question": "What does NIC stand for?",
+    "options": [
+      "New Input Controller",
+      "Node Information Chip",
+      "Numeric Instruction Core",
+      "Network Interface Card"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-026",
+    "category": "Hardware",
+    "question": "What is cache memory?",
+    "options": [
+      "Very fast memory close to the CPU",
+      "A slow archive",
+      "An extra monitor",
+      "Network storage"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-027",
+    "category": "Hardware",
+    "question": "What is CPU clock speed measured in?",
+    "options": [
+      "Volts",
+      "GHz",
+      "Pixels",
+      "Megapixels"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-028",
+    "category": "Hardware",
+    "question": "What does a CPU core do?",
+    "options": [
+      "Cools the CPU",
+      "Stores files",
+      "Executes instructions independently",
+      "Connects to Wi-Fi"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-029",
+    "category": "Hardware",
+    "question": "What does a motherboard chipset do?",
+    "options": [
+      "Cools the processor",
+      "Stores your files",
+      "Supplies power",
+      "Manages communication between the CPU, memory and devices"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-030",
+    "category": "Hardware",
+    "question": "What is a peripheral?",
+    "options": [
+      "An external device connected to a computer",
+      "The CPU",
+      "RAM",
+      "The BIOS"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-031",
+    "category": "Hardware",
+    "question": "What are lithium-ion batteries commonly used in?",
+    "options": [
+      "Network cables",
+      "Laptops and phones",
+      "Monitors' stands",
+      "Keyboards' keys"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-032",
+    "category": "Hardware",
+    "question": "What is a touchscreen?",
+    "options": [
+      "A type of keyboard",
+      "A printer",
+      "A display that senses touch",
+      "A modem"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-033",
+    "category": "Hardware",
+    "question": "Which unit is the largest?",
+    "options": [
+      "Megabyte",
+      "Kilobyte",
+      "Gigabyte",
+      "Terabyte"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-034",
+    "category": "Hardware",
+    "question": "How many bits are in 2 bytes?",
+    "options": [
+      "16",
+      "8",
+      "32",
+      "4"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-035",
+    "category": "Hardware",
+    "question": "What does UPS stand for in hardware?",
+    "options": [
+      "Universal Port Switch",
+      "Uninterruptible Power Supply",
+      "Unified Processor System",
+      "Upgraded Power Source"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-036",
+    "category": "Hardware",
+    "question": "What does a UPS do?",
+    "options": [
+      "Cools the PC",
+      "Boosts Wi-Fi",
+      "Provides backup power during outages",
+      "Stores data"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-037",
+    "category": "Hardware",
+    "question": "What does a surge protector do?",
+    "options": [
+      "Charges a phone faster",
+      "Cools the computer",
+      "Boosts signal",
+      "Protects devices from voltage spikes"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-038",
+    "category": "Hardware",
+    "question": "What is RAID?",
+    "options": [
+      "Combining drives for speed or redundancy",
+      "A type of virus",
+      "A cable",
+      "A monitor"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-039",
+    "category": "Hardware",
+    "question": "What is a laptop trackpad?",
+    "options": [
+      "A speaker",
+      "A touch-sensitive pointing device",
+      "A port",
+      "A battery"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-040",
+    "category": "Hardware",
+    "question": "What is an SD card?",
+    "options": [
+      "A processor",
+      "A cooling fan",
+      "Portable flash storage",
+      "A monitor"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-041",
+    "category": "Hardware",
+    "question": "What is a webcam used for?",
+    "options": [
+      "Playing sound",
+      "Printing",
+      "Scanning",
+      "Capturing video for calls"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-042",
+    "category": "Hardware",
+    "question": "What does a scanner do?",
+    "options": [
+      "Converts paper into digital images",
+      "Prints pages",
+      "Cools the PC",
+      "Charges devices"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-043",
+    "category": "Hardware",
+    "question": "What does a printer do?",
+    "options": [
+      "Scans pages",
+      "Produces text and images on paper",
+      "Stores files",
+      "Routes data"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-044",
+    "category": "Hardware",
+    "question": "What is thermal paste used for?",
+    "options": [
+      "Gluing the case shut",
+      "Cleaning the screen",
+      "Improving heat transfer between a CPU and its cooler",
+      "Charging the battery"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-045",
+    "category": "Hardware",
+    "question": "What is overclocking?",
+    "options": [
+      "Cooling a component",
+      "Deleting data",
+      "Updating the BIOS",
+      "Running a component faster than its rated speed"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-046",
+    "category": "Hardware",
+    "question": "What does ATX describe?",
+    "options": [
+      "A size and layout standard for motherboards and cases",
+      "A type of CPU",
+      "A cable",
+      "An operating system"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-047",
+    "category": "Hardware",
+    "question": "What is a PCIe slot used for?",
+    "options": [
+      "Installing RAM only",
+      "Installing expansion cards such as a GPU",
+      "Plugging in a power cable",
+      "Holding batteries"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-048",
+    "category": "Hardware",
+    "question": "What is VRAM?",
+    "options": [
+      "A virtual keyboard",
+      "Router memory",
+      "Memory used by the graphics card",
+      "Backup memory"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-049",
+    "category": "Hardware",
+    "question": "What is firmware?",
+    "options": [
+      "An antivirus",
+      "A game",
+      "A website",
+      "Software built into hardware"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-050",
+    "category": "Hardware",
+    "question": "What is an operating system?",
+    "options": [
+      "Software that manages hardware and apps",
+      "A CPU part",
+      "A printer",
+      "A cable"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-051",
+    "category": "Hardware",
+    "question": "Which of these is an operating system?",
+    "options": [
+      "Intel",
+      "Linux",
+      "NVIDIA",
+      "HDMI"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-052",
+    "category": "Hardware",
+    "question": "What does POST do when a PC starts?",
+    "options": [
+      "Installs Windows",
+      "Deletes files",
+      "Checks that hardware is working",
+      "Connects to the internet"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-053",
+    "category": "Hardware",
+    "question": "What is the CMOS battery for?",
+    "options": [
+      "Powering the monitor",
+      "Running the fan",
+      "Charging a phone",
+      "Keeping BIOS settings and the clock"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-054",
+    "category": "Hardware",
+    "question": "What is a bit?",
+    "options": [
+      "The smallest unit of data, 0 or 1",
+      "Eight bytes",
+      "A cable",
+      "A pixel"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-055",
+    "category": "Hardware",
+    "question": "What is a pixel?",
+    "options": [
+      "A cable",
+      "The smallest point on a screen",
+      "A key",
+      "A byte"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-056",
+    "category": "Hardware",
+    "question": "What does a 1920x1080 resolution describe?",
+    "options": [
+      "Processor speed",
+      "Storage size",
+      "The number of pixels on a display",
+      "Weight"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "hw-057",
+    "category": "Hardware",
+    "question": "What is refresh rate measured in?",
+    "options": [
+      "Watts",
+      "Bytes",
+      "Pixels",
+      "Hertz (Hz)"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "hw-058",
+    "category": "Hardware",
+    "question": "What does an NVMe SSD offer?",
+    "options": [
+      "Very fast storage over PCIe",
+      "Slow tape storage",
+      "Cabling",
+      "Cooling"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "hw-059",
+    "category": "Hardware",
+    "question": "What is e-waste?",
+    "options": [
+      "Fast RAM",
+      "Discarded electronic devices",
+      "A virus",
+      "A cable"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "hw-060",
+    "category": "Hardware",
+    "question": "What is a server rack?",
+    "options": [
+      "A gaming chair",
+      "A monitor stand",
+      "A frame that holds servers and equipment",
+      "A type of CPU"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-001",
+    "category": "Cybersecurity",
+    "question": "What is phishing?",
+    "options": [
+      "Tricking people into giving up sensitive information",
+      "Cleaning a hard drive",
+      "Speeding up a network",
+      "Backing up files"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-002",
+    "category": "Cybersecurity",
+    "question": "What does a firewall do?",
+    "options": [
+      "Cools the CPU",
+      "Filters network traffic based on rules",
+      "Stores passwords in the cloud",
+      "Compresses files"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-003",
+    "category": "Cybersecurity",
+    "question": "Which is the strongest password?",
+    "options": [
+      "password123",
+      "12345678",
+      "Tr9!vQ2#mLp8",
+      "itbrain"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-004",
+    "category": "Cybersecurity",
+    "question": "What does 2FA stand for?",
+    "options": [
+      "Two-file archive",
+      "Twice fast access",
+      "Trusted firewall adapter",
+      "Two-factor authentication"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-005",
+    "category": "Cybersecurity",
+    "question": "What is malware?",
+    "options": [
+      "Software designed to harm or exploit a system",
+      "A type of spreadsheet",
+      "A hardware driver",
+      "A video codec"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-006",
+    "category": "Cybersecurity",
+    "question": "What does HTTPS add to HTTP?",
+    "options": [
+      "Faster downloads",
+      "Encryption of the connection",
+      "Larger files",
+      "Free storage"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-007",
+    "category": "Cybersecurity",
+    "question": "What best protects your files from ransomware damage?",
+    "options": [
+      "Disabling all updates",
+      "Reusing one password",
+      "Regular offline backups",
+      "Opening unknown attachments"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-008",
+    "category": "Cybersecurity",
+    "question": "What is social engineering?",
+    "options": [
+      "Designing social media apps",
+      "Building network cables",
+      "Encrypting emails",
+      "Manipulating people into revealing confidential information"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-009",
+    "category": "Cybersecurity",
+    "question": "What is a computer virus?",
+    "options": [
+      "Malware that attaches to files and spreads",
+      "A hardware part",
+      "A network protocol",
+      "A backup tool"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-010",
+    "category": "Cybersecurity",
+    "question": "What is ransomware?",
+    "options": [
+      "Free antivirus",
+      "Malware that locks files and demands payment",
+      "A firewall",
+      "A password manager"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-011",
+    "category": "Cybersecurity",
+    "question": "What is spyware?",
+    "options": [
+      "A cooling tool",
+      "A game",
+      "Software that secretly gathers information",
+      "A web browser"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-012",
+    "category": "Cybersecurity",
+    "question": "What is a trojan?",
+    "options": [
+      "A hardware part",
+      "A firewall",
+      "A software update",
+      "Malware disguised as legitimate software"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-013",
+    "category": "Cybersecurity",
+    "question": "What is a computer worm?",
+    "options": [
+      "Malware that spreads by itself across networks",
+      "A text editor",
+      "A cable",
+      "A backup"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-014",
+    "category": "Cybersecurity",
+    "question": "What does antivirus software do?",
+    "options": [
+      "Speeds up Wi-Fi",
+      "Detects and removes malware",
+      "Repairs hardware",
+      "Prints documents"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-015",
+    "category": "Cybersecurity",
+    "question": "What is a brute-force attack?",
+    "options": [
+      "Sending spam",
+      "Cutting cables",
+      "Trying many passwords until one works",
+      "Updating software"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-016",
+    "category": "Cybersecurity",
+    "question": "What is a DDoS attack?",
+    "options": [
+      "Stealing a laptop",
+      "Guessing a PIN once",
+      "Updating a server",
+      "Flooding a service with traffic to take it down"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-017",
+    "category": "Cybersecurity",
+    "question": "What does a password manager do?",
+    "options": [
+      "Stores and generates strong passwords securely",
+      "Shares passwords publicly",
+      "Deletes accounts",
+      "Speeds up the PC"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-018",
+    "category": "Cybersecurity",
+    "question": "What is encryption?",
+    "options": [
+      "Deleting data",
+      "Scrambling data so only authorized users can read it",
+      "Compressing data",
+      "Copying data"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-019",
+    "category": "Cybersecurity",
+    "question": "What is a security benefit of a VPN?",
+    "options": [
+      "It makes you immune to malware",
+      "It removes spam",
+      "It encrypts traffic on public networks",
+      "It speeds up downloads"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-020",
+    "category": "Cybersecurity",
+    "question": "What is multi-factor authentication?",
+    "options": [
+      "Using many passwords of the same type",
+      "Logging in many times",
+      "Sharing a login",
+      "Using two or more different ways to prove identity"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-021",
+    "category": "Cybersecurity",
+    "question": "What is a security patch?",
+    "options": [
+      "An update that fixes a vulnerability",
+      "A sticker",
+      "A cable",
+      "A new game"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-022",
+    "category": "Cybersecurity",
+    "question": "Why should you update software regularly?",
+    "options": [
+      "To make it slower",
+      "To fix security holes",
+      "To delete files",
+      "To drain the battery"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-023",
+    "category": "Cybersecurity",
+    "question": "What is a vulnerability?",
+    "options": [
+      "A strong password",
+      "A firewall rule",
+      "A weakness that can be exploited",
+      "A backup"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-024",
+    "category": "Cybersecurity",
+    "question": "What is an exploit?",
+    "options": [
+      "A patch",
+      "An antivirus",
+      "A backup",
+      "Code that takes advantage of a vulnerability"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-025",
+    "category": "Cybersecurity",
+    "question": "What is a zero-day vulnerability?",
+    "options": [
+      "A flaw unknown to the vendor with no fix yet",
+      "A day without internet",
+      "A new patch",
+      "A free trial"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-026",
+    "category": "Cybersecurity",
+    "question": "What is a white hat hacker?",
+    "options": [
+      "A criminal",
+      "An ethical hacker who helps improve security",
+      "A virus",
+      "A firewall"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-027",
+    "category": "Cybersecurity",
+    "question": "What is a black hat hacker?",
+    "options": [
+      "An ethical tester",
+      "A firewall",
+      "Someone who breaks into systems illegally",
+      "A software vendor"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-028",
+    "category": "Cybersecurity",
+    "question": "What is penetration testing?",
+    "options": [
+      "A cable test",
+      "A speed test",
+      "A screen test",
+      "An authorized simulated attack to find weaknesses"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-029",
+    "category": "Cybersecurity",
+    "question": "What is spear phishing?",
+    "options": [
+      "Phishing aimed at one specific person or group",
+      "Random mass spam only",
+      "A fishing sport",
+      "A DDoS attack"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-030",
+    "category": "Cybersecurity",
+    "question": "What is a keylogger?",
+    "options": [
+      "A keyboard",
+      "Software that records keystrokes",
+      "A cooling fan",
+      "A web browser"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-031",
+    "category": "Cybersecurity",
+    "question": "What is a man-in-the-middle attack?",
+    "options": [
+      "Two hackers sharing a password",
+      "A cable break",
+      "An attacker secretly intercepts communication between two parties",
+      "A fan failure"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-032",
+    "category": "Cybersecurity",
+    "question": "What is a botnet?",
+    "options": [
+      "A robot toy",
+      "A chat app",
+      "A firewall",
+      "A network of infected computers controlled remotely"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-033",
+    "category": "Cybersecurity",
+    "question": "What is a CAPTCHA for?",
+    "options": [
+      "Telling humans apart from bots",
+      "Encrypting email",
+      "Speeding up websites",
+      "Backing up files"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-034",
+    "category": "Cybersecurity",
+    "question": "What is biometric authentication?",
+    "options": [
+      "Using a long password",
+      "Verifying identity with body traits like fingerprints",
+      "Using a cable",
+      "Using antivirus"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-035",
+    "category": "Cybersecurity",
+    "question": "What is the principle of least privilege?",
+    "options": [
+      "Make everyone an admin",
+      "Give nobody any access",
+      "Give users only the access they need",
+      "Share all passwords"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-036",
+    "category": "Cybersecurity",
+    "question": "What is a data breach?",
+    "options": [
+      "A planned backup",
+      "A software update",
+      "A power outage",
+      "Unauthorized access to confidential data"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-037",
+    "category": "Cybersecurity",
+    "question": "What does the CIA triad stand for in security?",
+    "options": [
+      "Confidentiality, Integrity, Availability",
+      "Control, Inspect, Alert",
+      "Cyber, Internet, Access",
+      "Code, Identity, Authorization"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-038",
+    "category": "Cybersecurity",
+    "question": "What does confidentiality mean in security?",
+    "options": [
+      "Making data fast",
+      "Keeping data private from unauthorized people",
+      "Making data large",
+      "Deleting data"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-039",
+    "category": "Cybersecurity",
+    "question": "What does integrity mean in security?",
+    "options": [
+      "Data is hidden",
+      "Data is fast",
+      "Data stays accurate and unaltered",
+      "Data is deleted"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-040",
+    "category": "Cybersecurity",
+    "question": "What does availability mean in security?",
+    "options": [
+      "Data is kept secret",
+      "Data is always encrypted",
+      "Data is deleted",
+      "Systems and data are accessible when needed"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-041",
+    "category": "Cybersecurity",
+    "question": "What is hashing?",
+    "options": [
+      "Turning data into a fixed-length fingerprint",
+      "Encrypting data so it can be reversed",
+      "Deleting data",
+      "Copying data"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-042",
+    "category": "Cybersecurity",
+    "question": "Why are passwords stored as hashes?",
+    "options": [
+      "To make them longer",
+      "Real passwords aren't exposed if the database leaks",
+      "To speed up login",
+      "To share them"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-043",
+    "category": "Cybersecurity",
+    "question": "What is a salt in password hashing?",
+    "options": [
+      "A kind of food",
+      "A cable",
+      "Random data added before hashing",
+      "A type of virus"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-044",
+    "category": "Cybersecurity",
+    "question": "What is a risk of public Wi-Fi?",
+    "options": [
+      "It is always encrypted",
+      "It deletes files",
+      "It boosts speed",
+      "Others may intercept your traffic"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-045",
+    "category": "Cybersecurity",
+    "question": "What shows that a website connection is secure?",
+    "options": [
+      "A padlock and https:// in the address bar",
+      "A pop-up asking for your password",
+      "A free-prize banner",
+      "An http:// address"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-046",
+    "category": "Cybersecurity",
+    "question": "What should you do with a suspicious link in an email?",
+    "options": [
+      "Click it to check",
+      "Don't click it and report it",
+      "Forward it to friends",
+      "Reply with your password"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-047",
+    "category": "Cybersecurity",
+    "question": "What makes a strong password?",
+    "options": [
+      "A short common word",
+      "Your birthday",
+      "Long, unique, with a mix of characters",
+      "The same one everywhere"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-048",
+    "category": "Cybersecurity",
+    "question": "Why should you avoid reusing passwords?",
+    "options": [
+      "It is slower",
+      "It uses more storage",
+      "It locks the PC",
+      "One breach could expose all your accounts"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-049",
+    "category": "Cybersecurity",
+    "question": "What is smishing?",
+    "options": [
+      "Phishing through text messages",
+      "Phishing by phone call",
+      "Phishing by paper mail",
+      "Phishing by USB drive"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-050",
+    "category": "Cybersecurity",
+    "question": "What is vishing?",
+    "options": [
+      "Phishing by SMS",
+      "Phishing over phone calls",
+      "Phishing by email",
+      "Phishing by fax"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-051",
+    "category": "Cybersecurity",
+    "question": "What is a sandbox in security?",
+    "options": [
+      "A type of malware",
+      "A backup drive",
+      "An isolated space to run untrusted code safely",
+      "A password vault"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-052",
+    "category": "Cybersecurity",
+    "question": "What is the dark web?",
+    "options": [
+      "Any website with a dark theme",
+      "The part of the internet Google owns",
+      "A broken network",
+      "A hidden part of the internet reached with special software"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-053",
+    "category": "Cybersecurity",
+    "question": "What is identity theft?",
+    "options": [
+      "Using someone's personal information without permission",
+      "Updating your own name",
+      "Creating a new account legally",
+      "Forgetting your password"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-054",
+    "category": "Cybersecurity",
+    "question": "What is shoulder surfing?",
+    "options": [
+      "Surfing ocean waves",
+      "Watching someone enter private information",
+      "A DDoS attack",
+      "A kind of encryption"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-055",
+    "category": "Cybersecurity",
+    "question": "What is endpoint security?",
+    "options": [
+      "Securing only server rooms",
+      "A cable standard",
+      "Protecting devices like laptops and phones",
+      "Improving Wi-Fi speed"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-056",
+    "category": "Cybersecurity",
+    "question": "What is the 3-2-1 backup rule?",
+    "options": [
+      "3 passwords, 2 users, 1 admin",
+      "3 firewalls, 2 routers, 1 modem",
+      "3 GB, 2 MB, 1 KB",
+      "3 copies, 2 types of media, 1 stored offsite"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "sec-057",
+    "category": "Cybersecurity",
+    "question": "What is a honeypot?",
+    "options": [
+      "A decoy system that lures attackers",
+      "A password vault",
+      "A firewall",
+      "A backup drive"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "sec-058",
+    "category": "Cybersecurity",
+    "question": "What does IDS stand for?",
+    "options": [
+      "Internet Data Server",
+      "Intrusion Detection System",
+      "Input Device Switch",
+      "Internal DNS Service"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "sec-059",
+    "category": "Cybersecurity",
+    "question": "What is cyberbullying?",
+    "options": [
+      "Fixing computers",
+      "Securing networks",
+      "Using online tools to harass or intimidate someone",
+      "A coding class"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "sec-060",
+    "category": "Cybersecurity",
+    "question": "What is a digital footprint?",
+    "options": [
+      "The size of your screen",
+      "A file's location only",
+      "A printed photo",
+      "The trail of data you leave online"
+    ],
+    "answerIndex": 3
+  }
 ]
