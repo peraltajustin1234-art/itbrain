@@ -372,7 +372,7 @@ class _SpiderPainter extends CustomPainter {
     canvas.translate(100, 150);
     canvas.rotate(p.tilt);
     canvas.translate(-100, -150);
-    // Front legs grow from behind the face, so they don't sprout from the cheeks.
+    // Front legs sit in front of the back but tuck behind the face.
     _drawFrontLegs(canvas, p, onTop: false);
     _drawFace(canvas, p);
     _drawFrontLegs(canvas, p, onTop: true); // only the chin-tapping leg
@@ -686,10 +686,11 @@ class _SpiderPainter extends CustomPainter {
       var hip = const Offset(126, 136);
       var knee = const Offset(150, 152);
       var foot = const Offset(154, 177);
-      const liftedHip = Offset(146, 96);
+      final liftedHip =
+          chin > 0 ? const Offset(146, 96) : const Offset(118, 126);
 
       if (raise > 0) {
-        const raisedKnee = Offset(172, 84);
+        const raisedKnee = Offset(170, 88);
         final a = -math.pi / 2 + 0.25 + 0.55 * swing;
         final raisedFoot =
             raisedKnee + Offset(math.cos(a), math.sin(a)) * 40;
