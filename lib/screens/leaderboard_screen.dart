@@ -28,11 +28,11 @@ class LeaderboardScreen extends StatelessWidget {
           ),
           iconTheme: const IconThemeData(color: AppColors.navy),
           bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(64),
+            preferredSize: const Size.fromHeight(68),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: Container(
-                height: 52,
+                constraints: const BoxConstraints(minHeight: 56),
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color: AppColors.paleLight,
@@ -325,6 +325,7 @@ class _Board extends StatelessWidget {
               Flexible(
                 child: Text(
                   name,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 14,
@@ -461,6 +462,8 @@ class _Board extends StatelessWidget {
                       Flexible(
                         child: Text(
                           name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,

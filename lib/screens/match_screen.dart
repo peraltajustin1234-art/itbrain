@@ -131,6 +131,7 @@ class _MatchScreenState extends State<MatchScreen> {
             Flexible(
               child: Text(
                 '${names[p]}',
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 14,
@@ -235,14 +236,18 @@ class _MatchScreenState extends State<MatchScreen> {
                   color: AppColors.category(m['category'] as String? ?? ''),
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  m['status'] == 'active'
-                      ? 'Round ${turn ~/ 2 + 1} of ${total ~/ 2}  •  ${m['category']}'
-                      : 'Match finished',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.navy,
+                Flexible(
+                  child: Text(
+                    m['status'] == 'active'
+                        ? 'Round ${turn ~/ 2 + 1} of ${total ~/ 2}  •  ${m['category']}'
+                        : 'Match finished',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.navy,
+                    ),
                   ),
                 ),
               ],
@@ -393,7 +398,11 @@ class _MatchScreenState extends State<MatchScreen> {
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: Text('vs ${names[opponent]}'),
+            title: Text(
+              'vs ${names[opponent]}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             actions: [
               IconButton(
                 tooltip: 'Chat',

@@ -93,6 +93,8 @@ class SoloScreen extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     c,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,

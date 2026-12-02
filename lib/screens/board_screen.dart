@@ -130,6 +130,8 @@ class BoardScreen extends StatelessWidget {
                                     ),
                                     child: Text(
                                       cat,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: catColor,
                                         fontSize: 12,
@@ -142,6 +144,8 @@ class BoardScreen extends StatelessWidget {
                               const SizedBox(height: 8),
                               Text(
                                 'by ${d.data()['creatorName']}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,

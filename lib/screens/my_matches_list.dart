@@ -81,6 +81,8 @@ class MyMatchesList extends StatelessWidget {
                                   children: [
                                     Text(
                                       '${Map<String, dynamic>.from(d.data()['names']).entries.firstWhere((e) => e.key != uid).value}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
@@ -90,26 +92,31 @@ class MyMatchesList extends StatelessWidget {
                                     const SizedBox(height: 4),
                                     Row(
                                       children: [
-                                        Builder(
-                                          builder: (context) {
-                                            final cat = '${d.data()['category']}';
-                                            final catColor = AppColors.category(cat);
-                                            return Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(Icons.code, size: 14, color: catColor),
-                                                const SizedBox(width: 4),
-                                                Text(
-                                                  cat,
-                                                  style: const TextStyle(
-                                                    fontSize: 13,
-                                                    color: AppColors.gray,
-                                                    fontWeight: FontWeight.w500,
+                                        Expanded(
+                                          child: Builder(
+                                            builder: (context) {
+                                              final cat = '${d.data()['category']}';
+                                              final catColor = AppColors.category(cat);
+                                              return Row(
+                                                children: [
+                                                  Icon(Icons.code, size: 14, color: catColor),
+                                                  const SizedBox(width: 4),
+                                                  Expanded(
+                                                    child: Text(
+                                                      cat,
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: const TextStyle(
+                                                        fontSize: 13,
+                                                        color: AppColors.gray,
+                                                        fontWeight: FontWeight.w500,
+                                                      ),
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
-                                            );
-                                          },
+                                                ],
+                                              );
+                                            },
+                                          ),
                                         ),
                                       ],
                                     ),
