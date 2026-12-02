@@ -5,9 +5,9 @@
     "question": "What does a loop do?",
     "options": [
       "Repeats a block of code",
-      "Stores a single value",
-      "Defines a class",
-      "Imports a library"
+      "Stores a single value in memory",
+      "Defines a class in a program",
+      "Imports a library into a file"
     ],
     "answerIndex": 0
   },
@@ -28,10 +28,10 @@
     "category": "Programming",
     "question": "What is a function?",
     "options": [
-      "A type of variable",
-      "A kind of loop",
-      "A reusable block of code that performs a task",
-      "A file format"
+      "A type of variable stored in memory",
+      "A kind of loop that repeats code",
+      "A reusable block of code",
+      "A file format used for images"
     ],
     "answerIndex": 2
   },
@@ -53,7 +53,7 @@
     "question": "What does OOP stand for?",
     "options": [
       "Object-Oriented Programming",
-      "Open Output Protocol",
+      "Open Output Programming Protocol",
       "Ordered Operation Process",
       "Online Object Package"
     ],
@@ -76,10 +76,10 @@
     "category": "Programming",
     "question": "What is an array or list?",
     "options": [
-      "A single number",
-      "A network cable",
-      "An ordered collection of values",
-      "A type of loop"
+      "A single number stored alone",
+      "A network cable used for data",
+      "An ordered list of values",
+      "A type of loop in code"
     ],
     "answerIndex": 2
   },
@@ -88,10 +88,10 @@
     "category": "Programming",
     "question": "What is debugging?",
     "options": [
-      "Writing code comments",
+      "Writing comments in the code",
       "Compiling code to machine code",
       "Deleting old files",
-      "Finding and fixing errors in code"
+      "Finding and fixing errors"
     ],
     "answerIndex": 3
   },
@@ -101,7 +101,7 @@
     "question": "What is a variable?",
     "options": [
       "A named place that stores a value",
-      "A fixed error message",
+      "A fixed error message shown to the user",
       "A type of network cable",
       "A file extension"
     ],
@@ -112,10 +112,10 @@
     "category": "Programming",
     "question": "What does an if statement do?",
     "options": [
-      "Repeats code forever",
-      "Runs code only when a condition is true",
-      "Deletes a variable",
-      "Imports a package"
+      "Repeats code again and again until it is stopped",
+      "Runs code only if a condition is true",
+      "Stores a value for later use",
+      "Imports code from a library"
     ],
     "answerIndex": 1
   },
@@ -136,10 +136,10 @@
     "category": "Programming",
     "question": "What does a compiler do?",
     "options": [
-      "Draws user interfaces",
-      "Stores passwords",
-      "Sends email",
-      "Translates source code into machine code"
+      "Designs the screens and buttons of an app",
+      "Stores user passwords safely",
+      "Sends code over the network",
+      "Turns source code into machine code"
     ],
     "answerIndex": 3
   },
@@ -148,10 +148,10 @@
     "category": "Programming",
     "question": "What is an algorithm?",
     "options": [
-      "A step-by-step procedure to solve a problem",
-      "A type of hardware",
-      "A programming language",
-      "A kind of database"
+      "A step-by-step way to solve a problem",
+      "A physical part found inside a computer",
+      "A language used to style web pages",
+      "A table that stores all user records"
     ],
     "answerIndex": 0
   },
@@ -184,10 +184,10 @@
     "category": "Programming",
     "question": "What does a while loop do?",
     "options": [
-      "Runs exactly once",
-      "Defines a function",
-      "Declares a class",
-      "Repeats as long as a condition is true"
+      "Runs its code exactly one time only",
+      "Defines a new reusable function",
+      "Declares a new class and its fields",
+      "Repeats while a condition is true"
     ],
     "answerIndex": 3
   },
@@ -196,10 +196,10 @@
     "category": "Programming",
     "question": "What is a parameter?",
     "options": [
-      "A value a function receives as input",
-      "A syntax error",
-      "A loop counter only",
-      "A comment"
+      "A value a function receives",
+      "An error found while compiling code",
+      "A note that explains the code",
+      "A loop that counts upward"
     ],
     "answerIndex": 0
   },
@@ -208,10 +208,10 @@
     "category": "Programming",
     "question": "What does return do in a function?",
     "options": [
-      "Starts a loop",
-      "Sends a value back to the caller",
-      "Deletes the function",
-      "Creates a variable"
+      "Starts a new loop that repeats code",
+      "Sends a value back",
+      "Deletes the function from the program",
+      "Creates a new variable"
     ],
     "answerIndex": 1
   },
@@ -220,10 +220,10 @@
     "category": "Programming",
     "question": "What is a class in OOP?",
     "options": [
-      "A single variable",
-      "A type of loop",
+      "A single value stored in memory",
+      "A loop that repeats some code",
       "A blueprint for creating objects",
-      "A file folder"
+      "A folder that holds source files"
     ],
     "answerIndex": 2
   },
@@ -232,9 +232,9 @@
     "category": "Programming",
     "question": "What is an object?",
     "options": [
-      "A comment",
-      "A compiler",
-      "A database table",
+      "A comment written in the code",
+      "A compiler that builds the app",
+      "A database table with rows",
       "An instance of a class"
     ],
     "answerIndex": 3
@@ -244,10 +244,10 @@
     "category": "Programming",
     "question": "What is inheritance in OOP?",
     "options": [
-      "A class gaining the properties of another class",
-      "Copying a file",
-      "Deleting a class",
-      "Encrypting code"
+      "A class gaining another class's properties",
+      "A copy of a file saved to disk",
+      "A way to delete unused classes",
+      "A method of encrypting source code"
     ],
     "answerIndex": 0
   },
@@ -256,10 +256,10 @@
     "category": "Programming",
     "question": "What is a syntax error?",
     "options": [
-      "A slow computer",
-      "Code that breaks the language's grammar rules",
-      "A broken keyboard",
-      "A network timeout"
+      "A program that runs too slowly",
+      "Code that breaks the language rules",
+      "A keyboard key that stops working",
+      "A network connection that times out"
     ],
     "answerIndex": 1
   },
@@ -268,10 +268,10 @@
     "category": "Programming",
     "question": "What is a bug?",
     "options": [
-      "A planned feature",
-      "A hardware part",
-      "A flaw in a program that causes wrong behavior",
-      "A type of loop"
+      "A feature added on purpose by the team",
+      "A part inside the computer case",
+      "A flaw that makes a program act wrongly",
+      "A kind of loop in the code"
     ],
     "answerIndex": 2
   },
@@ -280,7 +280,7 @@
     "category": "Programming",
     "question": "What does IDE stand for?",
     "options": [
-      "Internal Data Exchange",
+      "Integrated Debugging Entry Engine",
       "Interactive Design Editor",
       "Input Device Engine",
       "Integrated Development Environment"
@@ -316,10 +316,10 @@
     "category": "Programming",
     "question": "What is CSS used for?",
     "options": [
-      "Storing data",
-      "Routing packets",
+      "Storing data in tables",
+      "Routing packets between networks",
       "Styling web pages",
-      "Compiling code"
+      "Compiling code into apps"
     ],
     "answerIndex": 2
   },
@@ -342,8 +342,8 @@
     "options": [
       "A function that calls itself",
       "A loop that counts to ten",
-      "Deleting a function",
-      "Copying a variable"
+      "Deleting a function after use",
+      "Copying a variable to another one"
     ],
     "answerIndex": 0
   },
@@ -352,10 +352,10 @@
     "category": "Programming",
     "question": "What is an infinite loop?",
     "options": [
-      "A loop that runs once",
+      "A loop that runs exactly one time",
       "A loop whose condition never becomes false",
-      "A loop with no variables",
-      "A very fast loop"
+      "A loop that has no variables inside",
+      "A loop that finishes very quickly"
     ],
     "answerIndex": 1
   },
@@ -364,10 +364,10 @@
     "category": "Programming",
     "question": "What does git commit do?",
     "options": [
-      "Deletes your repository",
-      "Downloads a website",
+      "Deletes your repository from the computer",
+      "Downloads a website to your PC",
       "Saves a snapshot of your changes",
-      "Compiles the code"
+      "Compiles the code into an app"
     ],
     "answerIndex": 2
   },
@@ -376,10 +376,10 @@
     "category": "Programming",
     "question": "What does git push do?",
     "options": [
-      "Deletes a branch",
-      "Creates a variable",
-      "Runs a compiler",
-      "Uploads local commits to a remote repository"
+      "Deletes a branch from your computer",
+      "Creates a new variable in the code",
+      "Runs the compiler on your project",
+      "Sends commits to a remote repo"
     ],
     "answerIndex": 3
   },
@@ -388,10 +388,10 @@
     "category": "Programming",
     "question": "What is GitHub?",
     "options": [
-      "A platform for hosting Git repositories",
-      "A programming language",
-      "A database engine",
-      "An operating system"
+      "A site that hosts Git repositories",
+      "A language used to write mobile apps",
+      "A database engine for storing tables",
+      "An operating system for phones"
     ],
     "answerIndex": 0
   },
@@ -400,10 +400,10 @@
     "category": "Programming",
     "question": "What is an API?",
     "options": [
-      "A type of monitor",
-      "A way for programs to communicate with each other",
-      "A virus",
-      "A compression format"
+      "A type of computer monitor display",
+      "A way for programs to talk",
+      "A virus that spreads through email",
+      "A format used to compress files"
     ],
     "answerIndex": 1
   },
@@ -412,10 +412,10 @@
     "category": "Programming",
     "question": "What is JSON?",
     "options": [
-      "A programming language",
-      "A hardware port",
+      "A programming language used for apps",
+      "A hardware port on a laptop",
       "A lightweight text format for data",
-      "A web browser"
+      "A web browser made by Mozilla"
     ],
     "answerIndex": 2
   },
@@ -424,9 +424,9 @@
     "category": "Programming",
     "question": "What does open source mean?",
     "options": [
-      "The software has no bugs",
-      "The code is hidden",
-      "It only runs on Linux",
+      "The software is guaranteed to have no bugs",
+      "The code is kept hidden from users",
+      "The software only runs on Linux",
       "The source code is publicly available"
     ],
     "answerIndex": 3
@@ -436,10 +436,10 @@
     "category": "Programming",
     "question": "What is a boolean expression?",
     "options": [
-      "An expression that evaluates to true or false",
-      "A text message",
-      "A list of numbers",
-      "A kind of loop"
+      "An expression that is true or false",
+      "A message that is sent to the user's phone",
+      "A list that holds many numbers",
+      "A loop that repeats several times"
     ],
     "answerIndex": 0
   },
@@ -460,10 +460,10 @@
     "category": "Programming",
     "question": "What does null represent?",
     "options": [
-      "The number ten",
-      "A true value",
+      "The number ten used as a default",
+      "A true value in code",
       "The absence of a value",
-      "A loop"
+      "A loop that never starts"
     ],
     "answerIndex": 2
   },
@@ -496,10 +496,10 @@
     "category": "Programming",
     "question": "What is a code library?",
     "options": [
-      "A place that stores books",
-      "Reusable code you can use in your program",
-      "A type of virus",
-      "A monitor"
+      "A place where printed books are kept",
+      "Reusable code you can import",
+      "A type of virus that copies itself",
+      "A screen that displays an app"
     ],
     "answerIndex": 1
   },
@@ -508,10 +508,10 @@
     "category": "Programming",
     "question": "How does an interpreter run code?",
     "options": [
-      "It draws images from it",
-      "It encrypts it",
+      "It draws pictures from the code on screen",
+      "It encrypts the code before running",
       "It reads and runs it line by line",
-      "It sends it as packets"
+      "It sends the code out as small packets"
     ],
     "answerIndex": 2
   },
@@ -520,10 +520,10 @@
     "category": "Programming",
     "question": "What is refactoring?",
     "options": [
-      "Adding new bugs",
-      "Deleting all code",
-      "Changing the language",
-      "Improving code structure without changing its behavior"
+      "Adding new features to the program",
+      "Deleting all of the old code",
+      "Translating code to another language",
+      "Improving code structure, same behavior"
     ],
     "answerIndex": 3
   },
@@ -533,9 +533,9 @@
     "question": "What is a for loop commonly used for?",
     "options": [
       "Repeating code a set number of times",
-      "Defining classes",
-      "Naming files",
-      "Importing libraries"
+      "Defining new classes and methods in a program",
+      "Naming the files in a project",
+      "Importing libraries into a file"
     ],
     "answerIndex": 0
   },
@@ -544,10 +544,10 @@
     "category": "Programming",
     "question": "What is an exception?",
     "options": [
-      "A comment",
-      "An error that happens while a program runs",
-      "A loop",
-      "A variable type"
+      "A comment that explains a function",
+      "An error that happens while running",
+      "A loop that repeats forever",
+      "A variable that stores text"
     ],
     "answerIndex": 1
   },
@@ -556,7 +556,7 @@
     "category": "Programming",
     "question": "What are code comments for?",
     "options": [
-      "Making code run faster",
+      "Making code run faster on the device",
       "Storing user data",
       "Explaining the code to readers",
       "Connecting to the internet"
@@ -568,7 +568,7 @@
     "category": "Programming",
     "question": "What is a stack?",
     "options": [
-      "A first-in, first-out structure",
+      "A first-in, first-out data structure",
       "A type of monitor",
       "A sorting method",
       "A last-in, first-out data structure"
@@ -580,8 +580,8 @@
     "category": "Programming",
     "question": "What is a queue?",
     "options": [
-      "A first-in, first-out data structure",
-      "A last-in, first-out structure",
+      "A first-in, first-out structure",
+      "A last-in, first-out data structure",
       "A type of loop",
       "A class"
     ],
@@ -604,10 +604,10 @@
     "category": "Programming",
     "question": "What is a software framework?",
     "options": [
-      "A single function",
-      "A cable",
-      "A set of tools and structure for building software",
-      "A kind of malware"
+      "A single function that adds numbers",
+      "A cable that connects two computers",
+      "A toolset for building software",
+      "A kind of malware that spreads"
     ],
     "answerIndex": 2
   },
@@ -616,10 +616,10 @@
     "category": "Programming",
     "question": "What is unit testing?",
     "options": [
-      "Testing network speed",
-      "Testing keyboards",
-      "Testing the whole internet",
-      "Testing small parts of code individually"
+      "Testing the speed of a network",
+      "Testing how a keyboard feels",
+      "Testing the whole internet at once",
+      "Testing small parts of code alone"
     ],
     "answerIndex": 3
   },
@@ -628,10 +628,10 @@
     "category": "Programming",
     "question": "What is version control for?",
     "options": [
-      "Tracking changes to code over time",
-      "Controlling screen brightness",
-      "Controlling Wi-Fi",
-      "Encrypting email"
+      "Tracking changes to code",
+      "Controlling the screen brightness",
+      "Controlling the Wi-Fi signal",
+      "Encrypting your email messages"
     ],
     "answerIndex": 0
   },
@@ -640,10 +640,10 @@
     "category": "Programming",
     "question": "What is a branch in Git?",
     "options": [
-      "A deleted file",
+      "A file that was deleted from disk",
       "A separate line of development",
-      "A network",
-      "A bug"
+      "A cable between two computers",
+      "A bug found in the code"
     ],
     "answerIndex": 1
   },
@@ -652,10 +652,10 @@
     "category": "Programming",
     "question": "What does merge mean in Git?",
     "options": [
-      "Deleting a repository",
-      "Renaming a variable",
-      "Combining changes from one branch into another",
-      "Compiling code"
+      "Deleting a repository for good",
+      "Renaming a variable everywhere",
+      "Combining two branches",
+      "Compiling code into an app"
     ],
     "answerIndex": 2
   },
@@ -667,7 +667,7 @@
       "Running only on printers",
       "Being a database",
       "Being a network protocol",
-      "Readable, beginner-friendly syntax"
+      "Readable, simple syntax"
     ],
     "answerIndex": 3
   },
@@ -676,10 +676,10 @@
     "category": "Programming",
     "question": "What is a variable's scope?",
     "options": [
-      "The part of the code where it can be used",
-      "Its color",
-      "Its file size",
-      "Its memory brand"
+      "Where in the code it can be used",
+      "The color it has in the editor",
+      "The size of the file it is in",
+      "The brand of memory it uses"
     ],
     "answerIndex": 0
   },
@@ -688,10 +688,10 @@
     "category": "Programming",
     "question": "What is pseudocode?",
     "options": [
-      "Code that always crashes",
-      "A plain-language outline of an algorithm",
-      "Encrypted code",
-      "Machine code"
+      "A program that always crashes at start",
+      "An outline of an algorithm in words",
+      "A secret code that is encrypted",
+      "The machine code a computer runs"
     ],
     "answerIndex": 1
   },
@@ -712,10 +712,10 @@
     "category": "Programming",
     "question": "What does a switch statement do?",
     "options": [
-      "Turns the computer off",
-      "Switches Wi-Fi networks",
-      "Sorts a list",
-      "Chooses one of many code paths based on a value"
+      "Turns the computer off when it runs",
+      "Changes the Wi-Fi network in use",
+      "Sorts a list from small to large",
+      "Chooses one of many code paths"
     ],
     "answerIndex": 3
   },
@@ -736,9 +736,9 @@
     "category": "Databases",
     "question": "What does SQL stand for?",
     "options": [
-      "Simple Question Logic",
+      "Simple Question Logic Language",
       "Structured Query Language",
-      "Sequential Query List",
+      "Sequential Query List Language",
       "System Quality Level"
     ],
     "answerIndex": 1
@@ -772,10 +772,10 @@
     "category": "Databases",
     "question": "What is a foreign key used for?",
     "options": [
-      "Linking rows in one table to another table",
-      "Encrypting data",
-      "Sorting files by name",
-      "Speeding up the monitor"
+      "Linking tables together",
+      "Encrypting data inside a table",
+      "Sorting files by their name",
+      "Speeding up the computer monitor"
     ],
     "answerIndex": 0
   },
@@ -810,7 +810,7 @@
     "options": [
       "Copy, Run, Upload, Download",
       "Connect, Retry, Undo, Drop",
-      "Compile, Render, Use, Debug",
+      "Compile, Render, Update, Debug",
       "Create, Read, Update, Delete"
     ],
     "answerIndex": 3
@@ -820,10 +820,10 @@
     "category": "Databases",
     "question": "What is a database?",
     "options": [
-      "A type of monitor",
+      "A type of computer monitor display",
       "An organized collection of data",
-      "A programming loop",
-      "A network cable"
+      "A loop used in programming code",
+      "A cable that links two networks"
     ],
     "answerIndex": 1
   },
@@ -832,10 +832,10 @@
     "category": "Databases",
     "question": "What is a table in a database?",
     "options": [
-      "A single value",
-      "A network device",
-      "Rows and columns of related data",
-      "A user account"
+      "A single value stored by itself",
+      "A device that connects a network",
+      "Rows and columns of data",
+      "A user account with a password"
     ],
     "answerIndex": 2
   },
@@ -844,9 +844,9 @@
     "category": "Databases",
     "question": "What is a row (record) in a table?",
     "options": [
-      "A column header",
-      "A database server",
-      "A query language",
+      "A column header at the top",
+      "A database server on a network",
+      "A query language like SQL",
       "One entry in the table"
     ],
     "answerIndex": 3
@@ -857,9 +857,9 @@
     "question": "What is a column (field) in a table?",
     "options": [
       "One attribute of the data",
-      "An entire table",
-      "A backup",
-      "A user"
+      "An entire table of records",
+      "A backup of the database",
+      "A user of the database"
     ],
     "answerIndex": 0
   },
@@ -916,10 +916,10 @@
     "category": "Databases",
     "question": "Which SQL clause sorts query results?",
     "options": [
-      "WHERE",
+      "GROUP BY",
       "ORDER BY",
-      "HAVING",
-      "FROM"
+      "WHERE",
+      "LIMIT"
     ],
     "answerIndex": 1
   },
@@ -928,10 +928,10 @@
     "category": "Databases",
     "question": "What does GROUP BY do?",
     "options": [
-      "Joins two tables",
+      "Joins two tables together",
       "Deletes duplicates forever",
-      "Groups rows that share the same values",
-      "Sorts results in reverse"
+      "Groups rows with the same values",
+      "Sorts results in reverse order"
     ],
     "answerIndex": 2
   },
@@ -940,9 +940,9 @@
     "category": "Databases",
     "question": "Which SQL function counts rows?",
     "options": [
-      "SUM",
-      "AVG",
-      "MAX",
+      "TOTAL",
+      "AVERAGE",
+      "MAXIMUM",
       "COUNT"
     ],
     "answerIndex": 3
@@ -976,10 +976,10 @@
     "category": "Databases",
     "question": "What does a JOIN do?",
     "options": [
-      "Deletes a table",
-      "Encrypts data",
-      "Combines rows from two or more tables",
-      "Backs up data"
+      "Deletes a table from the database",
+      "Encrypts the data in a table",
+      "Combines rows from two tables",
+      "Creates a backup of a table"
     ],
     "answerIndex": 2
   },
@@ -988,10 +988,10 @@
     "category": "Databases",
     "question": "What does DISTINCT do?",
     "options": [
-      "Sorts results",
-      "Deletes rows",
-      "Counts rows",
-      "Removes duplicate values from results"
+      "Sorts the results from A to Z",
+      "Deletes rows that match a filter",
+      "Counts how many rows there are",
+      "Removes duplicates from results"
     ],
     "answerIndex": 3
   },
@@ -1000,10 +1000,10 @@
     "category": "Databases",
     "question": "What does LIMIT do?",
     "options": [
-      "Restricts how many rows are returned",
-      "Sorts rows",
-      "Joins tables",
-      "Drops a table"
+      "Restricts the rows returned",
+      "Sorts the rows in a table",
+      "Joins two tables together",
+      "Drops a table from the database"
     ],
     "answerIndex": 0
   },
@@ -1012,9 +1012,9 @@
     "category": "Databases",
     "question": "Which statement creates a new table?",
     "options": [
-      "MAKE TABLE",
+      "MAKE NEW TABLE",
       "CREATE TABLE",
-      "NEW TABLE",
+      "ADD NEW TABLE",
       "BUILD TABLE"
     ],
     "answerIndex": 1
@@ -1024,10 +1024,10 @@
     "category": "Databases",
     "question": "Which command changes a table's structure?",
     "options": [
-      "UPDATE",
-      "SELECT",
+      "UPDATE TABLE",
+      "SELECT TABLE",
       "ALTER TABLE",
-      "COUNT"
+      "COUNT TABLE"
     ],
     "answerIndex": 2
   },
@@ -1036,10 +1036,10 @@
     "category": "Databases",
     "question": "What does NULL mean in a database?",
     "options": [
-      "The number zero",
-      "An empty file",
+      "The number zero in a column",
+      "An empty file on the disk",
       "The word false",
-      "No value or unknown value"
+      "An unknown or missing value"
     ],
     "answerIndex": 3
   },
@@ -1048,10 +1048,10 @@
     "category": "Databases",
     "question": "What is a relational database?",
     "options": [
-      "One that stores data in related tables",
-      "One that stores only images",
-      "One that has no tables",
-      "One that works only offline"
+      "Stores data in related tables",
+      "Stores only pictures and videos",
+      "Has no tables at all",
+      "Works only when offline"
     ],
     "answerIndex": 0
   },
@@ -1072,9 +1072,9 @@
     "category": "Databases",
     "question": "What is Cloud Firestore?",
     "options": [
-      "A relational SQL database",
+      "A relational SQL database server",
       "A spreadsheet app",
-      "A NoSQL cloud document database",
+      "A NoSQL document database",
       "A web browser"
     ],
     "answerIndex": 2
@@ -1084,10 +1084,10 @@
     "category": "Databases",
     "question": "How does Firestore store data?",
     "options": [
-      "As tables with rows",
-      "As plain text files",
-      "As images",
-      "As documents inside collections"
+      "In tables made of rows and columns",
+      "In plain text files",
+      "In image files",
+      "In documents inside collections"
     ],
     "answerIndex": 3
   },
@@ -1097,9 +1097,9 @@
     "question": "What is normalization?",
     "options": [
       "Organizing data to reduce redundancy",
-      "Making data larger",
-      "Deleting a database",
-      "Encrypting tables"
+      "Making a database bigger as time passes",
+      "Deleting a database permanently",
+      "Encrypting every table in it"
     ],
     "answerIndex": 0
   },
@@ -1108,10 +1108,10 @@
     "category": "Databases",
     "question": "What is a database index?",
     "options": [
-      "A backup copy",
-      "A structure that speeds up searches",
-      "A user account",
-      "A deleted row"
+      "A backup copy of the database",
+      "A structure for fast searches",
+      "A user account with extra rights",
+      "A row that has been deleted"
     ],
     "answerIndex": 1
   },
@@ -1120,10 +1120,10 @@
     "category": "Databases",
     "question": "What is a transaction?",
     "options": [
-      "A single comment",
-      "A table",
-      "A group of operations that succeed or fail together",
-      "A backup"
+      "A single comment left in the code",
+      "A table that holds user records",
+      "Steps that all succeed or all fail",
+      "A backup stored on another disk"
     ],
     "answerIndex": 2
   },
@@ -1132,10 +1132,10 @@
     "category": "Databases",
     "question": "What does ACID describe?",
     "options": [
-      "A type of chemical",
-      "A query language",
-      "A web protocol",
-      "Reliable properties of database transactions"
+      "A kind of chemical used in labs",
+      "A language used to query data",
+      "A protocol used on web pages",
+      "Rules for reliable transactions"
     ],
     "answerIndex": 3
   },
@@ -1144,10 +1144,10 @@
     "category": "Databases",
     "question": "What is a database backup?",
     "options": [
-      "A copy of data used for recovery",
-      "A deleted table",
-      "A type of query",
-      "A network"
+      "A copy of data for recovery",
+      "A table that has been deleted",
+      "A type of query used often",
+      "A network used by servers"
     ],
     "answerIndex": 0
   },
@@ -1156,10 +1156,10 @@
     "category": "Databases",
     "question": "What rule must a primary key follow?",
     "options": [
-      "Values can repeat",
-      "Values must be unique and not empty",
-      "Values must be text",
-      "Values must be images"
+      "Values may repeat in many rows",
+      "Values must be unique, not empty",
+      "Values must always be text",
+      "Values must always be images"
     ],
     "answerIndex": 1
   },
@@ -1168,10 +1168,10 @@
     "category": "Databases",
     "question": "What is a one-to-many relationship?",
     "options": [
-      "Two tables with no link",
-      "A table with one column",
-      "One record linked to many records in another table",
-      "A table with one row"
+      "Two tables that have no link at all",
+      "A table that has only one column",
+      "One record linked to many records",
+      "A table that has only one row"
     ],
     "answerIndex": 2
   },
@@ -1180,10 +1180,10 @@
     "category": "Databases",
     "question": "What is an ER diagram?",
     "options": [
-      "A network map",
-      "A circuit drawing",
-      "A loop flowchart",
-      "A diagram of entities and their relationships"
+      "A map of a computer network",
+      "A drawing of an electric circuit",
+      "A flowchart that shows a loop",
+      "A diagram of entities and links"
     ],
     "answerIndex": 3
   },
@@ -1193,8 +1193,8 @@
     "question": "What does the LIKE operator do?",
     "options": [
       "Matches text patterns",
-      "Joins tables",
-      "Counts rows",
+      "Joins two tables together",
+      "Counts the rows",
       "Deletes data"
     ],
     "answerIndex": 0
@@ -1204,10 +1204,10 @@
     "category": "Databases",
     "question": "What does the % wildcard in LIKE match?",
     "options": [
-      "Exactly one digit",
+      "Exactly one single digit",
       "Any number of characters",
-      "A division sign",
-      "A comment"
+      "A division sign in maths",
+      "A comment in the SQL"
     ],
     "answerIndex": 1
   },
@@ -1216,10 +1216,10 @@
     "category": "Databases",
     "question": "What does the SQL AND operator do?",
     "options": [
-      "Requires only one condition",
+      "Needs only one condition to be true",
       "Negates a condition",
-      "Requires both conditions to be true",
-      "Sorts rows"
+      "Needs both conditions to be true",
+      "Sorts the rows"
     ],
     "answerIndex": 2
   },
@@ -1228,10 +1228,10 @@
     "category": "Databases",
     "question": "What does the SQL OR operator do?",
     "options": [
-      "Requires both conditions",
-      "Sorts rows",
-      "Deletes rows",
-      "True if at least one condition is true"
+      "True only if every condition is true",
+      "A way to sort rows by name",
+      "A way to delete rows from a table",
+      "True if at least one is true"
     ],
     "answerIndex": 3
   },
@@ -1241,9 +1241,9 @@
     "question": "What does BETWEEN do in SQL?",
     "options": [
       "Selects values within a range",
-      "Joins tables",
-      "Counts rows",
-      "Drops tables"
+      "Joins two tables on a shared key",
+      "Counts the rows in a table",
+      "Drops a table from the database"
     ],
     "answerIndex": 0
   },
@@ -1252,10 +1252,10 @@
     "category": "Databases",
     "question": "What does IN do in a WHERE clause?",
     "options": [
-      "Inserts a row",
-      "Checks if a value matches any in a list",
-      "Joins tables",
-      "Creates an index"
+      "Inserts a new row into a table",
+      "Checks a value against a list",
+      "Joins two tables together",
+      "Creates an index on a column"
     ],
     "answerIndex": 1
   },
@@ -1264,10 +1264,10 @@
     "category": "Databases",
     "question": "What does HAVING do?",
     "options": [
-      "Sorts rows",
-      "Creates a table",
+      "Sorts the rows of the table",
+      "Creates a brand new table",
       "Filters groups after GROUP BY",
-      "Deletes rows"
+      "Deletes rows from a table"
     ],
     "answerIndex": 2
   },
@@ -1276,10 +1276,10 @@
     "category": "Databases",
     "question": "What does DROP DATABASE do?",
     "options": [
-      "Creates a database",
-      "Backs up a database",
-      "Renames a database",
-      "Deletes an entire database"
+      "Creates a new empty database",
+      "Backs up the database",
+      "Renames the database",
+      "Deletes the whole database"
     ],
     "answerIndex": 3
   },
@@ -1289,9 +1289,9 @@
     "question": "What is data redundancy?",
     "options": [
       "Unnecessary duplication of data",
-      "Missing data",
-      "Encrypted data",
-      "Fast data"
+      "Data that is missing from a table",
+      "Data that has been encrypted",
+      "Data that loads very quickly"
     ],
     "answerIndex": 0
   },
@@ -1300,10 +1300,10 @@
     "category": "Databases",
     "question": "What is a database view?",
     "options": [
-      "A backup",
+      "A backup copy of the whole database",
       "A saved query that acts like a virtual table",
-      "A key",
-      "A user"
+      "A key that links two tables",
+      "A user account with read access"
     ],
     "answerIndex": 1
   },
@@ -1312,10 +1312,10 @@
     "category": "Databases",
     "question": "What does a database administrator (DBA) do?",
     "options": [
-      "Designs keyboards",
-      "Installs network cables",
-      "Manages and maintains databases",
-      "Writes only CSS"
+      "Designs computer keyboards",
+      "Installs network cables in offices",
+      "Manages the databases",
+      "Writes only CSS styles"
     ],
     "answerIndex": 2
   },
@@ -1324,10 +1324,10 @@
     "category": "Databases",
     "question": "What is a query?",
     "options": [
-      "A deleted table",
-      "A backup",
-      "A password",
-      "A request for data from a database"
+      "A table that has been deleted",
+      "A backup made every night",
+      "A password stored in a table",
+      "A request for data"
     ],
     "answerIndex": 3
   },
@@ -1348,10 +1348,10 @@
     "category": "Databases",
     "question": "What does MIN return?",
     "options": [
-      "The largest value",
+      "The largest value in a column",
       "The smallest value",
-      "The total",
-      "The average"
+      "The total of all values",
+      "The average of values"
     ],
     "answerIndex": 1
   },
@@ -1360,10 +1360,10 @@
     "category": "Databases",
     "question": "What is a data warehouse?",
     "options": [
-      "A small text file",
-      "A keyboard",
-      "A large store of data used for analysis",
-      "A network switch"
+      "A small text file with a few notes",
+      "A keyboard used for data entry",
+      "A large store of data for analysis",
+      "A network switch for servers"
     ],
     "answerIndex": 2
   },
@@ -1372,10 +1372,10 @@
     "category": "Databases",
     "question": "What is SQL injection?",
     "options": [
-      "A way to speed up queries",
-      "A backup method",
-      "A table type",
-      "An attack that inserts malicious SQL through input"
+      "A trick that makes queries run faster",
+      "A method of making database backups",
+      "A type of table with no columns",
+      "An attack that inserts malicious SQL"
     ],
     "answerIndex": 3
   },
@@ -1384,10 +1384,10 @@
     "category": "Databases",
     "question": "What is a database schema?",
     "options": [
-      "The structure that defines a database",
-      "A password",
-      "A backup",
-      "A query result"
+      "The structure of a database",
+      "A password used by administrators",
+      "A backup of the latest data",
+      "The result returned by a query"
     ],
     "answerIndex": 0
   },
@@ -1396,10 +1396,10 @@
     "category": "Databases",
     "question": "What is a CSV file?",
     "options": [
-      "A database engine",
-      "A text file with comma-separated values",
-      "A programming language",
-      "A network protocol"
+      "A database engine for large data",
+      "Comma-separated text data",
+      "A programming language for apps",
+      "A protocol used on networks"
     ],
     "answerIndex": 1
   },
@@ -1409,9 +1409,9 @@
     "question": "What is a cloud database?",
     "options": [
       "A database that works only offline",
-      "A database with no data",
-      "A database hosted and accessed over the internet",
-      "A paper filing system"
+      "A database that contains no data",
+      "A database hosted on the internet",
+      "A paper filing system in an office"
     ],
     "answerIndex": 2
   },
@@ -1420,9 +1420,9 @@
     "category": "Databases",
     "question": "What does a foreign key reference?",
     "options": [
-      "A random number",
-      "A password",
-      "A column alias",
+      "A random number made by the system",
+      "A password for the database",
+      "An alias given to a column",
       "A primary key in another table"
     ],
     "answerIndex": 3
@@ -1433,9 +1433,9 @@
     "question": "What does UPDATE without a WHERE clause do?",
     "options": [
       "Changes every row in the table",
-      "Changes no rows",
-      "Deletes the table",
-      "Does nothing"
+      "Changes no rows at all",
+      "Deletes the whole table",
+      "Does nothing and shows no error"
     ],
     "answerIndex": 0
   },
@@ -1506,8 +1506,8 @@
     "options": [
       "80",
       "443",
-      "21",
-      "25"
+      "8080",
+      "21"
     ],
     "answerIndex": 1
   },
@@ -1530,7 +1530,7 @@
     "options": [
       "FTP",
       "DNS",
-      "SSH",
+      "POP3",
       "SMTP"
     ],
     "answerIndex": 3
@@ -1540,10 +1540,10 @@
     "category": "Networking",
     "question": "What does IP stand for in IP address?",
     "options": [
-      "Internal Port",
-      "Input Process",
+      "Internal Port Number",
+      "Input Process Unit",
       "Internet Protocol",
-      "Instant Packet"
+      "Instant Packet Data"
     ],
     "answerIndex": 2
   },
@@ -1564,10 +1564,10 @@
     "category": "Networking",
     "question": "What does Wi-Fi allow devices to do?",
     "options": [
-      "Connect to a network wirelessly",
-      "Charge batteries",
-      "Print only",
-      "Cool the CPU"
+      "Join a network wirelessly",
+      "Charge their batteries quickly",
+      "Print pages from a computer",
+      "Cool the processor inside"
     ],
     "answerIndex": 0
   },
@@ -1577,8 +1577,8 @@
     "question": "What does a network switch do?",
     "options": [
       "Connects your home to the internet",
-      "Connects devices on the same local network",
-      "Stores websites",
+      "Links devices on one local network",
+      "Stores copies of websites",
       "Cools servers"
     ],
     "answerIndex": 1
@@ -1588,10 +1588,10 @@
     "category": "Networking",
     "question": "What does a modem do?",
     "options": [
-      "Stores files",
-      "Cools a router",
-      "Connects your network to an internet service provider",
-      "Prints pages"
+      "Stores all of your files online",
+      "Cools the router inside a case",
+      "Connects your network to an ISP",
+      "Prints pages sent from a phone"
     ],
     "answerIndex": 2
   },
@@ -1613,7 +1613,7 @@
     "question": "What does URL stand for?",
     "options": [
       "Uniform Resource Locator",
-      "Universal Route Link",
+      "Universal Route Linking Tool",
       "United Router List",
       "User Remote Login"
     ],
@@ -1648,9 +1648,9 @@
     "category": "Networking",
     "question": "What does the ping command test?",
     "options": [
-      "Disk speed",
-      "Screen brightness",
-      "Password strength",
+      "The speed of a disk drive",
+      "The brightness of a screen",
+      "The strength of a password",
       "Whether a host is reachable"
     ],
     "answerIndex": 3
@@ -1660,10 +1660,10 @@
     "category": "Networking",
     "question": "What is bandwidth?",
     "options": [
-      "The maximum amount of data a connection can carry",
-      "The color of a cable",
-      "The length of a password",
-      "The size of a screen"
+      "Max data a link can carry",
+      "The color of the cable that is used",
+      "The length of a network password",
+      "The size of the screen on a device"
     ],
     "answerIndex": 0
   },
@@ -1672,10 +1672,10 @@
     "category": "Networking",
     "question": "What is latency?",
     "options": [
-      "The brand of a network",
+      "The brand name of a network",
       "The delay before data arrives",
       "The length of a cable only",
-      "The number of devices"
+      "The number of devices on it"
     ],
     "answerIndex": 1
   },
@@ -1684,10 +1684,10 @@
     "category": "Networking",
     "question": "What is a MAC address?",
     "options": [
-      "An Apple-only code",
-      "A website name",
-      "A unique hardware address of a network card",
-      "A password"
+      "A code that only Apple devices use",
+      "The name of a website on the web",
+      "A network card's hardware address",
+      "A password that protects Wi-Fi"
     ],
     "answerIndex": 2
   },
@@ -1744,10 +1744,10 @@
     "category": "Networking",
     "question": "What is a subnet mask used for?",
     "options": [
-      "Hiding your IP from hackers",
-      "Speeding up Wi-Fi",
-      "Encrypting email",
-      "Splitting an IP address into network and host parts"
+      "Hiding your IP address from hackers",
+      "Making your Wi-Fi signal faster",
+      "Encrypting the email you send",
+      "Separating network and host parts"
     ],
     "answerIndex": 3
   },
@@ -1756,10 +1756,10 @@
     "category": "Networking",
     "question": "What is a default gateway?",
     "options": [
-      "The device that connects a network to other networks",
-      "A type of cable",
-      "A password",
-      "A storage drive"
+      "The exit from a network to others",
+      "A special cable type used inside offices",
+      "A password used by the router",
+      "A drive that stores network files"
     ],
     "answerIndex": 0
   },
@@ -1768,10 +1768,10 @@
     "category": "Networking",
     "question": "What is a packet?",
     "options": [
-      "A type of cable",
-      "A small unit of data sent over a network",
-      "A network card",
-      "A password"
+      "A type of cable used in a network",
+      "A small unit of data on a network",
+      "A card that is inside a computer",
+      "A password sent to a server"
     ],
     "answerIndex": 1
   },
@@ -1792,9 +1792,9 @@
     "category": "Networking",
     "question": "What is UDP known for?",
     "options": [
-      "Guaranteed delivery",
-      "Data encryption",
-      "Email only",
+      "Guaranteed delivery of every packet",
+      "Encryption of all the data sent",
+      "Sending email between servers",
       "Fast delivery without guarantees"
     ],
     "answerIndex": 3
@@ -1804,10 +1804,10 @@
     "category": "Networking",
     "question": "What is the OSI model?",
     "options": [
-      "A 7-layer model of network communication",
-      "A type of router",
-      "A cable standard",
-      "A password policy"
+      "A 7-layer model of networking",
+      "A type of router for homes",
+      "A cable standard for offices",
+      "A password policy for networks"
     ],
     "answerIndex": 0
   },
@@ -1828,10 +1828,10 @@
     "category": "Networking",
     "question": "What does a network firewall do?",
     "options": [
-      "Speeds up Wi-Fi",
-      "Stores websites",
-      "Controls incoming and outgoing traffic",
-      "Prints documents"
+      "Makes the Wi-Fi signal much faster",
+      "Stores copies of web pages",
+      "Filters network traffic",
+      "Prints documents over a network"
     ],
     "answerIndex": 2
   },
@@ -1840,9 +1840,9 @@
     "category": "Networking",
     "question": "What does VPN stand for?",
     "options": [
-      "Very Public Network",
-      "Verified Packet Node",
-      "Virtual Port Number",
+      "Very Public Network Link",
+      "Verified Packet Node Set",
+      "Virtual Port Number List",
       "Virtual Private Network"
     ],
     "answerIndex": 3
@@ -1854,8 +1854,8 @@
     "options": [
       "Creates an encrypted tunnel over the internet",
       "Always makes the internet faster",
-      "Removes viruses",
-      "Boosts Wi-Fi signal"
+      "Removes viruses from your files",
+      "Boosts the Wi-Fi signal at home"
     ],
     "answerIndex": 0
   },
@@ -1864,10 +1864,10 @@
     "category": "Networking",
     "question": "What is a network topology?",
     "options": [
-      "A kind of cable",
+      "A kind of network cable",
       "The layout of a network",
-      "A protocol",
-      "A password"
+      "A type of protocol",
+      "A saved password"
     ],
     "answerIndex": 1
   },
@@ -1900,10 +1900,10 @@
     "category": "Networking",
     "question": "What does a network hub do?",
     "options": [
-      "Broadcasts data to all connected devices",
+      "Sends data to every device",
       "Routes data between networks",
-      "Encrypts data",
-      "Stores websites"
+      "Encrypts all of the data",
+      "Stores copies of websites"
     ],
     "answerIndex": 0
   },
@@ -1913,7 +1913,7 @@
     "question": "What is a public IP address?",
     "options": [
       "An address that never changes",
-      "An address visible on the internet",
+      "An internet-facing address",
       "A MAC address",
       "A local-only address"
     ],
@@ -1936,9 +1936,9 @@
     "category": "Networking",
     "question": "What does localhost (127.0.0.1) refer to?",
     "options": [
-      "The router",
-      "A DNS server",
-      "Google",
+      "The home router",
+      "A public DNS server",
+      "The Google website",
       "Your own computer"
     ],
     "answerIndex": 3
@@ -1960,10 +1960,10 @@
     "category": "Networking",
     "question": "What does HTTP status 404 mean?",
     "options": [
-      "Server error",
+      "Internal server error",
       "Page not found",
-      "Success",
-      "Forbidden"
+      "Request succeeded",
+      "Access forbidden"
     ],
     "answerIndex": 1
   },
@@ -1972,10 +1972,10 @@
     "category": "Networking",
     "question": "What does HTTP status 200 mean?",
     "options": [
-      "Page not found",
-      "Server error",
-      "OK, the request succeeded",
-      "Redirect"
+      "Page was not found",
+      "Internal server error",
+      "OK, request succeeded",
+      "Redirect to a new URL"
     ],
     "answerIndex": 2
   },
@@ -1984,10 +1984,10 @@
     "category": "Networking",
     "question": "What does HTTP status 500 mean?",
     "options": [
-      "Page not found",
-      "OK",
-      "Unauthorized",
-      "Internal server error"
+      "Page was not found",
+      "Request was OK",
+      "Unauthorized access",
+      "Server error"
     ],
     "answerIndex": 3
   },
@@ -1996,10 +1996,10 @@
     "category": "Networking",
     "question": "What is a web server?",
     "options": [
-      "Software that serves web pages to browsers",
-      "A web browser",
-      "A router",
-      "A modem"
+      "Software that serves web pages",
+      "An app used to view web pages",
+      "A device that connects to a modem",
+      "A cable that links two routers"
     ],
     "answerIndex": 0
   },
@@ -2008,10 +2008,10 @@
     "category": "Networking",
     "question": "What is a web browser?",
     "options": [
-      "A server",
+      "A server that stores web pages",
       "An app used to view web pages",
-      "A router",
-      "A cable"
+      "A device that routes network data",
+      "A cable that carries a signal"
     ],
     "answerIndex": 1
   },
@@ -2020,10 +2020,10 @@
     "category": "Networking",
     "question": "What is cloud computing?",
     "options": [
-      "Forecasting the weather",
-      "Using local-only storage",
-      "Using remote servers over the internet",
-      "A type of cable"
+      "Forecasting the weather with computers",
+      "Storing files only on your own PC",
+      "Using remote servers online",
+      "A special type of network cable"
     ],
     "answerIndex": 2
   },
@@ -2032,10 +2032,10 @@
     "category": "Networking",
     "question": "What is a CDN?",
     "options": [
-      "A type of malware",
-      "A cable",
-      "A password manager",
-      "A network of servers that delivers content closer to users"
+      "A type of malware that spreads",
+      "A cable used inside data centers",
+      "A tool that manages your passwords",
+      "Servers that deliver content nearby"
     ],
     "answerIndex": 3
   },
@@ -2045,9 +2045,9 @@
     "question": "What is bandwidth usually measured in?",
     "options": [
       "Bits per second",
-      "Volts",
-      "Pixels",
-      "Degrees"
+      "Volts per second",
+      "Pixels per inch",
+      "Degrees per second"
     ],
     "answerIndex": 0
   },
@@ -2056,10 +2056,10 @@
     "category": "Networking",
     "question": "What is a proxy server?",
     "options": [
-      "A type of cable",
+      "A type of cable used for Ethernet",
       "An intermediary between a client and a server",
-      "A database",
-      "A virus"
+      "A database that stores web pages",
+      "A virus that spreads through email"
     ],
     "answerIndex": 1
   },
@@ -2068,10 +2068,10 @@
     "category": "Networking",
     "question": "What does NAT do?",
     "options": [
-      "Encrypts email",
-      "Stores DNS records",
-      "Translates private IP addresses to a public one",
-      "Is a wireless standard"
+      "Encrypts the email that you send",
+      "Stores the DNS records of sites",
+      "Maps private IPs to a public one",
+      "Is a standard for wireless signals"
     ],
     "answerIndex": 2
   },
@@ -2080,10 +2080,10 @@
     "category": "Networking",
     "question": "What is Bluetooth mainly used for?",
     "options": [
-      "Long-range fiber links",
-      "Wired LAN",
-      "Domain registration",
-      "Short-range wireless connections"
+      "Long-range fiber optic links",
+      "Wired LAN connections",
+      "Registering domain names",
+      "Short-range wireless links"
     ],
     "answerIndex": 3
   },
@@ -2092,10 +2092,10 @@
     "category": "Networking",
     "question": "How does fiber optic cable send data?",
     "options": [
-      "As pulses of light",
-      "As sound",
+      "As light pulses",
+      "As sound waves",
       "As radio waves",
-      "As heat"
+      "As electrical heat"
     ],
     "answerIndex": 0
   },
@@ -2104,9 +2104,9 @@
     "category": "Networking",
     "question": "What does PAN stand for?",
     "options": [
-      "Public Access Node",
+      "Public Access Node Name",
       "Personal Area Network",
-      "Packet Address Name",
+      "Packet Address Network",
       "Port Area Number"
     ],
     "answerIndex": 1
@@ -2117,9 +2117,9 @@
     "question": "What is a domain name?",
     "options": [
       "The IP address of a router",
-      "A password",
-      "A human-friendly website address",
-      "A cable type"
+      "A secret password",
+      "A website's readable address",
+      "A type of cable"
     ],
     "answerIndex": 2
   },
@@ -2128,10 +2128,10 @@
     "category": "Networking",
     "question": "What does an SSL/TLS certificate do?",
     "options": [
-      "Speeds up the site",
-      "Stores email",
-      "Counts visitors",
-      "Verifies a site and enables encryption"
+      "Speeds up the loading of the site",
+      "Stores the email of its visitors",
+      "Counts how many people visit it",
+      "Verifies a site and encrypts"
     ],
     "answerIndex": 3
   },
@@ -2140,10 +2140,10 @@
     "category": "Networking",
     "question": "What does ARP do?",
     "options": [
-      "Maps IP addresses to MAC addresses",
-      "Maps names to IP addresses",
-      "Assigns IP addresses",
-      "Sends email"
+      "Maps IPs to MAC addresses",
+      "Maps domain names to IP addresses",
+      "Assigns IP addresses to devices",
+      "Sends email between servers"
     ],
     "answerIndex": 0
   },
@@ -2200,9 +2200,9 @@
     "category": "Hardware",
     "question": "Which part supplies electrical power to the computer's components?",
     "options": [
-      "Motherboard",
+      "Motherboard and its chipset",
       "Graphics card",
-      "Heat sink",
+      "Cooling heat sink",
       "Power supply unit"
     ],
     "answerIndex": 3
@@ -2213,9 +2213,9 @@
     "question": "What is the main circuit board of a computer called?",
     "options": [
       "Motherboard",
-      "Chassis",
+      "Chassis frame",
       "Heat sink",
-      "Sound card"
+      "Expansion card"
     ],
     "answerIndex": 0
   },
@@ -2250,7 +2250,7 @@
     "options": [
       "Printer",
       "Monitor",
-      "Speaker",
+      "Projector",
       "Keyboard"
     ],
     "answerIndex": 3
@@ -2320,10 +2320,10 @@
     "category": "Hardware",
     "question": "What is ROM?",
     "options": [
-      "Memory that keeps its data without power",
-      "Temporary working memory",
-      "A processor",
-      "A cooling fan"
+      "Memory that keeps data without power",
+      "Temporary memory used while apps run",
+      "A chip that processes instructions",
+      "A fan that cools the processor"
     ],
     "answerIndex": 0
   },
@@ -2332,10 +2332,10 @@
     "category": "Hardware",
     "question": "What is the BIOS?",
     "options": [
-      "A word processor",
-      "Firmware that starts up the computer",
-      "A cable",
-      "A web browser"
+      "A program used to write documents",
+      "Firmware that starts the computer",
+      "A cable that links a monitor",
+      "A browser used to view websites"
     ],
     "answerIndex": 1
   },
@@ -2344,10 +2344,10 @@
     "category": "Hardware",
     "question": "What does a heat sink do?",
     "options": [
-      "Stores data",
-      "Boosts Wi-Fi",
-      "Draws heat away from components",
-      "Charges the battery"
+      "Stores the computer's data",
+      "Boosts the Wi-Fi signal",
+      "Draws heat away from parts",
+      "Charges the laptop battery"
     ],
     "answerIndex": 2
   },
@@ -2356,10 +2356,10 @@
     "category": "Hardware",
     "question": "What does a cooling fan do?",
     "options": [
-      "Stores power",
-      "Plays sound",
+      "Stores electric power",
+      "Plays sound through speakers",
       "Protects against viruses",
-      "Moves air to cool components"
+      "Moves air to cool parts"
     ],
     "answerIndex": 3
   },
@@ -2416,10 +2416,10 @@
     "category": "Hardware",
     "question": "What does a power supply unit (PSU) convert?",
     "options": [
-      "AC power into DC power for components",
-      "DC power into AC power",
-      "Sound into light",
-      "Data into heat"
+      "AC power into DC for components",
+      "DC power into AC power for the wall",
+      "Sound waves into light for a display",
+      "Data into heat for the cooling fans"
     ],
     "answerIndex": 0
   },
@@ -2428,10 +2428,10 @@
     "category": "Hardware",
     "question": "What does a SATA connection link?",
     "options": [
-      "Monitors to the GPU",
-      "Storage drives to the motherboard",
-      "Keyboards to the PC",
-      "Speakers to the PC"
+      "Monitors to the graphics card",
+      "Storage drives to the board",
+      "Keyboards to the computer case",
+      "Speakers to the sound card"
     ],
     "answerIndex": 1
   },
@@ -2440,10 +2440,10 @@
     "category": "Hardware",
     "question": "What is HDMI used for?",
     "options": [
-      "Charging only",
-      "Network cabling",
-      "Sending video and audio to a display",
-      "Printing"
+      "Charging a phone from a laptop",
+      "Connecting a PC to a network",
+      "Sending video and audio",
+      "Printing documents from a PC"
     ],
     "answerIndex": 2
   },
@@ -2464,10 +2464,10 @@
     "category": "Hardware",
     "question": "What is cache memory?",
     "options": [
-      "Very fast memory close to the CPU",
-      "A slow archive",
-      "An extra monitor",
-      "Network storage"
+      "Very fast memory near the CPU",
+      "A slow archive for old files",
+      "An extra monitor for a desktop",
+      "Storage that sits on the network"
     ],
     "answerIndex": 0
   },
@@ -2488,10 +2488,10 @@
     "category": "Hardware",
     "question": "What does a CPU core do?",
     "options": [
-      "Cools the CPU",
-      "Stores files",
-      "Executes instructions independently",
-      "Connects to Wi-Fi"
+      "Cools the processor chip down",
+      "Stores the user's files safely",
+      "Executes instructions",
+      "Connects the computer to Wi-Fi"
     ],
     "answerIndex": 2
   },
@@ -2500,10 +2500,10 @@
     "category": "Hardware",
     "question": "What does a motherboard chipset do?",
     "options": [
-      "Cools the processor",
-      "Stores your files",
-      "Supplies power",
-      "Manages communication between the CPU, memory and devices"
+      "Cools the processor when it is hot",
+      "Stores your files while it is off",
+      "Supplies electrical power to parts",
+      "Links the CPU, memory and devices"
     ],
     "answerIndex": 3
   },
@@ -2512,10 +2512,10 @@
     "category": "Hardware",
     "question": "What is a peripheral?",
     "options": [
-      "An external device connected to a computer",
-      "The CPU",
-      "RAM",
-      "The BIOS"
+      "A device connected to a computer",
+      "The main processor of the computer",
+      "The memory that apps use to run",
+      "The firmware that starts the system"
     ],
     "answerIndex": 0
   },
@@ -2524,10 +2524,10 @@
     "category": "Hardware",
     "question": "What are lithium-ion batteries commonly used in?",
     "options": [
-      "Network cables",
+      "Network cables in walls",
       "Laptops and phones",
-      "Monitors' stands",
-      "Keyboards' keys"
+      "Paper in printers",
+      "Mouse pads and desks"
     ],
     "answerIndex": 1
   },
@@ -2536,10 +2536,10 @@
     "category": "Hardware",
     "question": "What is a touchscreen?",
     "options": [
-      "A type of keyboard",
-      "A printer",
-      "A display that senses touch",
-      "A modem"
+      "A type of keyboard layout",
+      "A kind of laser printer",
+      "A touch-sensing display",
+      "A kind of network modem"
     ],
     "answerIndex": 2
   },
@@ -2572,10 +2572,10 @@
     "category": "Hardware",
     "question": "What does UPS stand for in hardware?",
     "options": [
-      "Universal Port Switch",
+      "Universal Power Switch Unit",
       "Uninterruptible Power Supply",
-      "Unified Processor System",
-      "Upgraded Power Source"
+      "Unified Processor System Unit",
+      "Upgraded Power Source Unit"
     ],
     "answerIndex": 1
   },
@@ -2584,10 +2584,10 @@
     "category": "Hardware",
     "question": "What does a UPS do?",
     "options": [
-      "Cools the PC",
-      "Boosts Wi-Fi",
-      "Provides backup power during outages",
-      "Stores data"
+      "Cools the PC with extra airflow",
+      "Boosts the Wi-Fi signal strength",
+      "Provides power in outages",
+      "Stores copies of your data safely"
     ],
     "answerIndex": 2
   },
@@ -2596,10 +2596,10 @@
     "category": "Hardware",
     "question": "What does a surge protector do?",
     "options": [
-      "Charges a phone faster",
-      "Cools the computer",
-      "Boosts signal",
-      "Protects devices from voltage spikes"
+      "Charges a phone much faster",
+      "Cools the computer's processor",
+      "Boosts the signal of the Wi-Fi",
+      "Protects from voltage spikes"
     ],
     "answerIndex": 3
   },
@@ -2608,10 +2608,10 @@
     "category": "Hardware",
     "question": "What is RAID?",
     "options": [
-      "Combining drives for speed or redundancy",
-      "A type of virus",
-      "A cable",
-      "A monitor"
+      "Combining drives for safety",
+      "A type of virus that spreads",
+      "A cable that links two monitors",
+      "A monitor that supports touch"
     ],
     "answerIndex": 0
   },
@@ -2620,10 +2620,10 @@
     "category": "Hardware",
     "question": "What is a laptop trackpad?",
     "options": [
-      "A speaker",
-      "A touch-sensitive pointing device",
-      "A port",
-      "A battery"
+      "A speaker built into a laptop",
+      "A touch-sensitive pointing pad",
+      "A port that charges the laptop",
+      "A battery that powers the laptop"
     ],
     "answerIndex": 1
   },
@@ -2632,10 +2632,10 @@
     "category": "Hardware",
     "question": "What is an SD card?",
     "options": [
-      "A processor",
-      "A cooling fan",
+      "A kind of processor chip",
+      "A type of cooling fan",
       "Portable flash storage",
-      "A monitor"
+      "A small computer monitor"
     ],
     "answerIndex": 2
   },
@@ -2644,9 +2644,9 @@
     "category": "Hardware",
     "question": "What is a webcam used for?",
     "options": [
-      "Playing sound",
-      "Printing",
-      "Scanning",
+      "Playing sound from files",
+      "Printing on paper",
+      "Scanning documents",
       "Capturing video for calls"
     ],
     "answerIndex": 3
@@ -2656,10 +2656,10 @@
     "category": "Hardware",
     "question": "What does a scanner do?",
     "options": [
-      "Converts paper into digital images",
-      "Prints pages",
-      "Cools the PC",
-      "Charges devices"
+      "Turns paper into digital images",
+      "Prints pages from a computer",
+      "Cools down the computer's parts",
+      "Charges devices over a cable"
     ],
     "answerIndex": 0
   },
@@ -2668,10 +2668,10 @@
     "category": "Hardware",
     "question": "What does a printer do?",
     "options": [
-      "Scans pages",
-      "Produces text and images on paper",
-      "Stores files",
-      "Routes data"
+      "Turns paper into digital files",
+      "Puts text and images on paper",
+      "Stores files on a hard drive",
+      "Routes data between networks"
     ],
     "answerIndex": 1
   },
@@ -2680,10 +2680,10 @@
     "category": "Hardware",
     "question": "What is thermal paste used for?",
     "options": [
-      "Gluing the case shut",
-      "Cleaning the screen",
-      "Improving heat transfer between a CPU and its cooler",
-      "Charging the battery"
+      "Gluing the computer case shut",
+      "Cleaning dust from a screen",
+      "Improving heat transfer to the cooler",
+      "Charging the laptop's battery"
     ],
     "answerIndex": 2
   },
@@ -2692,10 +2692,10 @@
     "category": "Hardware",
     "question": "What is overclocking?",
     "options": [
-      "Cooling a component",
-      "Deleting data",
-      "Updating the BIOS",
-      "Running a component faster than its rated speed"
+      "Cooling a component with extra fans",
+      "Deleting data from a component",
+      "Updating the BIOS of a component",
+      "Running a part faster than rated"
     ],
     "answerIndex": 3
   },
@@ -2704,10 +2704,10 @@
     "category": "Hardware",
     "question": "What does ATX describe?",
     "options": [
-      "A size and layout standard for motherboards and cases",
-      "A type of CPU",
-      "A cable",
-      "An operating system"
+      "A motherboard size standard",
+      "A type of processor made by Intel",
+      "A cable used to connect drives",
+      "An operating system for servers"
     ],
     "answerIndex": 0
   },
@@ -2716,10 +2716,10 @@
     "category": "Hardware",
     "question": "What is a PCIe slot used for?",
     "options": [
-      "Installing RAM only",
-      "Installing expansion cards such as a GPU",
-      "Plugging in a power cable",
-      "Holding batteries"
+      "Installing system memory modules only",
+      "Adding cards such as a GPU",
+      "Plugging in the main power cable",
+      "Holding the computer's batteries"
     ],
     "answerIndex": 1
   },
@@ -2728,10 +2728,10 @@
     "category": "Hardware",
     "question": "What is VRAM?",
     "options": [
-      "A virtual keyboard",
-      "Router memory",
+      "A virtual keyboard shown on screen",
+      "Memory that is inside a router",
       "Memory used by the graphics card",
-      "Backup memory"
+      "Backup memory for the hard drive"
     ],
     "answerIndex": 2
   },
@@ -2740,9 +2740,9 @@
     "category": "Hardware",
     "question": "What is firmware?",
     "options": [
-      "An antivirus",
-      "A game",
-      "A website",
+      "A program that removes viruses",
+      "A game that runs on a console",
+      "A website that is stored online",
       "Software built into hardware"
     ],
     "answerIndex": 3
@@ -2752,10 +2752,10 @@
     "category": "Hardware",
     "question": "What is an operating system?",
     "options": [
-      "Software that manages hardware and apps",
-      "A CPU part",
-      "A printer",
-      "A cable"
+      "Software that runs the computer",
+      "A part found inside the CPU",
+      "A device that prints documents",
+      "A cable that links two computers"
     ],
     "answerIndex": 0
   },
@@ -2776,9 +2776,9 @@
     "category": "Hardware",
     "question": "What does POST do when a PC starts?",
     "options": [
-      "Installs Windows",
-      "Deletes files",
-      "Checks that hardware is working",
+      "Installs Windows on the drive",
+      "Deletes old files from the disk",
+      "Checks that hardware works",
       "Connects to the internet"
     ],
     "answerIndex": 2
@@ -2788,10 +2788,10 @@
     "category": "Hardware",
     "question": "What is the CMOS battery for?",
     "options": [
-      "Powering the monitor",
-      "Running the fan",
-      "Charging a phone",
-      "Keeping BIOS settings and the clock"
+      "Powering the computer's monitor",
+      "Running the computer's fan",
+      "Charging the user's phone",
+      "Keeping the BIOS settings"
     ],
     "answerIndex": 3
   },
@@ -2800,10 +2800,10 @@
     "category": "Hardware",
     "question": "What is a bit?",
     "options": [
-      "The smallest unit of data, 0 or 1",
-      "Eight bytes",
-      "A cable",
-      "A pixel"
+      "The smallest unit of data",
+      "A group of eight bytes",
+      "A cable used for networking",
+      "A single dot on the screen"
     ],
     "answerIndex": 0
   },
@@ -2812,10 +2812,10 @@
     "category": "Hardware",
     "question": "What is a pixel?",
     "options": [
-      "A cable",
-      "The smallest point on a screen",
-      "A key",
-      "A byte"
+      "A cable that carries video",
+      "A tiny dot on a screen",
+      "A key on the keyboard",
+      "A group of eight bits"
     ],
     "answerIndex": 1
   },
@@ -2824,10 +2824,10 @@
     "category": "Hardware",
     "question": "What does a 1920x1080 resolution describe?",
     "options": [
-      "Processor speed",
-      "Storage size",
-      "The number of pixels on a display",
-      "Weight"
+      "The speed of the processor",
+      "The size of the storage drive",
+      "The number of pixels shown",
+      "The weight of the device"
     ],
     "answerIndex": 2
   },
@@ -2836,9 +2836,9 @@
     "category": "Hardware",
     "question": "What is refresh rate measured in?",
     "options": [
-      "Watts",
-      "Bytes",
-      "Pixels",
+      "Watts (W)",
+      "Bytes (B)",
+      "Pixels (px)",
       "Hertz (Hz)"
     ],
     "answerIndex": 3
@@ -2848,10 +2848,10 @@
     "category": "Hardware",
     "question": "What does an NVMe SSD offer?",
     "options": [
-      "Very fast storage over PCIe",
-      "Slow tape storage",
-      "Cabling",
-      "Cooling"
+      "Very fast storage",
+      "Slow tape storage for archives",
+      "Better cable management",
+      "Extra fan cooling"
     ],
     "answerIndex": 0
   },
@@ -2860,10 +2860,10 @@
     "category": "Hardware",
     "question": "What is e-waste?",
     "options": [
-      "Fast RAM",
-      "Discarded electronic devices",
-      "A virus",
-      "A cable"
+      "Extra-fast memory chips",
+      "Old discarded electronics",
+      "A virus found in emails",
+      "A cable used for charging"
     ],
     "answerIndex": 1
   },
@@ -2872,10 +2872,10 @@
     "category": "Hardware",
     "question": "What is a server rack?",
     "options": [
-      "A gaming chair",
-      "A monitor stand",
-      "A frame that holds servers and equipment",
-      "A type of CPU"
+      "A chair made for gaming",
+      "A stand that holds a monitor",
+      "A frame that holds servers",
+      "A type of processor chip"
     ],
     "answerIndex": 2
   },
@@ -2884,10 +2884,10 @@
     "category": "Cybersecurity",
     "question": "What is phishing?",
     "options": [
-      "Tricking people into giving up sensitive information",
-      "Cleaning a hard drive",
-      "Speeding up a network",
-      "Backing up files"
+      "Tricking people into giving secrets",
+      "Cleaning a hard drive to free space",
+      "Speeding up a network connection",
+      "Backing up files to the cloud"
     ],
     "answerIndex": 0
   },
@@ -2896,10 +2896,10 @@
     "category": "Cybersecurity",
     "question": "What does a firewall do?",
     "options": [
-      "Cools the CPU",
-      "Filters network traffic based on rules",
+      "Cools the CPU with extra airflow",
+      "Filters network traffic by rules",
       "Stores passwords in the cloud",
-      "Compresses files"
+      "Compresses files to save space"
     ],
     "answerIndex": 1
   },
@@ -2908,9 +2908,9 @@
     "category": "Cybersecurity",
     "question": "Which is the strongest password?",
     "options": [
-      "password123",
-      "12345678",
-      "Tr9!vQ2#mLp8",
+      "password1234567",
+      "12345678910",
+      "Tr9!vQ2#mLp",
       "itbrain"
     ],
     "answerIndex": 2
@@ -2920,9 +2920,9 @@
     "category": "Cybersecurity",
     "question": "What does 2FA stand for?",
     "options": [
-      "Two-file archive",
-      "Twice fast access",
-      "Trusted firewall adapter",
+      "Two-file archive format",
+      "Twice fast access mode",
+      "Trusted firewall adapter unit",
       "Two-factor authentication"
     ],
     "answerIndex": 3
@@ -2932,10 +2932,10 @@
     "category": "Cybersecurity",
     "question": "What is malware?",
     "options": [
-      "Software designed to harm or exploit a system",
-      "A type of spreadsheet",
-      "A hardware driver",
-      "A video codec"
+      "Software built to harm a system",
+      "A type of spreadsheet file",
+      "A hardware driver for printers",
+      "A video codec for streaming"
     ],
     "answerIndex": 0
   },
@@ -2944,10 +2944,10 @@
     "category": "Cybersecurity",
     "question": "What does HTTPS add to HTTP?",
     "options": [
-      "Faster downloads",
+      "Faster downloads for pages",
       "Encryption of the connection",
-      "Larger files",
-      "Free storage"
+      "Larger files on the server",
+      "Free cloud storage space"
     ],
     "answerIndex": 1
   },
@@ -2968,10 +2968,10 @@
     "category": "Cybersecurity",
     "question": "What is social engineering?",
     "options": [
-      "Designing social media apps",
-      "Building network cables",
-      "Encrypting emails",
-      "Manipulating people into revealing confidential information"
+      "Designing social media apps for phones",
+      "Building network cables for offices",
+      "Encrypting emails with a password",
+      "Manipulating people into sharing secrets"
     ],
     "answerIndex": 3
   },
@@ -2980,10 +2980,10 @@
     "category": "Cybersecurity",
     "question": "What is a computer virus?",
     "options": [
-      "Malware that attaches to files and spreads",
-      "A hardware part",
-      "A network protocol",
-      "A backup tool"
+      "Malware that spreads through files",
+      "A hardware part inside the computer",
+      "A protocol used to browse sites",
+      "A tool used to back up data"
     ],
     "answerIndex": 0
   },
@@ -2992,10 +2992,10 @@
     "category": "Cybersecurity",
     "question": "What is ransomware?",
     "options": [
-      "Free antivirus",
-      "Malware that locks files and demands payment",
-      "A firewall",
-      "A password manager"
+      "Free antivirus software for home use",
+      "Malware that locks files for payment",
+      "A firewall that blocks bad traffic",
+      "A password manager for your accounts"
     ],
     "answerIndex": 1
   },
@@ -3004,10 +3004,10 @@
     "category": "Cybersecurity",
     "question": "What is spyware?",
     "options": [
-      "A cooling tool",
-      "A game",
-      "Software that secretly gathers information",
-      "A web browser"
+      "A tool that cools down a computer",
+      "A game that is free to download",
+      "Software that secretly spies",
+      "A browser that hides your history"
     ],
     "answerIndex": 2
   },
@@ -3016,10 +3016,10 @@
     "category": "Cybersecurity",
     "question": "What is a trojan?",
     "options": [
-      "A hardware part",
-      "A firewall",
-      "A software update",
-      "Malware disguised as legitimate software"
+      "A hardware part inside a computer",
+      "A firewall that blocks traffic",
+      "A software update from a vendor",
+      "Malware posing as a real program"
     ],
     "answerIndex": 3
   },
@@ -3028,10 +3028,10 @@
     "category": "Cybersecurity",
     "question": "What is a computer worm?",
     "options": [
-      "Malware that spreads by itself across networks",
-      "A text editor",
-      "A cable",
-      "A backup"
+      "Malware that spreads on its own",
+      "A text editor used for coding",
+      "A cable used to connect devices",
+      "A tool used to back up files"
     ],
     "answerIndex": 0
   },
@@ -3040,10 +3040,10 @@
     "category": "Cybersecurity",
     "question": "What does antivirus software do?",
     "options": [
-      "Speeds up Wi-Fi",
-      "Detects and removes malware",
-      "Repairs hardware",
-      "Prints documents"
+      "Speeds up your Wi-Fi",
+      "Removes malware",
+      "Repairs broken hardware",
+      "Prints your documents"
     ],
     "answerIndex": 1
   },
@@ -3052,10 +3052,10 @@
     "category": "Cybersecurity",
     "question": "What is a brute-force attack?",
     "options": [
-      "Sending spam",
-      "Cutting cables",
-      "Trying many passwords until one works",
-      "Updating software"
+      "Sending spam emails to many people",
+      "Cutting the cables of a network",
+      "Trying many passwords in a row",
+      "Updating software on a computer"
     ],
     "answerIndex": 2
   },
@@ -3064,10 +3064,10 @@
     "category": "Cybersecurity",
     "question": "What is a DDoS attack?",
     "options": [
-      "Stealing a laptop",
-      "Guessing a PIN once",
-      "Updating a server",
-      "Flooding a service with traffic to take it down"
+      "Stealing a laptop from an office",
+      "Guessing a PIN code one time",
+      "Updating the software on a server",
+      "Flooding a service with traffic"
     ],
     "answerIndex": 3
   },
@@ -3076,10 +3076,10 @@
     "category": "Cybersecurity",
     "question": "What does a password manager do?",
     "options": [
-      "Stores and generates strong passwords securely",
-      "Shares passwords publicly",
-      "Deletes accounts",
-      "Speeds up the PC"
+      "Stores strong passwords securely",
+      "Shares your passwords with other users",
+      "Deletes accounts you no longer use",
+      "Speeds up your computer's startup"
     ],
     "answerIndex": 0
   },
@@ -3088,10 +3088,10 @@
     "category": "Cybersecurity",
     "question": "What is encryption?",
     "options": [
-      "Deleting data",
-      "Scrambling data so only authorized users can read it",
-      "Compressing data",
-      "Copying data"
+      "Deleting data so nobody can find it",
+      "Scrambling data so others can't read it",
+      "Compressing data so it takes less space",
+      "Copying data to a second location"
     ],
     "answerIndex": 1
   },
@@ -3100,10 +3100,10 @@
     "category": "Cybersecurity",
     "question": "What is a security benefit of a VPN?",
     "options": [
-      "It makes you immune to malware",
-      "It removes spam",
-      "It encrypts traffic on public networks",
-      "It speeds up downloads"
+      "It makes you immune to all malware",
+      "It removes spam from your inbox",
+      "It encrypts your traffic",
+      "It speeds up your downloads"
     ],
     "answerIndex": 2
   },
@@ -3112,10 +3112,10 @@
     "category": "Cybersecurity",
     "question": "What is multi-factor authentication?",
     "options": [
-      "Using many passwords of the same type",
-      "Logging in many times",
-      "Sharing a login",
-      "Using two or more different ways to prove identity"
+      "Using many passwords of the same kind",
+      "Logging in many times in a row",
+      "Sharing one login among several people",
+      "Using two or more proofs of identity"
     ],
     "answerIndex": 3
   },
@@ -3124,10 +3124,10 @@
     "category": "Cybersecurity",
     "question": "What is a security patch?",
     "options": [
-      "An update that fixes a vulnerability",
-      "A sticker",
-      "A cable",
-      "A new game"
+      "An update that fixes a flaw",
+      "A sticker placed over a webcam",
+      "A cable that connects two devices",
+      "A new game added to the system"
     ],
     "answerIndex": 0
   },
@@ -3136,9 +3136,9 @@
     "category": "Cybersecurity",
     "question": "Why should you update software regularly?",
     "options": [
-      "To make it slower",
+      "To make it run slower",
       "To fix security holes",
-      "To delete files",
+      "To delete your files",
       "To drain the battery"
     ],
     "answerIndex": 1
@@ -3148,10 +3148,10 @@
     "category": "Cybersecurity",
     "question": "What is a vulnerability?",
     "options": [
-      "A strong password",
-      "A firewall rule",
+      "A strong password that is long",
+      "A firewall rule that blocks traffic",
       "A weakness that can be exploited",
-      "A backup"
+      "A backup stored in the cloud"
     ],
     "answerIndex": 2
   },
@@ -3160,10 +3160,10 @@
     "category": "Cybersecurity",
     "question": "What is an exploit?",
     "options": [
-      "A patch",
-      "An antivirus",
-      "A backup",
-      "Code that takes advantage of a vulnerability"
+      "An update that fixes a security flaw",
+      "A program that removes viruses",
+      "A copy of data kept for recovery",
+      "Code that uses a vulnerability"
     ],
     "answerIndex": 3
   },
@@ -3172,10 +3172,10 @@
     "category": "Cybersecurity",
     "question": "What is a zero-day vulnerability?",
     "options": [
-      "A flaw unknown to the vendor with no fix yet",
-      "A day without internet",
-      "A new patch",
-      "A free trial"
+      "A flaw unknown to the vendor",
+      "A day when the internet is down",
+      "A patch released on the same day",
+      "A free trial that lasts for a day"
     ],
     "answerIndex": 0
   },
@@ -3184,10 +3184,10 @@
     "category": "Cybersecurity",
     "question": "What is a white hat hacker?",
     "options": [
-      "A criminal",
-      "An ethical hacker who helps improve security",
-      "A virus",
-      "A firewall"
+      "A criminal who steals private data",
+      "An ethical, helpful hacker",
+      "A virus that spreads by email",
+      "A firewall that blocks attackers"
     ],
     "answerIndex": 1
   },
@@ -3196,10 +3196,10 @@
     "category": "Cybersecurity",
     "question": "What is a black hat hacker?",
     "options": [
-      "An ethical tester",
-      "A firewall",
-      "Someone who breaks into systems illegally",
-      "A software vendor"
+      "An ethical tester hired by a company",
+      "A firewall that blocks bad traffic",
+      "Someone who breaks in illegally",
+      "A vendor that sells security tools"
     ],
     "answerIndex": 2
   },
@@ -3208,10 +3208,10 @@
     "category": "Cybersecurity",
     "question": "What is penetration testing?",
     "options": [
-      "A cable test",
-      "A speed test",
-      "A screen test",
-      "An authorized simulated attack to find weaknesses"
+      "A test of how fast a cable carries data",
+      "A test of a network's top speed",
+      "A test of how bright a screen is",
+      "A permitted mock attack"
     ],
     "answerIndex": 3
   },
@@ -3220,10 +3220,10 @@
     "category": "Cybersecurity",
     "question": "What is spear phishing?",
     "options": [
-      "Phishing aimed at one specific person or group",
-      "Random mass spam only",
-      "A fishing sport",
-      "A DDoS attack"
+      "Phishing aimed at one person or group",
+      "Random spam sent to millions of people",
+      "A sport that is played near the water",
+      "A DDoS attack on a web server"
     ],
     "answerIndex": 0
   },
@@ -3232,10 +3232,10 @@
     "category": "Cybersecurity",
     "question": "What is a keylogger?",
     "options": [
-      "A keyboard",
+      "A keyboard with extra buttons",
       "Software that records keystrokes",
-      "A cooling fan",
-      "A web browser"
+      "A fan that cools the computer",
+      "A browser that saves bookmarks"
     ],
     "answerIndex": 1
   },
@@ -3244,10 +3244,10 @@
     "category": "Cybersecurity",
     "question": "What is a man-in-the-middle attack?",
     "options": [
-      "Two hackers sharing a password",
-      "A cable break",
-      "An attacker secretly intercepts communication between two parties",
-      "A fan failure"
+      "Two hackers who share a stolen password",
+      "A network cable that has been cut",
+      "Secretly intercepting messages",
+      "A cooling fan that has stopped"
     ],
     "answerIndex": 2
   },
@@ -3256,10 +3256,10 @@
     "category": "Cybersecurity",
     "question": "What is a botnet?",
     "options": [
-      "A robot toy",
-      "A chat app",
-      "A firewall",
-      "A network of infected computers controlled remotely"
+      "A toy robot that runs on a network",
+      "A chat app used by many people",
+      "A firewall that watches web traffic",
+      "Infected computers controlled remotely"
     ],
     "answerIndex": 3
   },
@@ -3268,10 +3268,10 @@
     "category": "Cybersecurity",
     "question": "What is a CAPTCHA for?",
     "options": [
-      "Telling humans apart from bots",
-      "Encrypting email",
-      "Speeding up websites",
-      "Backing up files"
+      "Spotting bots",
+      "Encrypting your email messages",
+      "Speeding up web pages",
+      "Backing up your files"
     ],
     "answerIndex": 0
   },
@@ -3280,10 +3280,10 @@
     "category": "Cybersecurity",
     "question": "What is biometric authentication?",
     "options": [
-      "Using a long password",
-      "Verifying identity with body traits like fingerprints",
-      "Using a cable",
-      "Using antivirus"
+      "Using a very long and random password",
+      "Using body traits like fingerprints",
+      "Using a special cable to log in",
+      "Using antivirus software to sign in"
     ],
     "answerIndex": 1
   },
@@ -3292,10 +3292,10 @@
     "category": "Cybersecurity",
     "question": "What is the principle of least privilege?",
     "options": [
-      "Make everyone an admin",
-      "Give nobody any access",
-      "Give users only the access they need",
-      "Share all passwords"
+      "Make every user an administrator",
+      "Give nobody any access at all",
+      "Give users only the access needed",
+      "Share all passwords with the team"
     ],
     "answerIndex": 2
   },
@@ -3304,10 +3304,10 @@
     "category": "Cybersecurity",
     "question": "What is a data breach?",
     "options": [
-      "A planned backup",
-      "A software update",
-      "A power outage",
-      "Unauthorized access to confidential data"
+      "A planned backup of company files",
+      "A software update that is installed",
+      "A power outage in the server room",
+      "Unauthorized access to private data"
     ],
     "answerIndex": 3
   },
@@ -3317,9 +3317,9 @@
     "question": "What does the CIA triad stand for in security?",
     "options": [
       "Confidentiality, Integrity, Availability",
-      "Control, Inspect, Alert",
-      "Cyber, Internet, Access",
-      "Code, Identity, Authorization"
+      "Confidentiality, Identity, Authorization",
+      "Control, Integrity, Authentication",
+      "Cyber, Internet, Accessibility"
     ],
     "answerIndex": 0
   },
@@ -3328,10 +3328,10 @@
     "category": "Cybersecurity",
     "question": "What does confidentiality mean in security?",
     "options": [
-      "Making data fast",
-      "Keeping data private from unauthorized people",
-      "Making data large",
-      "Deleting data"
+      "Making data load faster for users",
+      "Keeping data private",
+      "Making data files much larger",
+      "Deleting data after it is used"
     ],
     "answerIndex": 1
   },
@@ -3340,10 +3340,10 @@
     "category": "Cybersecurity",
     "question": "What does integrity mean in security?",
     "options": [
-      "Data is hidden",
-      "Data is fast",
-      "Data stays accurate and unaltered",
-      "Data is deleted"
+      "Data is hidden from every user",
+      "Data is delivered at high speed",
+      "Data stays accurate",
+      "Data is deleted after one use"
     ],
     "answerIndex": 2
   },
@@ -3352,10 +3352,10 @@
     "category": "Cybersecurity",
     "question": "What does availability mean in security?",
     "options": [
-      "Data is kept secret",
-      "Data is always encrypted",
-      "Data is deleted",
-      "Systems and data are accessible when needed"
+      "Data is kept secret from everyone",
+      "Data is always stored in encrypted form",
+      "Data is deleted after a short time",
+      "Data is usable when needed"
     ],
     "answerIndex": 3
   },
@@ -3364,10 +3364,10 @@
     "category": "Cybersecurity",
     "question": "What is hashing?",
     "options": [
-      "Turning data into a fixed-length fingerprint",
+      "Turning data into a fixed fingerprint",
       "Encrypting data so it can be reversed",
-      "Deleting data",
-      "Copying data"
+      "Deleting data after use",
+      "Copying data to a disk"
     ],
     "answerIndex": 0
   },
@@ -3376,10 +3376,10 @@
     "category": "Cybersecurity",
     "question": "Why are passwords stored as hashes?",
     "options": [
-      "To make them longer",
-      "Real passwords aren't exposed if the database leaks",
-      "To speed up login",
-      "To share them"
+      "It makes the passwords much longer",
+      "Leaks don't reveal real passwords",
+      "It makes logging in faster",
+      "It lets users share passwords easily"
     ],
     "answerIndex": 1
   },
@@ -3388,10 +3388,10 @@
     "category": "Cybersecurity",
     "question": "What is a salt in password hashing?",
     "options": [
-      "A kind of food",
-      "A cable",
-      "Random data added before hashing",
-      "A type of virus"
+      "A kind of food used by hackers",
+      "A cable used for networking",
+      "Random data mixed into a hash",
+      "A type of computer virus"
     ],
     "answerIndex": 2
   },
@@ -3400,10 +3400,10 @@
     "category": "Cybersecurity",
     "question": "What is a risk of public Wi-Fi?",
     "options": [
-      "It is always encrypted",
-      "It deletes files",
-      "It boosts speed",
-      "Others may intercept your traffic"
+      "It is always fully encrypted",
+      "It deletes your files",
+      "It boosts your speed",
+      "Others may read your traffic"
     ],
     "answerIndex": 3
   },
@@ -3412,10 +3412,10 @@
     "category": "Cybersecurity",
     "question": "What shows that a website connection is secure?",
     "options": [
-      "A padlock and https:// in the address bar",
+      "A padlock and https://",
       "A pop-up asking for your password",
-      "A free-prize banner",
-      "An http:// address"
+      "A free-prize banner on the page",
+      "An http:// address with no lock"
     ],
     "answerIndex": 0
   },
@@ -3424,9 +3424,9 @@
     "category": "Cybersecurity",
     "question": "What should you do with a suspicious link in an email?",
     "options": [
-      "Click it to check",
-      "Don't click it and report it",
-      "Forward it to friends",
+      "Click it to check if it's safe",
+      "Don't click it; report it",
+      "Forward it to your friends",
       "Reply with your password"
     ],
     "answerIndex": 1
@@ -3436,10 +3436,10 @@
     "category": "Cybersecurity",
     "question": "What makes a strong password?",
     "options": [
-      "A short common word",
-      "Your birthday",
-      "Long, unique, with a mix of characters",
-      "The same one everywhere"
+      "A short and common dictionary word",
+      "Your own birthday written as numbers",
+      "Long, unique, and mixed characters",
+      "The same password used everywhere"
     ],
     "answerIndex": 2
   },
@@ -3448,10 +3448,10 @@
     "category": "Cybersecurity",
     "question": "Why should you avoid reusing passwords?",
     "options": [
-      "It is slower",
-      "It uses more storage",
-      "It locks the PC",
-      "One breach could expose all your accounts"
+      "It makes logging in much slower",
+      "It uses up more storage space",
+      "It locks the computer for a day",
+      "One breach hits every account"
     ],
     "answerIndex": 3
   },
@@ -3460,10 +3460,10 @@
     "category": "Cybersecurity",
     "question": "What is smishing?",
     "options": [
-      "Phishing through text messages",
-      "Phishing by phone call",
+      "Phishing by text message",
+      "Phishing by phone call to a victim",
       "Phishing by paper mail",
-      "Phishing by USB drive"
+      "Phishing by a USB drive"
     ],
     "answerIndex": 0
   },
@@ -3472,10 +3472,10 @@
     "category": "Cybersecurity",
     "question": "What is vishing?",
     "options": [
-      "Phishing by SMS",
-      "Phishing over phone calls",
+      "Phishing by SMS message",
+      "Phishing by phone call",
       "Phishing by email",
-      "Phishing by fax"
+      "Phishing by fax machine"
     ],
     "answerIndex": 1
   },
@@ -3484,10 +3484,10 @@
     "category": "Cybersecurity",
     "question": "What is a sandbox in security?",
     "options": [
-      "A type of malware",
-      "A backup drive",
-      "An isolated space to run untrusted code safely",
-      "A password vault"
+      "A type of malware that spreads",
+      "A backup drive for important files",
+      "An isolated space to test code safely",
+      "A password vault for your accounts"
     ],
     "answerIndex": 2
   },
@@ -3496,10 +3496,10 @@
     "category": "Cybersecurity",
     "question": "What is the dark web?",
     "options": [
-      "Any website with a dark theme",
-      "The part of the internet Google owns",
-      "A broken network",
-      "A hidden part of the internet reached with special software"
+      "Any website that uses a dark theme",
+      "The part of the internet that Google owns",
+      "A network that is broken or offline",
+      "A hidden part of the internet"
     ],
     "answerIndex": 3
   },
@@ -3508,10 +3508,10 @@
     "category": "Cybersecurity",
     "question": "What is identity theft?",
     "options": [
-      "Using someone's personal information without permission",
-      "Updating your own name",
-      "Creating a new account legally",
-      "Forgetting your password"
+      "Misusing someone's personal data",
+      "Updating your own name on a record",
+      "Creating a new account the legal way",
+      "Forgetting the password to an account"
     ],
     "answerIndex": 0
   },
@@ -3520,10 +3520,10 @@
     "category": "Cybersecurity",
     "question": "What is shoulder surfing?",
     "options": [
-      "Surfing ocean waves",
-      "Watching someone enter private information",
-      "A DDoS attack",
-      "A kind of encryption"
+      "Surfing ocean waves with a board",
+      "Watching someone type secrets",
+      "A DDoS attack on a web server",
+      "A way of encrypting an email"
     ],
     "answerIndex": 1
   },
@@ -3532,10 +3532,10 @@
     "category": "Cybersecurity",
     "question": "What is endpoint security?",
     "options": [
-      "Securing only server rooms",
-      "A cable standard",
-      "Protecting devices like laptops and phones",
-      "Improving Wi-Fi speed"
+      "Securing only the server room doors",
+      "A cable standard used in offices",
+      "Protecting laptops and phones",
+      "A way to improve Wi-Fi speed"
     ],
     "answerIndex": 2
   },
@@ -3544,10 +3544,10 @@
     "category": "Cybersecurity",
     "question": "What is the 3-2-1 backup rule?",
     "options": [
-      "3 passwords, 2 users, 1 admin",
-      "3 firewalls, 2 routers, 1 modem",
-      "3 GB, 2 MB, 1 KB",
-      "3 copies, 2 types of media, 1 stored offsite"
+      "3 passwords, 2 users, 1 admin account",
+      "3 firewalls, 2 routers, 1 modem unit",
+      "3 GB of data, 2 MB of cache, 1 KB",
+      "3 copies, 2 media types, 1 offsite"
     ],
     "answerIndex": 3
   },
@@ -3557,9 +3557,9 @@
     "question": "What is a honeypot?",
     "options": [
       "A decoy system that lures attackers",
-      "A password vault",
-      "A firewall",
-      "A backup drive"
+      "A password vault for your accounts",
+      "A firewall that blocks bad traffic",
+      "A backup drive for company files"
     ],
     "answerIndex": 0
   },
@@ -3568,9 +3568,9 @@
     "category": "Cybersecurity",
     "question": "What does IDS stand for?",
     "options": [
-      "Internet Data Server",
+      "Internet Data Security Server",
       "Intrusion Detection System",
-      "Input Device Switch",
+      "Input Device Switching System",
       "Internal DNS Service"
     ],
     "answerIndex": 1
@@ -3580,10 +3580,10 @@
     "category": "Cybersecurity",
     "question": "What is cyberbullying?",
     "options": [
-      "Fixing computers",
-      "Securing networks",
-      "Using online tools to harass or intimidate someone",
-      "A coding class"
+      "Fixing computers for other people",
+      "Securing the networks in a school",
+      "Using online tools to bully someone",
+      "Teaching a class about coding"
     ],
     "answerIndex": 2
   },
@@ -3592,10 +3592,10 @@
     "category": "Cybersecurity",
     "question": "What is a digital footprint?",
     "options": [
-      "The size of your screen",
-      "A file's location only",
-      "A printed photo",
-      "The trail of data you leave online"
+      "The size and shape of your screen",
+      "A file's location on a drive only",
+      "A printed photograph of you",
+      "The data trail you leave online"
     ],
     "answerIndex": 3
   }
