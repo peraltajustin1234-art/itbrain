@@ -178,6 +178,7 @@ class _ResultScreenState extends State<ResultScreen> {
                     style: FilledButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: AppColors.navy,
+                      minimumSize: const Size.fromHeight(48),
                       shape: const StadiumBorder(),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
@@ -187,7 +188,11 @@ class _ResultScreenState extends State<ResultScreen> {
                       children: const [
                         Text(
                           'Back to lobby',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            height: 1.25,
+                          ),
                         ),
                         SizedBox(width: 8),
                         Icon(Icons.arrow_forward, size: 18),

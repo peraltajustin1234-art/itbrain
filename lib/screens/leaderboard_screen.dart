@@ -28,11 +28,11 @@ class LeaderboardScreen extends StatelessWidget {
           ),
           iconTheme: const IconThemeData(color: AppColors.navy),
           bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(60),
+            preferredSize: const Size.fromHeight(64),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: Container(
-                height: 44,
+                height: 52,
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color: AppColors.paleLight,
@@ -51,10 +51,12 @@ class LeaderboardScreen extends StatelessWidget {
                   labelStyle: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
+                    height: 1.25,
                   ),
                   unselectedLabelStyle: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
+                    height: 1.25,
                   ),
                   tabs: const [
                     Tab(text: 'Solo points'),

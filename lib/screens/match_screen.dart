@@ -338,13 +338,16 @@ class _MatchScreenState extends State<MatchScreen> {
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.navy,
                   foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Back',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        height: 1.25)),
               ),
             ),
           ],
@@ -410,7 +413,9 @@ class _MatchScreenState extends State<MatchScreen> {
                   child: const Text(
                     'Forfeit',
                     style: TextStyle(
-                        color: AppColors.coral, fontWeight: FontWeight.bold),
+                        color: AppColors.coral,
+                        fontWeight: FontWeight.bold,
+                        height: 1.25),
                   ),
                 ),
             ],

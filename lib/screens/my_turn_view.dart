@@ -383,13 +383,18 @@ class _MyTurnViewState extends State<MyTurnView> {
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.navy,
                     foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(48),
                     shape: const StadiumBorder(),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   onPressed: _start,
                   child: const Text(
                     'Start',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      height: 1.25,
+                    ),
                   ),
                 ),
               ),
@@ -536,11 +541,15 @@ class _MyTurnViewState extends State<MyTurnView> {
               onPressed: _submit,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.navy,
+                minimumSize: const Size.fromHeight(48),
                 side: const BorderSide(color: AppColors.border, width: 1.5),
                 shape: const StadiumBorder(),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
-              child: const Text('Try again', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Try again',
+                style: TextStyle(fontWeight: FontWeight.bold, height: 1.25),
+              ),
             ),
           ],
         ],

@@ -50,25 +50,26 @@ class ITBrainApp extends StatelessWidget {
     );
 
     final textTheme = TextTheme(
-      displayLarge: GoogleFonts.poppins(fontSize: 40, fontWeight: FontWeight.w700, color: blackColor),
-      displayMedium: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w700, color: blackColor),
-      displaySmall: GoogleFonts.poppins(fontSize: 28, fontWeight: FontWeight.w600, color: blackColor),
-      headlineLarge: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w600, color: blackColor),
-      headlineMedium: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.w600, color: blackColor),
-      headlineSmall: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w600, color: blackColor),
-      titleLarge: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w600, color: blackColor),
-      titleMedium: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: blackColor),
-      titleSmall: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: blackColor),
-      bodyLarge: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w500, color: blackColor),
-      bodyMedium: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w400, color: blackColor),
-      bodySmall: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF5B6470)),
-      labelLarge: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: blackColor),
-      labelMedium: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: blackColor),
-      labelSmall: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF5B6470)),
+      displayLarge: GoogleFonts.poppins(fontSize: 40, fontWeight: FontWeight.w700, height: 1.2, color: blackColor),
+      displayMedium: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w700, height: 1.2, color: blackColor),
+      displaySmall: GoogleFonts.poppins(fontSize: 28, fontWeight: FontWeight.w600, height: 1.2, color: blackColor),
+      headlineLarge: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w600, height: 1.2, color: blackColor),
+      headlineMedium: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      headlineSmall: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      titleLarge: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      titleMedium: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      titleSmall: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      bodyLarge: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w500, height: 1.3, color: blackColor),
+      bodyMedium: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w400, height: 1.3, color: blackColor),
+      bodySmall: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w400, height: 1.3, color: const Color(0xFF5B6470)),
+      labelLarge: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      labelMedium: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, height: 1.25, color: blackColor),
+      labelSmall: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, height: 1.25, color: const Color(0xFF5B6470)),
     );
 
     final theme = ThemeData(
       useMaterial3: true,
+      visualDensity: VisualDensity.standard,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBgColor,
       textTheme: textTheme,
@@ -86,18 +87,34 @@ class ITBrainApp extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: blackColor,
           foregroundColor: Colors.white,
+          minimumSize: const Size(64, 48),
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
-          textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600, height: 1.25),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: blackColor,
+          minimumSize: const Size(64, 48),
           side: const BorderSide(color: borderColor, width: 1.5),
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
-          textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, height: 1.25),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, height: 1.25),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size(64, 48),
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
+          textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, height: 1.25),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -146,6 +163,7 @@ class ITBrainApp extends StatelessWidget {
         labelStyle: GoogleFonts.inter(
           fontSize: 12,
           fontWeight: FontWeight.w600,
+          height: 1.25,
           color: blackColor,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

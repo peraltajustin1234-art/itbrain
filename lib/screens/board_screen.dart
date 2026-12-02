@@ -158,6 +158,7 @@ class BoardScreen extends StatelessWidget {
                                     ChallengeService.cancel(d.id),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: AppColors.navy,
+                                  minimumSize: const Size(64, 48),
                                   side: const BorderSide(
                                       color: AppColors.border, width: 1.5),
                                   shape: const StadiumBorder(),
@@ -168,7 +169,8 @@ class BoardScreen extends StatelessWidget {
                                   'Cancel',
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      fontSize: 14),
+                                      fontSize: 14,
+                                      height: 1.25),
                                 ),
                               )
                             : FilledButton(
@@ -176,6 +178,7 @@ class BoardScreen extends StatelessWidget {
                                 style: FilledButton.styleFrom(
                                   backgroundColor: AppColors.navy,
                                   foregroundColor: Colors.white,
+                                  minimumSize: const Size(64, 48),
                                   shape: const StadiumBorder(),
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 24, vertical: 12),
@@ -184,7 +187,8 @@ class BoardScreen extends StatelessWidget {
                                   'Fight',
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      fontSize: 14),
+                                      fontSize: 14,
+                                      height: 1.25),
                                 ),
                               ),
                       ],

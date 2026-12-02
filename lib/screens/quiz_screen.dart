@@ -286,6 +286,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
+                              height: 1.25,
                               color: _textColor(i, q),
                             ),
                           ),

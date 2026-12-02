@@ -290,6 +290,7 @@ class _ChatSheetState extends State<ChatSheet> {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
+            height: 1.25,
             color: AppColors.navy,
           ),
         ),

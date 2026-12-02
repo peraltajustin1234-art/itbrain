@@ -535,6 +535,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
         style: TextStyle(
           color: unlocked ? AppColors.navy : AppColors.gray,
           fontWeight: FontWeight.w600,
+          height: 1.25,
         ),
       ),
     );
